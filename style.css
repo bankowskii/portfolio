@@ -525,3 +525,27 @@ body:has(#reader[open]){overflow:hidden}
 #reader .pressList a{display:block;font:400 clamp(18px,1.7vw,30px)/1.25 Arial;border-top:1px solid #ffffff50;padding:18px 0}
 #reader .pressList a small{display:block;font:14px Arial;margin-bottom:8px;color:#c5c6cf}
 #reader .pressList a:hover{text-decoration:underline}
+
+#reader .projectBrief{color:#f7f7fa;background:#16181e;padding:20px 5vw 28px;border-bottom:1px solid #ffffff24;text-align:left;font:400 16px/1.43 Arial,sans-serif}
+.projectBrief .briefDate{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:20px;font-size:14px;color:#c4c9d6}
+.projectBrief .briefDate span{font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+.briefFacts,.deptRoles{display:grid;grid-template-columns:1.15fr 1fr 1fr 1.17fr;gap:clamp(20px,2.4vw,48px)}
+.briefFacts>div,.deptRoles div{min-width:0;border-top:1px solid #ffffff38;padding-top:14px}
+.briefFacts .briefMetric{border-color:#95b1ff}
+#reader .projectBrief h4,.deptRoles dt{font:600 15px/1.3 Arial,sans-serif;letter-spacing:0;margin:0 0 8px;color:#acc4ff}
+#reader .projectBrief p,.deptRoles dd,.briefMetric span{display:block;color:#edeff5;font:400 clamp(14px,1.05vw,19px)/1.44 Arial,sans-serif;letter-spacing:normal;margin:0}
+.briefMetric strong{font:500 clamp(26px,2.55vw,60px)/1.09 Arial,sans-serif;color:#acc4ff;letter-spacing:-.04em;display:block;margin-bottom:9px;text-wrap:balance}
+.briefMetric strong.longValue{font-size:clamp(22px,1.85vw,38px)}
+.deptRoles{grid-template-columns:repeat(5,1fr);margin:24px 0 0}
+.deptRoles dd{color:#ced2df;font-size:14px}
+@media(max-width:1050px){.briefFacts,.deptRoles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+#reader .projectBrief{padding:16px 5vw 22px}
+.projectBrief .briefDate{margin-bottom:13px;font-size:12px}
+.briefFacts{display:block}
+.briefFacts>div{padding:12px 0 0;margin-top:12px}
+.briefMetric strong,.briefMetric strong.longValue{font-size:clamp(26px,7vw,36px);margin-bottom:5px}
+#reader .projectBrief h4{margin-bottom:4px}
+.deptRoles{gap:14px;margin-top:16px}
+.deptRoles dd{font-size:13px}
+}
