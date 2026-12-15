@@ -440,3 +440,11 @@ body:has(#reader[open]){overflow:hidden}
 #igView a{display:block;padding:16px;text-align:center;font-size:14px}
 @media(max-width:1180px){.igGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.igGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}}
+
+#reader #design{grid-template-columns: minmax(0, .38fr) minmax(0,1fr);align-items:end}
+#reader #design>div{width:100%}
+#reader .feed{max-width:1120px;grid-template-columns:1fr 1.65fr}
+#reader .postSet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,16px);width:100%}
+#reader .postSet .cut{margin:0}
+#artView{width:min(94vw,1480px)}
+@media(max-width:760px){#reader #design>div:first-child{width:min(64vw,280px)}#reader .feed{align-items:flex-start}}
