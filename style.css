@@ -449,11 +449,11 @@ body:has(#reader[open]){overflow:hidden}
 #artView{width:min(94vw,1480px)}
 @media(max-width:760px){#reader #design>div:first-child{width:min(64vw,280px)}#reader .feed{align-items:flex-start}}
 
-.folderLine,.briefBar,.briefBar div{display:flex;align-items:center;gap:18px}
-.folderLine{margin:0 0 28px}.folderLine h2{font-size:clamp(23px,3vw,48px);letter-spacing:-.03em;margin:0}
-.folderLine button,.briefBar a{font-size:14px;border:1px solid #83838370;border-radius:32px;padding:12px 18px;white-space:nowrap}
-.folderTile .art{clip-path:polygon(0 0,32% 0,39% 7%,100% 7%,100% 100%,0 100%)}
-.folderCount{position:absolute;bottom:12px;left:12px;background:#111b;color:white;border:1px solid #fff4;padding:8px 13px;border-radius:24px;font:500 13px Arial;backdrop-filter:blur(10px)}
+.briefBar,.briefBar div{display:flex;align-items:center;gap:18px}
+
+.briefBar a{font-size:14px;border:1px solid #83838370;border-radius:32px;padding:12px 18px;white-space:nowrap}
+
+
 .tile .info{line-height:1.45}
 .briefBar{padding:18px 5vw;background:#18191c;color:white;border-bottom:1px solid #fff2;justify-content:space-between}
 .briefBar div{flex-wrap:wrap;justify-content:flex-end;gap:6px 20px;text-align:right}
@@ -487,11 +487,11 @@ body:has(#reader[open]){overflow:hidden}
 #leave{white-space:nowrap}
 @media(max-width:760px){
  .entryInner{grid-template-columns:minmax(0,1fr);gap:28px}
- .folderLine{gap:12px}.folderLine button,.briefBar a{font-size:12px;padding:9px 12px}
+ .briefBar a{font-size:12px;padding:9px 12px}
  .briefBar{align-items:flex-start;flex-direction:column;padding:14px 5vw;gap:12px}
  .briefBar div{align-items:start;flex-direction:column;text-align:left}
  .entryArt:has(>b){padding:24px;min-height:180px}
- .folderCount{padding:6px 9px;bottom:8px;left:8px;font-size:11px}
+ 
  .toolsBar{gap:3px}.toolsBar button{padding:10px 9px}
  .entryArt>a{min-width:0;overflow-wrap:anywhere}
  .entryArt .igCard{max-width:min(70vw,100%)}
@@ -500,4 +500,18 @@ body:has(#reader[open]){overflow:hidden}
 
 #reader .briefBar{color:#fff}.geoFlow>div,.chinaFlow{display:flex;align-items:center;gap:12px;padding:17px 0;border-top:1px solid #8885}.geoFlow>div{justify-content:space-between;font-size:clamp(12px,1vw,17px)}.geoFlow span{text-align:right}.geoFlow b{color:#8e1638;font-size:1.28em}.chinaFlow strong{font:400 clamp(36px,4vw,70px) Arial}.chinaFlow i{flex:1;text-align:center;color:#ff926e;font-size:25px}.chinaFlow b{border:0;padding:0}.chinaFlow span{font-size:14px}.entryArt .thumb i{position:absolute;inset:auto auto 12px 12px}
 #reader .briefBar a{color:white}#reader .briefBar a:hover{background:#1937ba}
-@media(max-width:480px){.readerBar #leave{font-size:11px}.chinaFlow{gap:7px}.chinaFlow span{font-size:12px}.geoFlow>div{gap:6px}.geoFlow b{font-size:14px}.folderLine h2{overflow-wrap:anywhere}}
+@media(max-width:480px){.readerBar #leave{font-size:11px}.chinaFlow{gap:7px}.chinaFlow span{font-size:12px}.geoFlow>div{gap:6px}.geoFlow b{font-size:14px}}
+
+#projectCount{font-size:clamp(16px,1.35vw,22px);font-weight:500}
+.briefBar>small{font:500 14px Arial;white-space:nowrap;color:#c5c6cf}
+#reader #shop .shopNext{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#reader #shop .shopNext a{font-size:14px;color:#1537ad;border:1px solid #1537ad55;padding:10px 14px;border-radius:28px}
+.ordersCalc,.congressData{color:white;background:#103d40;border-radius:20px;padding:clamp(20px,3vw,50px)}
+.ordersCalc>div{border-top:1px solid #ffffff50;margin-top:20px;padding-top:16px}
+.ordersCalc b,.congressData strong{display:block;font:400 clamp(30px,4vw,70px)/1.12 Arial;letter-spacing:-.04em;margin:8px 0}
+.ordersCalc p,.congressData p{font-size:14px;color:#dce1ea;line-height:1.45;margin:16px 0 0}
+.congressData{background:#202353}.congressData strong{font-size:clamp(24px,2.7vw,50px)}
+.congressData img{display:block;width:100%;height:clamp(140px,23vh,320px);object-fit:cover;border-radius:10px;margin-bottom:20px}
+.congressData p{margin:0 0 24px}.congressData dl{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:clamp(14px,1.2vw,20px);margin-bottom:0}
+.congressData dd{margin:0;text-align:right}.prizeArt{min-width:0}
+#reader #congress .jump{display:flex;gap:12px 20px;flex-wrap:wrap}

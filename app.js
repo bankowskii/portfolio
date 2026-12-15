@@ -116,7 +116,7 @@ reduced.addEventListener('change',e=>{stop=e.matches;motion()});
 all('.thumb img').forEach((img,i)=>{const backup=()=>{img.onerror=null;img.remove();};if(img.complete&&!img.naturalWidth)backup();else img.onerror=backup});
 
 const scenes=all('.chapter'),arc=all('.arc a'),opening=$('.opening'),cover=$('.coverAB'),steps=all('.steps button'),viz=$('.viz');
-const states=[['≈100 000','клиентов B2B и B2C'],['3 критерия','активность, оборот, покупки'],['4 уровня','накопительной программы'],['Повторный заказ','персональные сообщения']];
+const states=[['≈100 000','клиентов B2B и B2C'],['Воронка','от обращения до покупки'],['3 критерия','активность, оборот, покупки'],['Повторный заказ','персональные сообщения']];
 const clamp=n=>Math.min(1,Math.max(0,n)),line=document.createElement('div');
 line.id='readline';document.body.append(line);
 let activeStep=-1,pending=false,manualStage=-1,previousY=0;
@@ -168,23 +168,17 @@ player.onclick=e=>{if(e.target===player)player.close()};
 player.onclose=()=>$('.guestFilm').replaceChildren();
 
 const reader=$('#reader'),grid=$('.tiles'),catalog=$('#catalog'),spread=$('.spread'),pages=$('.pages');
-const meta=[["MARTINEX · Digital-дирекция","8 брендов · команда 30+","2024–2026"],["Фильм MARTINEX","Фильм о компании",""],["SHOP.MARTINEX · Запуск магазина","2 → 34 млн ₽ в месяц","Пик до 50 млн ₽"],["MARTINEX · Клиентская база","≈100 тыс. клиентов","B2B и B2C"],["MARTINEX · Привлечение клиентов","≈60% обращений квалифицированы","До 3 тыс. B2B и 1 тыс. B2C в месяц"],["«Реформа» · Продвижение клиник","Москва и Екатеринбург","2 города"],["ENTERESTET · Конгресс и премия","2 368 просмотров ролика о конгрессе","1 мая — 16 декабря 2026"],["ENTERESTET · Видео конгресса","2 368 просмотров Reels","1 мая — 16 декабря 2026"],["MARTINEX Shenzhen Company","Открытие представительства","Шэньчжэнь · Продажи на Kaola"],["MARTINEX Georgia","Запуск интернет-магазина","Грузинский язык · Цены в лари"],["OMRON × CS Medica","2 продукта · Health Loop","Стратегия на 2027 год"],["MARTINEX · Рост сообществ","70+ аккаунтов и сообществ","2018–2026"],["Врачи и лидеры мнений","70 252 просмотра Shorts","На 15 декабря 2026"],["MARTINEX · Короткие видео","2 915 просмотров выпуска об уходе","12 мая — 16 декабря 2026"],["Stop Beauty Bullying","600 тыс.+ показов","22 публикации · 14 тыс.+ взаимодействий"],["Каналы и сообщества","",""],["Опыт работы","",""],["Контакты","",""],["SHOP.MARTINEX · Средний чек","5 → 16–18 тыс. ₽","Торговый маркетинг"],["MARTINEX · Битрикс24","500+ сотрудников","Корпоративные сервисы"],["MESALTERA · Aqua Expert","1 931 просмотр","13 февраля 2026"],["GERnétic · Работа с блогерами","2 017 просмотров встречи","Февраль — март 2026"],["SKINASIL · Конкурс для врачей","1 833 просмотра","5 мая 2026"],["HYALREPAIR · Интервью","465 отметок «Нравится»","Данные на 15 декабря 2026"],["Доктор Михайлова · Интервью","91 249 просмотров выпуска","Данные на 15 декабря 2026"],["GLORIA · Поисковый трафик","Почти +200% трафика","Октябрь 2016 — февраль 2018"],["GLORIA · Соцсети и рассылки","+30 тыс. подписчиков","Октябрь 2016 — февраль 2018"],["GLORIA · Выставки","20 выставок и 12 мероприятий","Октябрь 2016 — февраль 2018"],["iGenica Lab · RecomboColl","План на 3 года","Стратегия на 2027–2029 годы"],["MARTINEX · Лояльность","4 уровня программы","SHOP.MARTINEX"]],folders=[["martinex","MARTINEX","Дирекция, CRM и привлечение клиентов",[0,19,3,4],0],["ecommerce","SHOP.MARTINEX","Оборот, средний чек и лояльность",[2,18,29],2],["brands","Бренды MARTINEX","MESALTERA, GERnétic, SKINASIL и HYALREPAIR",[20,21,22,23],21],["enterestet","ENTERESTET","Конгресс, премия и публикации",[6,7],6],["experts","Врачи и клиника","Личные бренды, интервью и «Реформа»",[12,24,5],5],["markets","Китай и Грузия","Представительство и интернет-магазин",[8,9],8],["social","Медиа MARTINEX","Сообщества, Reels и Stop Beauty Bullying",[11,13,14],14],["gloria","Gloria Sugaring & SPA","Поиск, аудитория и мероприятия",[25,26,27],25],["plans","OMRON и iGenica Lab","Стратегии медицинских брендов",[10,28],10]];
-const projects=folders.flatMap(f=>f[3]),rootIndex=arc.length;
-const order=folders.map(([id,title,sub,ids,pic],k)=>{
- const a=document.createElement('a');a.href='#folder-'+id;
- a.setAttribute('aria-label',title);a.innerHTML=arc[pic].innerHTML;
- if(k===7)a.innerHTML=a.innerHTML.replace('≈ +200%','GLORIA');
- arc.push(a);meta.push([title,sub,'']);return rootIndex+k
-});
-const groups={'Папки':order,'Все проекты':projects,'Видео':[7,12,24,13,14,5]};
+const meta=[["MARTINEX · Digital-дирекция","От 2 подчинённых до команды 30+","2018–2026 · 8 брендов"],["Фильм MARTINEX","Фильм о компании",""],["SHOP.MARTINEX · Онлайн-продажи","2 → ≈50 млн ₽ в месяц","2020 — лето 2026 · Рост примерно в 25 раз"],["MARTINEX · Воронки в CRM","≈100 тыс. клиентов в базе","B2B и B2C · Данные из 1С"],["MARTINEX · Привлечение клиентов","≈3–4 тыс. обращений в месяц","Все каналы · ≈60% проходят квалификацию"],["«Реформа» · Продвижение клиник","Москва и Екатеринбург","2 города"],["ENTERESTET · Премия","Более 2 000 работ","Экспертный отбор и награждение"],["ENTERESTET · Видео конгресса","2 368 просмотров Reels","1 мая — 16 декабря 2026"],["MARTINEX Shenzhen Company","Завершили регистрацию и начали продажи на Kaola","Регистрация · Ноябрь 2025 — май 2026"],["MARTINEX Georgia","Более 1 млн ₽ онлайн-продаж в месяц","Запуск в январе 2026"],["OMRON × CS Medica","2 продукта · Health Loop","Стратегия на 2027 год"],["MARTINEX · Рост сообществ","70+ аккаунтов и сообществ","2018–2026"],["Врачи и лидеры мнений","70 252 просмотра Shorts","На 15 декабря 2026"],["MARTINEX · Короткие видео","2 915 просмотров выпуска об уходе","12 мая — 16 декабря 2026"],["Stop Beauty Bullying","600 тыс.+ показов","22 публикации · 14 тыс.+ взаимодействий"],["Каналы и сообщества","",""],["Опыт работы","",""],["Контакты","",""],["SHOP.MARTINEX · Чек и заказы","Средний чек с 5 до 16–18 тыс. ₽","2020 — лето 2026"],["MARTINEX · Битрикс24","500+ сотрудников","Корпоративные сервисы"],["MESALTERA · Aqua Expert","1 931 просмотр","13 февраля 2026"],["GERnétic · Работа с блогерами","2 017 просмотров встречи","Февраль — март 2026"],["SKINASIL · Конкурс для врачей","1 833 просмотра","5 мая 2026"],["HYALREPAIR · Интервью","465 отметок «Нравится»","Данные на 15 декабря 2026"],["Доктор Михайлова · Интервью","91 249 просмотров выпуска","Данные на 15 декабря 2026"],["GLORIA · Поисковый трафик","Почти +200% трафика","Октябрь 2016 — февраль 2018"],["GLORIA · Соцсети и рассылки","+30 тыс. подписчиков","Октябрь 2016 — февраль 2018"],["GLORIA · Выставки","20 выставок и 12 мероприятий","Октябрь 2016 — февраль 2018"],["iGenica Lab · RecomboColl","План на 3 года","Стратегия на 2027–2029 годы"],["SHOP.MARTINEX · Лояльность","Подготовка программы с 4 уровнями","Лето 2026"],["SHOP.MARTINEX · Карусель призов","Рост онлайн-продаж более чем на 30%","Декабрь 2025 · Почти 3 месяца разработки"],["ENTERESTET · Конгресс","От 150 до 3 000 участников","2018–2026 · Рост в 20 раз"]];
+const order=[2,0,31,6,7,30,8,9,18,3,4,29,19,5,12,24,14,11,13,20,21,22,23,25,26,27,10,28];
+const videos=[7,12,24,13,14,5];
+$('#projectCount').textContent='Все проекты · '+order.length;
 const parentOf=i=>i===1?0:i===15?11:i;
 const lookup=hash=>hash==='#design'?2:arc.findIndex(t=>t.hash===hash);
 const names=meta.map(m=>m[0]),info=meta.map(m=>m[1]);
-const family=i=>folders.find(f=>f[3].includes(parentOf(i)));
-for(const i of projects){
- const group=family(i),head=document.createElement('div');
+for(const [idx,i] of order.entries()){
+ const head=document.createElement('div');
  head.className='briefBar';
- head.innerHTML='<a href="#folder-'+group[0]+'">← '+group[1]+'</a><div><b>'+info[i]+'</b><span>'+meta[i][2]+'</span></div>';
+ head.innerHTML='<small>'+String(idx+1).padStart(2,'0')+' / '+order.length+'</small><div><b>'+info[i]+'</b><span>'+meta[i][2]+'</span></div>';
  scenes[i].prepend(head);
 }
 let list=order,fan=false,index=0,current=-1,from=null;
@@ -192,24 +186,21 @@ const wrap=(k,n)=>(k%n+n)%n;
 const cards=arc.map((a,i)=>{
  const art=a.innerHTML;
  a.className='tile';a.title=names[i];a.setAttribute('aria-label',names[i]);
- a.innerHTML='<div class="art">'+art+(groups['Видео'].includes(i)?'<span class="watch">▶</span>':'')+'</div><div class="tileName">'+names[i]+' ↗</div><div class="info">'+info[i]+'</div>';
- if(i>=rootIndex){
- const label=document.createElement('span');label.className='folderCount';label.textContent=folders[i-rootIndex][3].length+' проекта';a.querySelector('.art').append(label);a.classList.add('folderTile');
-}
-const media=a.querySelector('img');
- if([0,6,rootIndex,rootIndex+3].includes(i)){
- const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.poster=media.src;v.dataset.video=i===0||i===rootIndex?'martinex.mp4':'event.mp4';v.preload='none';media.replaceWith(v);moving.push(v);view.observe(v)
+ a.innerHTML='<div class="art">'+art+(videos.includes(i)?'<span class="watch">▶</span>':'')+'</div><div class="tileName">'+names[i]+' ↗</div><div class="info">'+info[i]+'</div>';
+ const media=a.querySelector('img');
+ if([0,31].includes(i)){
+ const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.poster=media.src;v.dataset.video=i===0?'martinex.mp4':'event.mp4';v.preload='none';media.replaceWith(v);moving.push(v);view.observe(v)
  }else if([12,13,15].includes(i)){
  media.dataset.anim='motion'+({12:1,13:3,15:4})[i]+'.png';media.dataset.still=media.src;moving.push(media);view.observe(media);
  }
  a.style.order=order.indexOf(i);
  a.draggable=false;return {a,art}
 });
-cards.forEach(({a},i)=>{a.hidden=!order.includes(i);grid.append(a)});
+cards.forEach(({a},i)=>{a.hidden=!order.includes(i)});order.forEach(i=>grid.append(cards[i].a));
 $('.arc').remove();
 const miniArt=i=>cards[i].art.replace(/id="([^"]+)"/g,'id="mini-$1"').replaceAll('url(#','url(#mini-');
 function mini(){
- const pool=list.includes(current)?list:(family(current)?.[3]||projects);
+ const pool=order;
  const pos=Math.max(0,pool.indexOf(current));
  spread.replaceChildren();
  const len=Math.min(pool.length,5),left=Math.floor((len-1)/2);
@@ -221,13 +212,13 @@ function mini(){
  }
 }
 function openCase(i,source,route=true){
- if(i>=rootIndex){showFolder(i,route);return}
+
  const first=!reader.open;
  if(first)from=source;
  if(route)history[first?'pushState':'replaceState']({project:first||!!history.state?.project},'',arc[i].hash);
  current=parentOf(i);
  scenes.forEach((s,k)=>s.hidden=parentOf(k)!==current);
- $('#caseTitle').textContent=names[current];mini();$('#leave').textContent=family(current)?'← Папка':'← Каталог';
+ $('#caseTitle').textContent=names[current];mini();
  if(first)reader.showModal();
  reader.scrollTop=0;
  const target=location.hash==='#design'?$('#design'):scenes[i];
@@ -236,7 +227,7 @@ function openCase(i,source,route=true){
  align();
  if(i===current&&location.hash!=='#design')pages.scrollTop=0;
  if(i!==current||location.hash==='#design')document.fonts.ready.then(align);
- if(!projects.includes(current))spread.querySelector('[aria-current]')?.removeAttribute('aria-current');
+ if(!order.includes(current))spread.querySelector('[aria-current]')?.removeAttribute('aria-current');
  moving.filter(t=>t.closest('.tiles')).forEach(sync);
  if(!stop&&first){
  const r=source?.getBoundingClientRect();
@@ -251,16 +242,22 @@ function shut(){
  moving.filter(t=>t.closest('.tiles')).forEach(sync);
  from?.focus({preventScroll:true});current=-1
 }
-function exitCase(){
- if(history.state?.project)history.back();
- else{const f=family(current);showFolder(f?rootIndex+folders.indexOf(f):-1,true,true)}
+function showCatalog(){
+ const i=current;
+ shut();
+ history.replaceState(null,'','#catalog');
+ if(order.includes(i)){index=order.indexOf(i);if(!fan)arc[i].scrollIntoView({block:'center',behavior:'instant'})}
+ if(fan||!order.includes(i)||scrollY<catalog.offsetTop)catalog.scrollIntoView({behavior:'instant'});
+ paint()
 }
+function exitCase(){if(history.state?.project)history.back();else showCatalog()}
 $('#closeCase').onclick=exitCase;
-$('#leave').onclick=()=>{const f=family(current);showFolder(f?rootIndex+folders.indexOf(f):-1,true,true)};
+$('#leave').onclick=showCatalog;
 reader.oncancel=e=>{e.preventDefault();exitCase()};
 function route(){
  const i=lookup(location.hash);
- if(i>=0)openCase(i,null,false);else if(location.hash==='#catalog'||location.hash==='#all-projects'||location.hash==='#videos')showFolder(location.hash==='#all-projects'?-2:location.hash==='#videos'?-3:-1,false);else{shut();if(list!==order)showFolder(-1,false);if(location.hash==='#top')scrollTo(0,0)}
+ if(i>=0)openCase(i,null,false);
+ else{shut();if(/^#(folder-|all-projects|videos)/.test(location.hash))showCatalog();else if(location.hash==='#top')scrollTo(0,0)}
 }
 addEventListener('popstate',route);
 document.addEventListener('click',e=>{
@@ -269,12 +266,12 @@ document.addEventListener('click',e=>{
  const i=lookup(a.hash);
  if(i>=0){e.preventDefault();if(a.hash==='#design'){history.replaceState(history.state,'','#design');openCase(i,a,false)}else openCase(i,a)}
  else if(['#catalog','#top'].includes(a.hash)){
- e.preventDefault();if(a.hash==='#catalog'){showFolder(-1,true);return}shut();history.replaceState(null,'',a.hash);$(a.hash).scrollIntoView({behavior:stop?'instant':'smooth'})
+ e.preventDefault();if(a.hash==='#catalog'){showCatalog();return}shut();history.replaceState(null,'',a.hash);$(a.hash).scrollIntoView({behavior:stop?'instant':'smooth'})
  }
 });
 function step(dir){
  if(reader.open){
- const pool=list.includes(current)?list:(family(current)?.[3]||projects);
+ const pool=order;
  openCase(pool[wrap(pool.includes(current)?pool.indexOf(current)+dir:dir>0?0:-1,pool.length)],$('.mini'),true)
  }else{index=wrap(index+dir,list.length);paint()}
 }
@@ -286,30 +283,15 @@ document.addEventListener('keydown',e=>{
  if($("#igView").open||$("#artView").open||dialog.open||player.open||e.target.matches('video,input')||(!reader.open&&!fan))return;
  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
 });
-for(const el of [grid,spread]){
+for(const el of [grid,spread,pages]){
  let touch;
- el.addEventListener('touchstart',e=>touch=e.touches[0],{passive:true});
+ el.addEventListener('touchstart',e=>{touch=e.touches.length===1&&!e.target.closest("video,iframe,input,textarea,.clinicStrip")&&e.touches[0].clientX>22&&e.touches[0].clientX<innerWidth-22?e.touches[0]:null},{passive:true});
  el.addEventListener('touchend',e=>{
- if(!touch||(!fan&&el===grid))return;
+ if(!touch||(!fan&&el===grid)||e.touches.length)return;
  const dx=e.changedTouches[0].clientX-touch.clientX;
- if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-touch.clientY)*1.5)step(dx<0?1:-1)
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-touch.clientY)*1.5)step(dx<0?1:-1)
  },{passive:true})
 }
-const filterBtns=Object.entries(groups).map(([label,ids])=>{
- const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(ids===order));$('.filters').append(b);
- b.onclick=()=>showFolder(ids===order?-1:ids===projects?-2:-3,true);
- return b
-});
-function showFolder(i,write,replace=false){
- const f=folders[i-rootIndex],hash=f?'#folder-'+f[0]:i===-2?'#all-projects':i===-3?'#videos':'#catalog';
- if(write&&hash!==location.hash)history[replace?'replaceState':'pushState'](null,'',hash);
- shut();list=f?f[3]:i===-2?projects:i===-3?groups['Видео']:order;
- index=0;fan=false;
- const bar=$('.folderLine');bar.hidden=!f;bar.querySelector('h2').textContent=f?f[1]:'';
- filterBtns.forEach((b,k)=>b.setAttribute('aria-pressed',String(!f&&list===Object.values(groups)[k])));
- refresh()
-}
-$('.folderLine button').onclick=()=>showFolder(-1,true);
 $('#mode').onclick=()=>{fan=!fan;refresh()};
 function refresh(){
  catalog.classList.toggle('stack',fan);$('.flip').hidden=!fan;$('#mode').textContent=fan?'Сетка':'Веер';
@@ -330,7 +312,7 @@ function paint(){
  const a=arc[i],d=j-(count-1)/2,[x,y,size]=positions[j];
  let dx=0,dy=0,s=1,angle=0,z=1,alpha=1;
  if(fan){
- const k=wrap(j-index+Math.floor(list.length/2),list.length)-Math.floor(list.length/2);
+ const k=wrap(j-index+Math.floor(list.length/2),list.length)-Math.floor(list.length/2);if(Math.abs(k)>2){a.style.transform='scale(.1)';a.style.opacity='0';a.inert=true;return}
  dx=k*size*.61;dy=Math.abs(k)*size*.103;angle=k*9;s=1-Math.abs(k)*.11;z=10-Math.abs(k);alpha=Math.abs(k)>2?0:1;
  }
  if(q<1&&j<count){
