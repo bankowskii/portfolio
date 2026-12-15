@@ -151,7 +151,7 @@ function measure(){
  const lengths=deck.map(d=>Math.max(0,d.sheet.offsetHeight-room));
  deck.forEach((d,i)=>{
   d.extra=lengths[i];
-  const hold=({cases:.76,crm:1.55,clinic:1.12,awards:1.12,film:.35,event:.36,performance:.58,shop:.45,media:.42})[d.node.id]||.28;
+  const hold=({cases:.76,crm:1.55,clinic:1.62,awards:1.12,film:.35,event:.36,performance:.58,shop:.45,media:.42})[d.node.id]||.28;
   d.travel=Math.round(d.extra+height*hold);
   d.node.style.height=(d.travel+(i===deck.length-1?height:flight))+'px';
  });
@@ -161,6 +161,42 @@ function positionCard(tile,x,y,w,h,angle,alpha,index,link){
  tile.style.cssText='width:'+w+'px;height:'+h+'px;transform:translate3d('+(x-w/2)+'px,'+(y-h/2)+'px,0) rotate('+angle+'rad);opacity:'+alpha+';z-index:'+index+';pointer-events:'+(link?'auto':'none');
  tile.tabIndex=link?0:-1;
 }
+const cinema=$('.clinicScreen'),covers=all('.clinicScreen img'),clips=all('.clinicStrip button'),player=$('#clinicPlayer');
+let guest=0,chosen=null,chosenAt=0;
+function projectGuest(t){
+ const phase=Math.min(2,Math.floor(t*3));
+ if(chosen!==null && phase!==chosenAt)chosen=null;
+ const position=chosen===null?t: (chosen+.5)/3;
+ const amount=[1,ease((position-.25)*6),ease((position-.583333)*6)];
+ for(let k=1;k<3;k++)covers[k].style.clipPath='inset(0 '+(100-amount[k]*100)+'% 0 0)';
+ const next=chosen??phase;
+ if(guest===next)return;
+ guest=next;
+ clips.forEach((c,i)=>c.setAttribute('aria-pressed',String(i===guest)));
+ $('.clinicLegend b').textContent=clips[guest].textContent;
+ $('.clinicLegend span').textContent='0'+(guest+1)+' / 03';
+ cinema.setAttribute('aria-label','Смотреть видео — '+clips[guest].textContent);
+}
+let clinicTime=0;
+clips.forEach((clip,i)=>clip.onclick=()=>{
+ chosenAt=Math.min(2,Math.floor(clinicTime*3));chosen=i;
+ projectGuest(clinicTime);
+});
+cinema.onclick=()=>{
+ const id=clips[guest].dataset.clip;
+ const f=document.createElement('iframe');
+ f.title=$('#guestName').textContent=clips[guest].textContent+' · Реформа';
+ f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+ f.allowFullscreen=true;
+ f.referrerPolicy='strict-origin-when-cross-origin';
+ f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+ $('.guestFilm').replaceChildren(f);
+ player.querySelector('a').href='https://youtu.be/'+id;
+ player.showModal();
+};
+player.querySelector('button').onclick=()=>player.close();
+player.onclick=e=>{if(e.target===player)player.close()};
+player.onclose=()=>$('.guestFilm').replaceChildren();
 function renderStory(){
  pending=false;
  if(lastStop!==stop||layoutPending){lastStop=stop;measure()}
@@ -231,6 +267,7 @@ function renderStory(){
   if(Math.abs(y-previousY)>35)manualStage=-1;
   selectStage(manualStage!==-1?manualStage:Math.min(3,Math.floor(local*4)));
  }
+ if(node.id==='clinic')projectGuest(clinicTime=local);
  if(node.id==='performance')node.style.setProperty('--angle',216*ease((open-.56)*1.6+progress*.85)+'deg');
  shots.forEach((img,j)=>{
   const q=j?ease((local-.06-(j-1)*.42)/.39):1;

@@ -273,3 +273,33 @@ body:not(.running) .passTitle{display:none}
 .running .navigator .indexLink{line-height:1.04}
 .running .navigator .indexLink span{line-height:1.35}
 @media(max-height:500px){.passTitle{top:7svh}}
+
+#clinic .sheet{background:#f5efe6;color:#241e19}
+#clinic .brandCopy img{margin:2vw 0 3vw}
+#clinic a:hover,.clinicStrip button:hover{color:#805336}
+.clinicCinema{min-width:0}
+.clinicScreen{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:12px;background:#1a1614}
+.clinicScreen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clinicScreen img+img{clip-path:inset(0 100% 0 0)}
+.clinicScreen span{position:absolute;bottom:6%;left:4%;display:grid;place-items:center;width:clamp(42px,4.6vw,80px);aspect-ratio:1;border-radius:50%;background:#fffcf3;color:#271c14;padding-left:3px;transition:transform .28s}
+.clinicScreen:hover span{transform:scale(1.12)}
+.clinicLegend{display:flex;align-items:center;justify-content:space-between;margin:15px 0 20px}
+.clinicLegend b{font:normal clamp(23px,2.1vw,44px)/1.1 Georgia,serif;letter-spacing:-.04em}
+.clinicLegend span{font:12px monospace;letter-spacing:.08em}
+.clinicStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:3%}
+.clinicStrip button{text-align:left;font-size:clamp(12px,1vw,17px);border-top:2px solid #38261433;padding-top:7px;line-height:1.15;min-width:0}
+.clinicStrip img{display:block;width:100%;aspect-ratio:16/9;border-radius:5px;margin-bottom:8px;opacity:.62;transition:opacity .25s}
+.clinicStrip button[aria-pressed=true]{border-color:currentColor}
+.clinicStrip :is(button:hover,button[aria-pressed=true]) img{opacity:1}
+#clinicPlayer{width:min(94vw,1100px,131svh)}
+.guestFilm iframe{display:block;width:100%;aspect-ratio:16/9;border:none;margin:12px 0 18px;background:black}
+body:has(#clinicPlayer[open]){overflow:hidden}
+@media(max-width:760px){
+#clinic .brandCopy img{margin:10px 0;max-height:46px}
+#clinic .brandCopy h3{font-size:clamp(27px,7vw,36px);margin:10px 0}
+#clinic .brandCopy p{font-size:15px;line-height:1.32}
+#clinic a{font-size:14px}
+.clinicLegend{margin:10px 0 12px}
+.clinicStrip button{font-size:clamp(10px,2.7vw,14px);display:flex;flex-direction:column}
+#clinicPlayer{padding:10px}
+}
