@@ -655,3 +655,34 @@ body:has(#reader[open]){overflow:hidden}
 .art .omCover img:last-child{width:41%;height:84%}
 .omCover:before{content:"OMRON   ×   CS Medica";position:absolute;top:15%;left:6%;color:#184486;font:bold clamp(10px,1.05vw,19px) Arial;letter-spacing:-.03em}
 @media(max-width:720px){.omCover:before{font-size:clamp(7px,1.75vw,12px)}}
+
+.topics,.topicLabels{display:flex;flex-wrap:wrap;gap:7px}
+.topics{position:relative;z-index:15;margin:0 0 28px}
+.topics button{font:500 15px/1.2 Arial,sans-serif;cursor:pointer;padding:9px 16px;color:#191919;border-radius:30px;border:1px solid #19191938;background:transparent}
+.topics button:hover{border-color:#3359db}
+.topics button[aria-pressed=true]{background:#244fc8;border-color:#244fc8;color:white}
+.topicLabels{margin-top:13px;font:400 13px/1.2 Arial,sans-serif;gap:5px}
+.topicLabels span{border-radius:8px;padding:5px 9px;background:#7377841a}
+.tile .topicLabels{opacity:var(--label);color:#454852}
+#reader .topicLabels span{background:#ffffff18;color:#eee}
+.stack .tile .topicLabels,.tiles .tile[hidden]{display:none}
+#reader .storyMedia{background:#15171e;color:#fff;text-align:left;padding:clamp(28px,4vw,70px) 5vw;font:400 16px/1.45 Arial,sans-serif}
+#reader .storyMedia header{position:static;display:block;margin:0 0 24px;padding:0;max-width:790px;background:none;color:white}
+#reader .storyMedia h3{font:500 clamp(26px,3vw,54px)/1.08 Arial,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+#reader .storyMedia p{color:#c3c8d6;font:400 clamp(16px,1.3vw,21px)/1.45 Arial,sans-serif;margin:16px 0}
+.storyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,34px)}
+.n2 .storyGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px}
+#world .storyGrid{grid-template-columns:2fr 1fr;max-width:none}
+#reader .storyMedia.n1{display:grid;grid-template-columns:1fr minmax(270px,38%);gap:4vw;align-items:center}
+.n1 .storyGrid{grid-template-columns:1fr}
+#reader .storyGrid figure{min-width:0;margin:0}
+.storyGrid figure>div{position:relative}
+#reader .storyGrid .cut{margin:0;border-radius:14px}
+#reader .storyGrid video,#reader .storyGrid a{display:block;width:100%;height:auto;position:relative;aspect-ratio:9/16;max-height:70svh;border-radius:14px;object-fit:contain;background:#08090d;overflow:hidden}
+#reader .storyGrid a img{display:block;width:100%;height:100%;object-fit:cover}
+.storyGrid a span,#loadTalk{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:white;color:#15171e;padding:12px 17px;border-radius:25px;font:500 15px Arial,sans-serif;cursor:pointer}
+.storyGrid figcaption{margin:12px 0 0;color:#dfe3ef;font-size:16px}
+@media(max-width:760px){
+.topics{gap:5px;margin-bottom:20px}.topics button{font-size:13px;padding:8px 11px}.tile .topicLabels{font-size:11px;gap:3px}.tile .topicLabels span{padding:4px 6px}
+#reader .storyMedia.n1{display:block}#reader .storyGrid{grid-template-columns:1fr;gap:26px}#reader .storyGrid figure{width:100%;max-width:440px;margin:auto}
+}

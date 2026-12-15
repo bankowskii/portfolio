@@ -92,7 +92,7 @@ sound.onclick=async()=>{
 };
 function soundLabel(){sound.textContent=film.paused||film.muted?'▶ Смотреть со звуком · 01:35':'Выключить звук'}
 for(const event of ['play','pause','volumechange'])film.addEventListener(event,soundLabel);
-let moving=all('.loop,video');
+let moving=all('.loop,video:not(.userClip)');
 let view=new IntersectionObserver(items=>items.forEach(({target:t,isIntersecting:on})=>{
  t.dataset.on=on?'1':'0';sync(t);
 }),{threshold:.1});
@@ -154,7 +154,7 @@ player.onclose=()=>$('.guestFilm').replaceChildren();
 const reader=$('#reader'),grid=$('.tiles'),catalog=$('#catalog'),spread=$('.spread'),pages=$('.pages');
 const meta=["MARTINEX · Digital-дирекция","Фильм MARTINEX","SHOP.MARTINEX · Онлайн-продажи","MARTINEX · Воронки в CRM","MARTINEX · Привлечение клиентов","«Реформа» · Продвижение клиник","ENTERESTET · Премия","ENTERESTET · Видео конгресса","MARTINEX Shenzhen Company","MARTINEX Georgia","OMRON × CS Medica","MARTINEX · Рост сообществ","Врачи и лидеры мнений","MARTINEX · Короткие видео","Stop Beauty Bullying","Каналы и сообщества","Опыт работы","Контакты","SHOP.MARTINEX · Чек и заказы","MARTINEX · Битрикс24","MESALTERA · Aqua Expert","GERnétic · Работа с блогерами","SKINASIL · Конкурс для врачей","HYALREPAIR · Интервью","Наталья Михайлова · Рост каналов","GLORIA · Поисковый трафик","GLORIA · ВКонтакте и рассылки","GLORIA · Выставки","iGenica Lab · RecomboColl","SHOP.MARTINEX · Лояльность","SHOP.MARTINEX · Карусель призов","ENTERESTET · Конгресс","«Реформа» · Дни красоты","MARTINEX · Публикации","SHOP.MARTINEX · Интеграции"];
 const order=[10,28,2,18,29,0,31,11,12,24,8,7,22,13,33,21,20,9,30,6,5,14,3,25,26,27,34,4,19,32,23];
-const videos=[7,12,24,13,14,5,32];
+const videos=[7,12,24,13,14,5,32,31,20,21,23];
 $('#projectCount').textContent='Все проекты · '+order.length;
 const parentOf=i=>i===1?0:i===15?11:i;
 const lookup=hash=>hash==='#design'?2:arc.findIndex(t=>t.hash===hash);
@@ -541,10 +541,10 @@ const cards=arc.map((a,i)=>{
 });
 cards.forEach(({a},i)=>{a.hidden=!order.includes(i)});order.forEach(i=>grid.append(cards[i].a));
 $('.arc').remove();
-function mini(){const pos=order.indexOf(current);spread.textContent=pos<0?'Проекты':(pos+1)+' / '+order.length}
+function mini(){const pool=list.includes(current)?list:order,pos=pool.indexOf(current);spread.textContent=pos<0?'Проекты':(pos+1)+' / '+pool.length}
 function openCase(i,source,route=true){
 
- const first=!reader.open;
+ pauseClips();const first=!reader.open;
  if(first)from=source;
  if(route)history[first?'pushState':'replaceState']({project:first||!!history.state?.project},'',arc[i].hash);
  current=parentOf(i);
@@ -568,7 +568,7 @@ function openCase(i,source,route=true){
 function shut(){
  if(!reader.open)return;
  if($('#igView').open)$('#igView').close();if($('#artView').open)$('#artView').close();if(player.open)player.close();if(dialog.open)dialog.close();
- reader.close();scenes.forEach(s=>s.hidden=true);
+ pauseClips();reader.close();scenes.forEach(s=>s.hidden=true);
  moving.filter(t=>t.closest('.tiles')).forEach(sync);
  from?.focus({preventScroll:true});current=-1
 }
@@ -576,8 +576,8 @@ function showCatalog(){
  const i=current;
  shut();
  history.replaceState(null,'','#catalog');
- if(order.includes(i)){index=order.indexOf(i);if(!fan)arc[i].scrollIntoView({block:'center',behavior:'instant'})}
- if(fan||!order.includes(i)||scrollY<catalog.offsetTop)catalog.scrollIntoView({behavior:'instant'});
+ if(list.includes(i)){index=list.indexOf(i);if(!fan)arc[i].scrollIntoView({block:'center',behavior:'instant'})}
+ if(fan||!list.includes(i)||scrollY<catalog.offsetTop)catalog.scrollIntoView({behavior:'instant'});
  paint()
 }
 function exitCase(){if(history.state?.project)history.back();else showCatalog()}
@@ -601,7 +601,7 @@ document.addEventListener('click',e=>{
 });
 function step(dir){
  if(reader.open){
- const pool=order;
+ const pool=list.includes(current)?list:order;
  openCase(pool[wrap(pool.includes(current)?pool.indexOf(current)+dir:dir>0?0:-1,pool.length)],$('.mini'),true)
  }else{index=wrap(index+dir,list.length);paint()}
 }
@@ -709,3 +709,39 @@ igView.querySelector('button').onclick=()=>igView.close();
 igView.onclick=e=>{if(e.target===igView)igView.close()};
 igView.onclose=()=>igBody.replaceChildren();
 window.addEventListener('popstate',()=>{if(igView.open)igView.close()});
+
+function pauseClips(except){for(const v of all('.userClip'))if(v!==except)v.pause()}
+document.addEventListener('play',e=>{if(e.target instanceof HTMLVideoElement&&!e.target.muted)pauseClips(e.target)},true);
+const talkBtn=$('#loadTalk');
+talkBtn.onclick=async()=>{
+ const v=talkBtn.previousElementSibling;
+ talkBtn.disabled=true;talkBtn.textContent='Загружаем видео…';
+ try{
+ const parts=await Promise.all([0,1].map(async n=>{const r=await fetch('media/clip-04.'+n+'.bin');if(!r.ok)throw Error();return r.arrayBuffer()}));
+ v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));v.controls=true;talkBtn.hidden=true;
+ if(reader.open&&!v.closest('.chapter').hidden)v.play().catch(()=>{});
+ }catch{talkBtn.disabled=false;talkBtn.textContent='Загрузить ещё раз'}
+};
+const topics=['E-commerce','SMM','Дизайн','Блогеры','PR','Видео','CRM','Реклама','События','Международные проекты','Стратегия','SEO','Лояльность','Управление'];
+const byProject={
+ cases:[13,10,5,2],shop:[0,2,13],crm:[6,13],performance:[7,1,11],clinic:[7,10,11],awards:[8,4],event:[8,1,5],world:[9,0,13],georgia:[9,0],research:[10,2],media:[1,2],speakers:[3,4,5],reels:[5,1],'stop-beauty-bullying':[4,5,1],basket:[0,10],bitrix:[13],mesaltera:[1,5],gernetic:[3,5,4],skinasil:[1,8],hyalrepair:[5,1],mikhailova:[1,4,5],'gloria-search':[11,7],'gloria-social':[1,7],'gloria-events':[8,4],igenica:[10,2],loyalty:[12,6,0],carousel:[12,0,2],congress:[8,7,6,5],'beauty-days':[8,7],press:[4],integrations:[0,13]
+};
+const chosen=new Set(),tagsFor=i=>byProject[scenes[i].id];
+const filters=document.createElement('div');filters.className='topics';filters.setAttribute('role','group');filters.setAttribute('aria-label','Показать проекты хотя бы по одной из выбранных тем');grid.before(filters);
+const totalLabel=$('#projectCount');totalLabel.setAttribute('aria-live','polite');
+for(const i of order){
+ const chips=document.createElement('div');chips.className='topicLabels';
+ for(const id of tagsFor(i)){const tag=document.createElement('span');tag.textContent=topics[id];chips.append(tag)}
+ arc[i].append(chips);scenes[i].querySelector('.projectBrief').append(chips.cloneNode(true));
+}
+['Все',...topics].forEach((name,n)=>{
+ const btn=document.createElement('button');btn.type='button';btn.textContent=name;btn.setAttribute('aria-pressed',String(!n));filters.append(btn);
+ btn.onclick=()=>{
+ if(!n)chosen.clear();else if(chosen.has(n-1))chosen.delete(n-1);else chosen.add(n-1);
+ list=chosen.size?order.filter(i=>tagsFor(i).some(t=>chosen.has(t))):order;
+ index=0;totalLabel.textContent=chosen.size?'Выбрано '+list.length+' из '+order.length:'Все проекты · '+order.length;
+ [...filters.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k?chosen.has(k-1):!chosen.size)));
+ refresh()
+ }
+});
+paint();
