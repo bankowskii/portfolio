@@ -415,3 +415,5 @@ body:has(#reader[open]){overflow:hidden}
 #reader .pages{color:#fafafa}#reader .pages #shop{color:#171717}.pages .sheet{scroll-margin:0}#reader #film .film{aspect-ratio:auto}#reader #film video{aspect-ratio:16/9}#reader .launch h2{overflow-wrap:normal;font-size:clamp(28px,4.35vw,82px)}.demo{min-width:0}#reader #career .sheet{grid-template-rows:auto auto auto auto}
 
 .workPic img{height:auto}#reader #career .sheet{grid-template-rows:auto auto auto}#reader .launch h2{overflow-wrap:anywhere}#reader #world h2{font-size:clamp(28px,4vw,70px)}.toolsBar .filters{flex-wrap:wrap}#reader #career .jobs{width:100%}@media(max-width:760px){#reader #career .workPic{width:min(65vw,280px)}.filters button{font-size:11px;padding:8px 7px}.toolsBar #mode{padding:8px}}
+
+#fullReel{display:block;text-align:center;padding:13px 10px;background:#1937ba;color:white;border-radius:28px;margin-top:8px;font-size:14px}dialog[aria-labelledby=caption] img{max-height:calc(95svh - 200px)}#reader .products{scrollbar-width:none}#reader .pages{scroll-behavior:auto}#reader .jump a{position:relative;z-index:2}

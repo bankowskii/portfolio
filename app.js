@@ -15,6 +15,7 @@ function show(i){
 }
 document.querySelectorAll('.still').forEach(button=>button.onclick=()=>{
  project=button.dataset.id;
+ $('#fullReel').href={"1":"https://www.instagram.com/reel/DYWn8wex9Ht/","2":"https://www.instagram.com/reel/DS4Y93fjSDP/","3":"https://www.instagram.com/reel/DTTSyWfDD86/","4":"https://www.instagram.com/reel/DQjBHqPDOp6/"}[project];
  $('#caption').textContent=button.textContent.trim();
  show(project==='2'?2:0);
  dialog.showModal();
@@ -208,14 +209,18 @@ function mini(){
 function openCase(i,source,route=true){
  const first=!reader.open;
  if(first)from=source;
- if(route)history[first?'pushState':'replaceState']({project:true},'',arc[i].hash);
+ if(route)history[first?'pushState':'replaceState']({project:first||!!history.state?.project},'',arc[i].hash);
  current=parentOf(i);
  scenes.forEach((s,k)=>s.hidden=parentOf(k)!==current);
  $('#caseTitle').textContent=names[current];mini();
  if(first)reader.showModal();
  reader.scrollTop=0;
  const target=location.hash==='#design'?$('#design'):scenes[i];
- pages.scrollTop+=target.getBoundingClientRect().top-pages.getBoundingClientRect().top;
+  pages.scrollTop=0;
+ const align=()=>{if(reader.open&&current===parentOf(i)&&!target.hidden)pages.scrollTop+=target.getBoundingClientRect().top-pages.getBoundingClientRect().top};
+ align();
+ if(first&&i===current)pages.scrollTop=0;
+ if(first&&i!==current)document.fonts.ready.then(align);
  if(!order.includes(current))spread.querySelector('[aria-current]')?.removeAttribute('aria-current');
  moving.filter(t=>t.closest('.tiles')).forEach(sync);
  if(!stop&&first){
@@ -235,7 +240,8 @@ function exitCase(){
  if(history.state?.project)history.back();
  else{shut();history.replaceState(null,'','#catalog');catalog.scrollIntoView()}
 }
-$('#closeCase').onclick=$('#leave').onclick=exitCase;
+$('#closeCase').onclick=exitCase;
+$('#leave').onclick=()=>{shut();history.replaceState(null,'','#catalog');catalog.scrollIntoView({behavior:'instant'});paint()};
 reader.oncancel=e=>{e.preventDefault();exitCase()};
 function route(){
  const i=lookup(location.hash);
