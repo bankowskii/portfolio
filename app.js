@@ -167,10 +167,14 @@ player.onclick=e=>{if(e.target===player)player.close()};
 player.onclose=()=>$('.guestFilm').replaceChildren();
 
 const reader=$('#reader'),grid=$('.tiles'),catalog=$('#catalog'),spread=$('.spread'),pages=$('.pages');
-const order=[0,14,2,5,1,7,3,4,11,6,9,10,12,13,8,15,16,17];
-const groups={'Все':order,'Видео':[14,1,5,7,13,12],'Бизнес':[0,2,3,4,8,5],'Медиа':[11,12,13,15,6,7,14],'Дизайн':[9,10],'Обо мне':[16,17]};
+const order=[5,14,0,6,12,8,9];
+const groups={'Все':order,'Видео':[0,6,12,5,14],'Международные':[8,9]};
+const parentOf=i=>[1,2,3,4,11,13,15].includes(i)?0:i===7?6:i;
+const parts=[0,1,2,3,4,11,13,15,5,6,7,8,9,10,12,14,16,17];
+parts.forEach(i=>pages.append(scenes[i]));
+const lookup=hash=>hash==='#design'?2:arc.findIndex(t=>t.hash===hash);
 const names=arc.map(a=>a.ariaLabel||a.getAttribute('aria-label'));
-const info=['8 брендов','Фильм о компании','50 млн ₽ в месяц на пике','4 уровня лояльности','≈60% квалифицированных лидов','3 видео из клиники','Международная премия','Видео с конгресса','Международные проекты','Figma','OMRON и iGenica Lab','70+ аккаунтов','Экспертный контент','Видеогалерея','Социальный проект · 01:35','Соцсети брендов','14+ лет в digital','Telegram и почта'];
+const info=['8 брендов · SHOP.MARTINEX · CRM · Reels','Фильм о компании','50 млн ₽ в месяц на пике','4 уровня лояльности','≈60% квалифицированных лидов','3 видео из клиники','Конгресс · Премия · Соцсети','Видео с конгресса','Представительство в Китае · Kaola','Локализация интернет-магазина','OMRON и iGenica Lab','70+ аккаунтов','Экспертный контент','Видеогалерея','Социальный проект · 01:35','Соцсети брендов','14+ лет в digital','Telegram и почта'];
 let list=order,fan=false,index=0,current=-1,from=null;
 const wrap=(k,n)=>(k%n+n)%n;
 const cards=arc.map((a,i)=>{
@@ -178,8 +182,8 @@ const cards=arc.map((a,i)=>{
  a.className='tile';a.title=names[i];
  a.innerHTML='<div class="art">'+art+(groups['Видео'].includes(i)?'<span class="watch">▶</span>':'')+'</div><div class="tileName">'+names[i]+' ↗</div><div class="info">'+info[i]+'</div>';
  const media=a.querySelector('img');
- if(i===1||i===7){
- const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.poster=media.src;v.dataset.video=i===1?'martinex.mp4':'event.mp4';v.preload='none';media.replaceWith(v);moving.push(v);view.observe(v)
+ if(i===0||i===6){
+ const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.poster=media.src;v.dataset.video=i===0?'martinex.mp4':'event.mp4';v.preload='none';media.replaceWith(v);moving.push(v);view.observe(v)
  }else if([12,13,15].includes(i)){
  media.dataset.anim='motion'+({12:1,13:3,15:4})[i]+'.png';media.dataset.still=media.src;moving.push(media);view.observe(media);
  }
@@ -190,13 +194,14 @@ order.forEach(i=>grid.append(cards[i].a));
 $('.arc').remove();
 const miniArt=i=>cards[i].art.replace(/id="([^"]+)"/g,'id="mini-$1"').replaceAll('url(#','url(#mini-');
 function mini(){
- const pool=list.includes(current)&&list.length>=5?list:order;
- const pos=pool.indexOf(current);
+ const pool=list.includes(current)?list:order;
+ const pos=Math.max(0,pool.indexOf(current));
  spread.replaceChildren();
- for(let k=-2;k<=2;k++){
+ const len=Math.min(pool.length,5),left=Math.floor((len-1)/2);
+ for(let k=-left;k<len-left;k++){
  const i=pool[wrap(pos+k,pool.length)],b=document.createElement('button');
  b.innerHTML=miniArt(i);b.title=names[i];b.setAttribute('aria-label',names[i]);b.style.setProperty('--k',k);b.style.zIndex=5-Math.abs(k);
- if(!k)b.setAttribute('aria-current','true');
+ if(i===current)b.setAttribute('aria-current','true');
  b.onclick=()=>openCase(i,b);spread.append(b)
  }
 }
@@ -204,13 +209,16 @@ function openCase(i,source,route=true){
  const first=!reader.open;
  if(first)from=source;
  if(route)history[first?'pushState':'replaceState']({project:true},'',arc[i].hash);
- current=i;
- scenes.forEach((s,k)=>s.hidden=k!==i);
- $('#caseTitle').textContent=names[i];mini();
+ current=parentOf(i);
+ scenes.forEach((s,k)=>s.hidden=parentOf(k)!==current);
+ $('#caseTitle').textContent=names[current];mini();
  if(first)reader.showModal();
- pages.scrollTop=0;reader.scrollTop=0;
+ reader.scrollTop=0;
+ const target=location.hash==='#design'?$('#design'):scenes[i];
+ pages.scrollTop+=target.getBoundingClientRect().top-pages.getBoundingClientRect().top;
+ if(!order.includes(current))spread.querySelector('[aria-current]')?.removeAttribute('aria-current');
  moving.filter(t=>t.closest('.tiles')).forEach(sync);
- if(!stop){
+ if(!stop&&first){
  const r=source?.getBoundingClientRect();
  const x=r?r.left+r.width/2:innerWidth/2,y=r?r.top+r.height/2:innerHeight;
  scenes[i].animate([{transformOrigin:x+'px '+(y-54)+'px',transform:'scale(.33) rotate(-4deg)',opacity:.25,borderRadius:'40px'},{transform:'scale(1)',opacity:1,borderRadius:'0'}],{duration:460,easing:'cubic-bezier(.15,.83,.21,1)'});
@@ -230,15 +238,15 @@ function exitCase(){
 $('#closeCase').onclick=$('#leave').onclick=exitCase;
 reader.oncancel=e=>{e.preventDefault();exitCase()};
 function route(){
- const i=arc.findIndex(a=>a.hash===location.hash);
+ const i=lookup(location.hash);
  if(i>=0)openCase(i,null,false);else shut()
 }
 addEventListener('popstate',route);
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(!a||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
- const i=arc.findIndex(t=>t.hash===a.hash);
- if(i>=0){e.preventDefault();openCase(i,a)}
+ const i=lookup(a.hash);
+ if(i>=0){e.preventDefault();if(a.hash==='#design'){history.replaceState(history.state,'','#design');openCase(i,a,false)}else openCase(i,a)}
  else if(['#catalog','#top'].includes(a.hash)){
  e.preventDefault();shut();history.replaceState(null,'',a.hash);$(a.hash).scrollIntoView({behavior:stop?'instant':'smooth'})
  }
@@ -246,7 +254,7 @@ document.addEventListener('click',e=>{
 function step(dir){
  if(reader.open){
  const pool=list.includes(current)?list:order;
- openCase(pool[wrap(pool.indexOf(current)+dir,pool.length)],$('.mini'),true)
+ openCase(pool[wrap(pool.includes(current)?pool.indexOf(current)+dir:dir>0?0:-1,pool.length)],$('.mini'),true)
  }else{index=wrap(index+dir,list.length);paint()}
 }
 for(const bar of all('.mini,.flip')){
@@ -281,7 +289,7 @@ function paint(){
  line.style.transform='scaleX('+clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
  const top=catalog.offsetTop,p=clamp(scrollY/top),w=document.documentElement.clientWidth;
  const q=stop?(p>.45?1:0):ease((p-.12)/.77),mobile=w<=760;
- cover.style.opacity=stop?1:1-ease(p*1.9);
+ cover.querySelector('h1').style.opacity=stop?1:1-ease(p*1.9);
  cover.style.setProperty('--out',stop?0:p);
  const mid=cover.offsetHeight/2+opening.offsetTop;
  grid.classList.toggle('landed',q===1);const count=Math.min(list.length,mobile?5:9);
