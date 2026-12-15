@@ -413,3 +413,5 @@ body:has(#reader[open]){overflow:hidden}
 @media(max-width:760px){.stack .tiles{height:min(105vw,56svh)}.stack .tile{width:min(66vw,42svh)}.stack .art{aspect-ratio:4/5}#reader .launch,.layouts,.feed{display:flex;flex-direction:column;align-items:stretch;gap:20px}.workPic:not(.wide){max-width:320px;align-self:center}.jump a,#awards .jump a{font-size:12px;padding:8px}.filters{min-width:0}.demo{padding:5%}.feed .cut{max-width:370px}.toolsBar{gap:4px}}
 
 #reader .pages{color:#fafafa}#reader .pages #shop{color:#171717}.pages .sheet{scroll-margin:0}#reader #film .film{aspect-ratio:auto}#reader #film video{aspect-ratio:16/9}#reader .launch h2{overflow-wrap:normal;font-size:clamp(28px,4.35vw,82px)}.demo{min-width:0}#reader #career .sheet{grid-template-rows:auto auto auto auto}
+
+.workPic img{height:auto}#reader #career .sheet{grid-template-rows:auto auto auto}#reader .launch h2{overflow-wrap:anywhere}#reader #world h2{font-size:clamp(28px,4vw,70px)}.toolsBar .filters{flex-wrap:wrap}#reader #career .jobs{width:100%}@media(max-width:760px){#reader #career .workPic{width:min(65vw,280px)}.filters button{font-size:11px;padding:8px 7px}.toolsBar #mode{padding:8px}}
