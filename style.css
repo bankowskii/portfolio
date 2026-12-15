@@ -138,7 +138,7 @@ a:hover i:is(.preview i,.thumb i){background:var(--blue);transform:translate(-50
 .arc a:hover,.arc a:focus-visible{z-index:5}.arc a:hover img{scale:1.18}
 .chapter{position:relative;margin:0 calc((100% - 100vw)/2);background:var(--ink);--run:42svh}
 .sheet{min-height:100svh;padding:clamp(36px,5vw,108px) max(5vw,calc((100vw - 1500px)/2));display:flex;flex-direction:column;justify-content:center;overflow:clip;background:var(--ink);transform-origin:center}
-.running .chapter{padding-bottom:var(--run)}
+.running .chapter:after{content:"";display:block;height:var(--run)}
 .running .sheet{position:sticky;top:var(--pin,0px);scale:calc(1 - var(--exit,0)*.09);border-radius:calc(var(--exit,0)*36px)}
 .running .chapter+.chapter{margin-top:-17svh;background:none}
 .running .chapter+.chapter .sheet{clip-path:inset(0 calc(var(--in,0)*7%) round calc(var(--in,0)*40px))}
@@ -185,3 +185,12 @@ a:hover i:is(.preview i,.thumb i){background:var(--blue);transform:translate(-50
 .cinema .sheet{height:60svh}.cinema{--run:26svh}.photo p{margin-bottom:10px}
 }
 body:not(.running) .opening{height:auto}body:not(.running) .shots img:not(:first-child){display:none}
+
+.coverAB h1 em,.sheet h2 em{font-style:italic}
+.coverAB h1 em{color:inherit}
+@media(min-width:761px){.arc a{width:min(10.5vw,19svh)}}
+@media(min-width:761px) and (min-aspect-ratio:2/1){.arc a{width:10vw;aspect-ratio:2}}
+@media(max-width:760px){.coverAB h1 em{font-size:.96em}.coverAB h1{letter-spacing:-.068em}}
+.shopScene p,.international p{line-height:1.45}
+.running .chapter .sheet{will-change:auto}
+@media(prefers-reduced-motion:reduce){.field i{transition:none}}

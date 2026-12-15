@@ -136,9 +136,9 @@ function renderStory(){
   cover.style.setProperty('--out',p);
   const gap=arc[0].offsetWidth*1.04;
   arc.forEach((a,i)=>{
-   let d=(i-5-p*6),x=d*gap,r=x/w,y=(r*r*0.52-r*.09-.035)*w;
+   let d=(i-5-p*6),x=d*gap,r=x/w,y=(r*r*0.44-r*.07-.012)*w;
    const lift=clamp((p-.64)/.36),focus=i===11?lift:0;
-   a.style.transform='translate(-50%,-50%) translate('+x*(1-focus)+'px,'+(y*(1-focus)+lift*(i===11?0:170))+'px) rotate('+((r*.98-.09)*(1-focus))+'rad) scale('+(1+focus*3.2)+')';
+   a.style.transform='translate(-50%,-50%) translate('+x*(1-focus)+'px,'+(y*(1-focus)+lift*(i===11?0:230))+'px) rotate('+((r*.98-.09)*(1-focus))+'rad) scale('+(1+focus*2.7)+')';
    a.style.zIndex=focus?4:'';a.tabIndex=Math.abs(x)>w*.49?-1:0;
   });
  }
