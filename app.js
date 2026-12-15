@@ -32,12 +32,14 @@ let stop=reduced.matches;
 const change=new IntersectionObserver(items=>items.forEach(({target:t,isIntersecting:on})=>{
  if(on){t.classList.add('entered');change.unobserve(t)}
 }),{threshold:.12});
-all('.compare,.kicker,.design a,.examples a,.jobs>div').forEach(t=>change.observe(t));
+all('.sbbStage,.compare,.kicker,.design a,.examples a,.jobs>div').forEach(t=>change.observe(t));
 async function start(v){
  if(v.dataset.busy)return;
  if(!v.getAttribute('src')){
   v.dataset.busy='1';
-  if(v.dataset.video==='event.mp4'){
+  if(v===film){
+   loadingFilm=loadBeauty();await loadingFilm;
+  }else if(v.dataset.video==='event.mp4'){
    try{
     const data=await Promise.all([0,1,2].map(async n=>{let r=await fetch('event'+n+'.bin');if(!r.ok)throw Error();return r.arrayBuffer()}));
     v.src=URL.createObjectURL(new Blob(data,{type:'video/mp4'}));
@@ -54,6 +56,41 @@ function sync(t){
   if(t.getAttribute('src')!==src)t.src=src;
  }else if(active)start(t);else t.pause();
 }
+const film=$('.sbb video'),sound=$('.sbbPlay');
+let loadingFilm;
+async function loadBeauty(fallback=false){
+ try{
+  if(!fallback&&'serviceWorker' in navigator){
+   try{
+    await navigator.serviceWorker.register('./film-worker.js');
+    await Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,3000))]);
+    if(navigator.serviceWorker.controller){
+     film.onerror=()=>{film.onerror=null;loadBeauty(true)};
+     film.src='beauty.mp4';return;
+    }
+   }catch{}
+  }
+  const bytes=await Promise.all(Array.from({length:8},async(_,i)=>{
+   const r=await fetch('beauty'+i+'.bin');if(!r.ok)throw Error();return r.arrayBuffer();
+  }));
+  film.src=URL.createObjectURL(new Blob(bytes,{type:'video/mp4'}));
+  if(fallback&&!stop&&film.dataset.on==='1'&&!film.dataset.manual)film.play().catch(()=>{});
+ }catch{sound.textContent='Повторить загрузку'}
+}
+sound.onclick=async()=>{
+
+ if(!film.getAttribute('src')){
+  sound.textContent='Загрузка…';
+  await (loadingFilm&&film.dataset.busy?loadingFilm:start(film));
+  if(!film.getAttribute('src'))return;
+ }
+ film.muted=!film.muted&&!film.paused;
+ if(!film.muted&&film.currentTime>0&&!film.dataset.heard)film.currentTime=0;
+ if(!film.muted)film.dataset.heard='1';
+ film.play().catch(()=>{sound.textContent='▶ Продолжить со звуком'});
+};
+function soundLabel(){sound.textContent=film.paused||film.muted?'▶ Смотреть со звуком · 01:35':'Выключить звук'}
+for(const event of ['play','pause','volumechange'])film.addEventListener(event,soundLabel);
 let moving=all('.loop,video');
 let view=new IntersectionObserver(items=>items.forEach(({target:t,isIntersecting:on})=>{
  t.dataset.on=on?'1':'0';sync(t);
@@ -63,7 +100,7 @@ moving.forEach(t=>{if(t.tagName==='VIDEO'){
  t.addEventListener('pause',()=>{if(!stop&&t.dataset.on==='1'&&!document.hidden&&t.controls)t.dataset.manual='1'});
  t.addEventListener('play',()=>delete t.dataset.manual);
  if(t.controls&&reduced.matches&&t.dataset.video==='martinex.mp4')t.src=t.dataset.video;
- if(t.controls)t.addEventListener('pointerdown',()=>{if(!t.getAttribute('src'))start(t)});
+ if(t.controls&&t!==film)t.addEventListener('pointerdown',()=>{if(!t.getAttribute('src'))start(t)});
 }view.observe(t)});
 function motion(){
  document.body.classList.toggle('stopped',stop);
