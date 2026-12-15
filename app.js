@@ -268,7 +268,7 @@ for(const bar of all('.mini,.flip')){
 }
 $('.pick').onclick=e=>openCase(list[index],e.currentTarget);
 document.addEventListener('keydown',e=>{
- if($("#artView").open||dialog.open||player.open||e.target.matches('video,input')||(!reader.open&&!fan))return;
+ if($("#igView").open||$("#artView").open||dialog.open||player.open||e.target.matches('video,input')||(!reader.open&&!fan))return;
  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
 });
 for(const el of [grid,spread]){
@@ -357,3 +357,18 @@ artView.onclick=e=>{if(e.target===artView)artView.close()};
 artView.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();selectWork(artIndex+(e.key==='ArrowRight'?1:-1))}};
 artView.addEventListener('cancel',e=>e.stopPropagation());
 window.addEventListener('popstate',()=>{if(artView.open)artView.close()});
+
+const igView=$('#igView'),igBody=igView.querySelector('section');
+for(const btn of all('.igCard'))btn.onclick=()=>{
+ const id=btn.dataset.clip,iframe=document.createElement('iframe');
+ iframe.title=$('#igName').textContent=btn.querySelector('strong').textContent;
+ igView.querySelector('a').href='https://www.instagram.com/martinex_official/reel/'+id+'/';
+ iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+ iframe.src='https://www.instagram.com/reel/'+id+'/embed/';
+ igBody.replaceChildren(iframe);
+ igView.showModal();
+};
+igView.querySelector('button').onclick=()=>igView.close();
+igView.onclick=e=>{if(e.target===igView)igView.close()};
+igView.onclose=()=>igBody.replaceChildren();
+window.addEventListener('popstate',()=>{if(igView.open)igView.close()});
