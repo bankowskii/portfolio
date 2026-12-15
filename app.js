@@ -28,7 +28,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')toggle(false);
  if(dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(frame+(e.key==='ArrowRight'?1:-1));
 });
-const all=s=>[...document.querySelectorAll(s)],pause=$('#motion'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const all=s=>[...document.querySelectorAll(s)],reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let stop=reduced.matches;
 const change=new IntersectionObserver(items=>items.forEach(({target:t,isIntersecting:on})=>{
  if(on){t.classList.add('entered');change.unobserve(t)}
@@ -105,12 +105,9 @@ moving.forEach(t=>{if(t.tagName==='VIDEO'){
 }view.observe(t)});
 function motion(){
  document.body.classList.toggle('stopped',stop);
- pause.textContent=stop?'▶':'Ⅱ';
- pause.title=stop?'Включить движение':'Остановить движение';
- pause.setAttribute('aria-label',pause.title);
  moving.forEach(sync);
 }
-motion();pause.onclick=()=>{stop=!stop;motion()};
+motion();
 document.addEventListener('visibilitychange',motion);
 reduced.addEventListener('change',e=>{stop=e.matches;motion()});
 all('.thumb img').forEach((img,i)=>{const backup=()=>{img.onerror=null;img.remove();};if(img.complete&&!img.naturalWidth)backup();else img.onerror=backup});
