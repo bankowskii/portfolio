@@ -791,3 +791,7 @@ header nav{gap:clamp(24px,4vw,64px)}
  .homeBlock{min-height:190px;border-radius:18px;padding:22px}
  header nav{gap:20px}
 }
+
+.brand svg{display:block;width:34px;height:34px;overflow:visible}
+.brand:after{width:5px;height:5px;margin:0;position:absolute;right:5px;bottom:7px}
+.homeBlockFoot:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
