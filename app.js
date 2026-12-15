@@ -538,6 +538,44 @@ const cards=arc.map((a,i)=>{
 });
 cards.forEach(({a},i)=>{a.hidden=!order.includes(i)});order.forEach(i=>grid.append(cards[i].a));
 $('.arc').remove();
+
+const caseGroups={
+ all:order,
+ commerce:[2,9,18,28,29,30,34],
+ digital:[0,3,8,10,19,28,29,30],
+ marketing:[4,5,6,11,25,26,27,31,32],
+ content:[7,12,13,14,20,21,22,23,24,33]
+};
+const caseRange=$('#caseRange'),caseRangeLabel=$('#caseRangeLabel'),openSelected=$('#openSelectedCase');
+function syncCaseScrubber(){
+ const max=Math.max(0,list.length-1);
+ caseRange.max=String(max);
+ index=Math.min(index,max);
+ caseRange.value=String(index);
+ caseRangeLabel.textContent=list.length?(index+1)+' / '+list.length:'0 / 0';
+ cards.forEach(({a})=>a.classList.remove('scrubSelected'));
+ if(list.length)cards[list[index]]?.a.classList.add('scrubSelected');
+ openSelected.disabled=!list.length;
+}
+all('.caseFilter').forEach(button=>button.addEventListener('click',()=>{
+ all('.caseFilter').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});
+ list=caseGroups[button.dataset.filter]||order;
+ index=0;refresh();syncCaseScrubber();
+}));
+caseRange.addEventListener('input',()=>{
+ index=Number(caseRange.value);syncCaseScrubber();
+ const selected=list[index];
+ if(selected!==undefined){
+  const card=cards[selected].a;
+  card.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
+ }
+});
+openSelected.addEventListener('click',()=>{
+ const selected=list[index];
+ if(selected!==undefined)openCase(selected,openSelected);
+});
+syncCaseScrubber();
+
 function mini(){const pool=list.includes(current)?list:order,pos=pool.indexOf(current);spread.textContent=pos<0?'Проекты':(pos+1)+' / '+pool.length}
 function openCase(i,source,route=true){
 
@@ -623,7 +661,8 @@ $('#mode').onclick=()=>{fan=!fan;refresh()};
 function refresh(){
  catalog.classList.toggle('stack',fan);$('.flip').hidden=!fan;$('#mode').textContent=fan?'Сетка':'Веер';
  cards.forEach(({a},i)=>{a.hidden=!list.includes(i);a.style.order=list.indexOf(i)});
- catalog.scrollIntoView({behavior:'instant'});paint()
+ catalog.scrollIntoView({behavior:'instant'});paint();
+ if(typeof syncCaseScrubber==='function')syncCaseScrubber()
 }
 function paint(){
  line.style.transform='scaleX('+clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
