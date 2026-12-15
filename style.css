@@ -515,3 +515,8 @@ body:has(#reader[open]){overflow:hidden}
 .congressData p{margin:0 0 24px}.congressData dl{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:clamp(14px,1.2vw,20px);margin-bottom:0}
 .congressData dd{margin:0;text-align:right}.prizeArt{min-width:0}
 #reader #congress .jump{display:flex;gap:12px 20px;flex-wrap:wrap}
+
+.dayPlay{width:100%;display:grid;place-items:center;position:relative;overflow:hidden;padding:0;border:0;border-radius:16px;background:#191919;cursor:pointer}
+.dayPlay img{width:100%;display:block}.dayPlay span{position:absolute;background:#111b;color:white;border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;width:68px;height:68px;font-size:23px}
+.dayPlay:hover span{background:#1937ba}#clinic .brandCopy>a{display:inline-block;margin-bottom:16px}
+.dayPlay{min-height:180px;aspect-ratio:16/9}.dayPlay img{position:absolute;inset:0;height:100%;object-fit:cover}
