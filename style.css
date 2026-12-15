@@ -686,3 +686,5 @@ body:has(#reader[open]){overflow:hidden}
 .topics{gap:5px;margin-bottom:20px}.topics button{font-size:13px;padding:8px 11px}.tile .topicLabels{font-size:11px;gap:3px}.tile .topicLabels span{padding:4px 6px}
 #reader .storyMedia.n1{display:block}#reader .storyGrid{grid-template-columns:1fr;gap:26px}#reader .storyGrid figure{width:100%;max-width:440px;margin:auto}
 }
+
+.topicLabels span{max-width:100%;overflow-wrap:anywhere;line-height:1.28}.topics button{max-width:100%;text-wrap:balance}@media(max-width:760px){.topics button{font-size:13px;padding:8px 10px}.tile .topicLabels span{font-size:11px;text-wrap:pretty}}

@@ -722,14 +722,122 @@ talkBtn.onclick=async()=>{
  if(reader.open&&!v.closest('.chapter').hidden)v.play().catch(()=>{});
  }catch{talkBtn.disabled=false;talkBtn.textContent='Загрузить ещё раз'}
 };
-const topics=['E-commerce','SMM','Дизайн','Блогеры','PR','Видео','CRM','Реклама','События','Международные проекты','Стратегия','SEO','Лояльность','Управление'];
+const topics=["Маркетинговые исследования","SMM, блогеры и PR","Фото- и видеопродакшн","Привлечение и реклама","Управление клиентами","E-com"];
 const byProject={
- cases:[13,10,5,2],shop:[0,2,13],crm:[6,13],performance:[7,1,11],clinic:[7,10,11],awards:[8,4],event:[8,1,5],world:[9,0,13],georgia:[9,0],research:[10,2],media:[1,2],speakers:[3,4,5],reels:[5,1],'stop-beauty-bullying':[4,5,1],basket:[0,10],bitrix:[13],mesaltera:[1,5],gernetic:[3,5,4],skinasil:[1,8],hyalrepair:[5,1],mikhailova:[1,4,5],'gloria-search':[11,7],'gloria-social':[1,7],'gloria-events':[8,4],igenica:[10,2],loyalty:[12,6,0],carousel:[12,0,2],congress:[8,7,6,5],'beauty-days':[8,7],press:[4],integrations:[0,13]
+ "cases": [
+  1,
+  2,
+  3
+ ],
+ "shop": [
+  5
+ ],
+ "crm": [
+  4
+ ],
+ "performance": [
+  3,
+  1
+ ],
+ "clinic": [
+  3
+ ],
+ "awards": [
+  1
+ ],
+ "event": [
+  2,
+  1
+ ],
+ "world": [
+  5
+ ],
+ "georgia": [
+  5
+ ],
+ "research": [
+  0
+ ],
+ "media": [
+  1,
+  2
+ ],
+ "speakers": [
+  1,
+  2
+ ],
+ "reels": [
+  2,
+  1
+ ],
+ "stop-beauty-bullying": [
+  1,
+  2
+ ],
+ "basket": [
+  5
+ ],
+ "bitrix": [],
+ "mesaltera": [
+  2,
+  1
+ ],
+ "gernetic": [
+  1,
+  2
+ ],
+ "skinasil": [
+  1
+ ],
+ "hyalrepair": [
+  2,
+  1
+ ],
+ "mikhailova": [
+  1,
+  2
+ ],
+ "gloria-search": [
+  3
+ ],
+ "gloria-social": [
+  1,
+  3
+ ],
+ "gloria-events": [
+  3,
+  1
+ ],
+ "igenica": [
+  0
+ ],
+ "loyalty": [
+  4,
+  5
+ ],
+ "carousel": [
+  4,
+  5
+ ],
+ "congress": [
+  3,
+  4
+ ],
+ "beauty-days": [
+  3
+ ],
+ "press": [
+  1
+ ],
+ "integrations": [
+  5
+ ]
 };
 const chosen=new Set(),tagsFor=i=>byProject[scenes[i].id];
 const filters=document.createElement('div');filters.className='topics';filters.setAttribute('role','group');filters.setAttribute('aria-label','Показать проекты хотя бы по одной из выбранных тем');grid.before(filters);
 const totalLabel=$('#projectCount');totalLabel.setAttribute('aria-live','polite');
 for(const i of order){
+ if(!tagsFor(i).length)continue;
  const chips=document.createElement('div');chips.className='topicLabels';
  for(const id of tagsFor(i)){const tag=document.createElement('span');tag.textContent=topics[id];chips.append(tag)}
  arc[i].append(chips);scenes[i].querySelector('.projectBrief').append(chips.cloneNode(true));
