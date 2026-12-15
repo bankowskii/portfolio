@@ -760,3 +760,12 @@ p,li,dd,dt,h1,h2,h3,h4,.tileName,.info{overflow-wrap:anywhere}
   html{scroll-behavior:auto}
   #reader .pages{scroll-behavior:auto}
 }
+
+
+/* Editorial / physician PR case image: preserve the full photograph */
+#press .pressList{min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px;background:#15171e;padding:clamp(8px,1.4vw,18px)}
+#press .pressList img{display:block;width:100%;height:auto;max-height:min(52vh,480px);object-fit:contain;object-position:center;margin:0;border-radius:10px;background:#15171e}
+@media(max-width:760px){
+ #press .pressList{padding:8px}
+ #press .pressList img{width:100%;max-height:42vh;object-fit:contain}
+}
