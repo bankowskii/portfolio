@@ -520,3 +520,8 @@ body:has(#reader[open]){overflow:hidden}
 .dayPlay img{width:100%;display:block}.dayPlay span{position:absolute;background:#111b;color:white;border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;width:68px;height:68px;font-size:23px}
 .dayPlay:hover span{background:#1937ba}#clinic .brandCopy>a{display:inline-block;margin-bottom:16px}
 .dayPlay{min-height:180px;aspect-ratio:16/9}.dayPlay img{position:absolute;inset:0;height:100%;object-fit:cover}
+
+#reader #speakers .jump{display:flex;flex-wrap:wrap;gap:12px 24px;margin:20px 0}
+#reader .pressList a{display:block;font:400 clamp(18px,1.7vw,30px)/1.25 Arial;border-top:1px solid #ffffff50;padding:18px 0}
+#reader .pressList a small{display:block;font:14px Arial;margin-bottom:8px;color:#c5c6cf}
+#reader .pressList a:hover{text-decoration:underline}
