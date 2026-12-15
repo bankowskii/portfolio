@@ -126,6 +126,7 @@ function selectStage(i){
 }
 steps.forEach((b,i)=>b.onclick=()=>{manualStage=i;previousY=scrollY;selectStage(i);schedule()});
 
+const passTitle=$('.passTitle');
 const nav=$('.navigator'),indexLink=$('.indexLink'),back=$('.upCase'),forward=$('.downCase');
 const deck=scenes.map((node,i)=>{
  const sheet=node.firstElementChild,frame=document.createElement('div');
@@ -177,6 +178,10 @@ function renderStory(){
  const active=deck[i],progress=clamp((y-active.start)/active.travel);
  const open=intro?ease((t-.6)/.4):(k===n-1?1:t<.5?1-ease(t/.48):ease((t-.52)/.48));
  const dock=open;
+ const labelAlpha=(1-ease(open/.32))*(intro?ease((t-.36)/.2):ease(Math.abs(t-.5)/.08));
+ passTitle.style.opacity=labelAlpha;
+ passTitle.style.transform='translateY('+((1-labelAlpha)*16)+'px)';
+ if(passTitle.textContent!==active.name)passTitle.textContent=active.name;
  cover.style.setProperty('--out',hero);cover.style.opacity=1-hero;
  cover.style.visibility=hero===1?'hidden':'visible';
  $('header').style.opacity=1-hero;
@@ -240,3 +245,26 @@ pause.addEventListener('click',resizeStory);reduced.addEventListener('change',re
 document.addEventListener('toggle',resizeStory,true);
 const sizes=new ResizeObserver(resizeStory);deck.forEach(d=>sizes.observe(d.sheet));
 renderStory();
+
+let moveFrame;
+function cancelTravel(){cancelAnimationFrame(moveFrame)}
+for(const event of ['wheel','touchstart','keydown','pointerdown','popstate'])addEventListener(event,cancelTravel,{passive:true});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||stop||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+ const target=deck.findIndex(d=>d.node.id===a.hash.slice(1));
+ if(target<0)return;
+ const start=scrollY,fromTop=start<deck[0].start;
+ if(fromTop?target!==0:Math.abs(target-selected)>1)return;
+ e.preventDefault();cancelTravel();
+ const duration=fromTop?1050:900;
+ let began;
+ function advance(now){
+  if(!began)began=now;
+  const t=clamp((now-began)/duration);
+  window.scrollTo(0,mix(start,deck[target].start,ease(t)));
+  if(t<1)moveFrame=requestAnimationFrame(advance);
+  else if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+ }
+ moveFrame=requestAnimationFrame(advance);
+});

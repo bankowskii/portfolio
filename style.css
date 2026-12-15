@@ -263,3 +263,13 @@ body:not(.running) .arc{display:none}
 }
 @media(max-height:520px){.running{--dock:58px!important}.running .profession{display:none}.running .explore{bottom:0}.running .coverAB{padding-top:48px}}
 @media print{.running .chapter{height:auto!important}.running .frame{position:static;transform:none;visibility:visible;height:auto}.running .sheet{transform:none!important}.arc,.navigator{display:none!important}}
+
+.passTitle{position:fixed;inset:13svh 4vw auto;pointer-events:none;z-index:6;text-align:center;color:#161616;font:italic clamp(25px,5.5vw,110px)/1 Georgia,serif;letter-spacing:-.06em;opacity:0}
+body:not(.running) .passTitle{display:none}
+.running .arc svg{display:block}
+.running .arc a{box-shadow:0 3px 12px #160e0821}
+.running .arc a[href="#career"] img{object-position:center 32%}
+.running .frame:not(.present) *{animation-play-state:paused!important}
+.running .navigator .indexLink{line-height:1.04}
+.running .navigator .indexLink span{line-height:1.35}
+@media(max-height:500px){.passTitle{top:7svh}}
