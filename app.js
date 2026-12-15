@@ -4,7 +4,7 @@ function toggle(open){
  burger.setAttribute('aria-expanded',String(open));
  burger.textContent=open?'Закрыть':'Меню';
 }
-document.addEventListener('click',e=>toggle(burger.contains(e)&&!menu.classList.contains('show')));
+document.addEventListener('click',e=>toggle(burger.contains(e.target)&&!menu.classList.contains('show')));
 let project,frame;
 function show(i){
  frame=(i+3)%3;
