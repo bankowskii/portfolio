@@ -62,6 +62,7 @@ moving.forEach(t=>{if(t.tagName==='VIDEO'){
  t.autoplay=false;t.muted=true;
  t.addEventListener('pause',()=>{if(!stop&&t.dataset.on==='1'&&!document.hidden&&t.controls)t.dataset.manual='1'});
  t.addEventListener('play',()=>delete t.dataset.manual);
+ if(t.controls&&reduced.matches&&t.dataset.video==='martinex.mp4')t.src=t.dataset.video;
  if(t.controls)t.addEventListener('pointerdown',()=>{if(!t.getAttribute('src'))start(t)});
 }view.observe(t)});
 function motion(){
