@@ -268,7 +268,7 @@ for(const bar of all('.mini,.flip')){
 }
 $('.pick').onclick=e=>openCase(list[index],e.currentTarget);
 document.addEventListener('keydown',e=>{
- if(dialog.open||player.open||e.target.matches('video,input')||(!reader.open&&!fan))return;
+ if($("#artView").open||dialog.open||player.open||e.target.matches('video,input')||(!reader.open&&!fan))return;
  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
 });
 for(const el of [grid,spread]){
@@ -334,3 +334,26 @@ if(!reader.open&&!stop&&scrollY===0)list.slice(0,9).forEach((i,j)=>{
  a.animate([{transform:'translate('+(innerWidth/2-a.offsetWidth/2-grid.getBoundingClientRect().left-a.offsetLeft)+'px,'+(midpoint()-a.offsetTop-grid.getBoundingClientRect().top-a.firstElementChild.offsetHeight/2)+'px) scale(.16)',opacity:0},{transform:a.style.transform,opacity:a.style.opacity}],{duration:760,delay:Math.abs(j-4)*55,fill:'backwards',easing:'cubic-bezier(.22,.85,.25,1)'})
 });
 function midpoint(){return opening.offsetTop+cover.offsetHeight/2}
+
+const artView=$('#artView'),artFrame=$('#artView .artFrame');
+let works=[],artIndex=0;
+function selectWork(n){
+ artIndex=wrap(n,works.length);
+ const source=works[artIndex],img=source.querySelector('img').cloneNode();
+ img.loading='eager';
+ artFrame.style.setProperty('--ratio',source.offsetWidth/source.offsetHeight);
+ artFrame.replaceChildren(img);
+ $('#artName').textContent=img.alt;
+ $('#artView small').textContent=(artIndex+1)+' / '+works.length;
+ all('#artView .row:last-child button').forEach(b=>b.hidden=works.length===1)
+}
+all('.cut').forEach(b=>b.onclick=()=>{
+ works=[...b.closest('.chapter').querySelectorAll('.cut')];
+ selectWork(works.indexOf(b));artView.showModal()
+});
+const [closeArt,prevArt,nextArt]=all('#artView button');
+closeArt.onclick=()=>artView.close();prevArt.onclick=()=>selectWork(artIndex-1);nextArt.onclick=()=>selectWork(artIndex+1);
+artView.onclick=e=>{if(e.target===artView)artView.close()};
+artView.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();selectWork(artIndex+(e.key==='ArrowRight'?1:-1))}};
+artView.addEventListener('cancel',e=>e.stopPropagation());
+window.addEventListener('popstate',()=>{if(artView.open)artView.close()});

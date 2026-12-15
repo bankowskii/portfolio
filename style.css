@@ -417,3 +417,8 @@ body:has(#reader[open]){overflow:hidden}
 .workPic img{height:auto}#reader #career .sheet{grid-template-rows:auto auto auto}#reader .launch h2{overflow-wrap:anywhere}#reader #world h2{font-size:clamp(28px,4vw,70px)}.toolsBar .filters{flex-wrap:wrap}#reader #career .jobs{width:100%}@media(max-width:760px){#reader #career .workPic{width:min(65vw,280px)}.filters button{font-size:11px;padding:8px 7px}.toolsBar #mode{padding:8px}}
 
 #fullReel{display:block;text-align:center;padding:13px 10px;background:#1937ba;color:white;border-radius:28px;margin-top:8px;font-size:14px}dialog[aria-labelledby=caption] img{max-height:calc(95svh - 200px)}#reader .products{scrollbar-width:none}#reader .pages{scroll-behavior:auto}#reader .jump a{position:relative;z-index:2}
+
+.cut,#artView .artFrame{position:relative;overflow:hidden;padding:0;width:100%;border:none}
+.cut{cursor:zoom-in}.cut:hover{outline:2px solid #416bff;outline-offset:3px}
+#reader .cut img,#artView .artFrame img{display:block;position:absolute;max-width:none;max-height:none;height:auto;margin:0;border-radius:0;pointer-events:none}
+#artView{width:min(94vw,940px);max-height:96dvh;padding:18px;color:white}#artView .artFrame{width:min(100%,calc((90dvh - 135px)*var(--ratio)));aspect-ratio:var(--ratio);margin:14px auto;border-radius:7px}#artView::backdrop{background:#000d}#artView button{min-height:42px}
