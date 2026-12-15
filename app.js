@@ -113,3 +113,65 @@ motion();pause.onclick=()=>{stop=!stop;motion()};
 document.addEventListener('visibilitychange',motion);
 reduced.addEventListener('change',e=>{stop=e.matches;motion()});
 all('.thumb img').forEach((img,i)=>{const backup=()=>{img.onerror=null;img.remove();};if(img.complete&&!img.naturalWidth)backup();else img.onerror=backup});
+
+const scenes=all('.chapter'),arc=all('.arc a'),opening=$('.opening'),cover=$('.coverAB'),steps=all('.steps button'),viz=$('.viz');
+const states=[['≈100 000','клиентов B2B и B2C'],['3 критерия','активность, оборот, покупки'],['4 уровня','накопительной программы'],['Повторный заказ','персональные сообщения']];
+const clamp=n=>Math.min(1,Math.max(0,n)),line=document.createElement('div');
+line.id='readline';document.body.append(line);
+let activeStep=-1,pending=false,manualStage=-1,previousY=0;
+function selectStage(i){
+ if(activeStep===i)return;
+ activeStep=i;steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ viz.dataset.step=i;viz.querySelector('b').textContent=states[i][0];viz.querySelector('span').textContent=states[i][1]
+}
+steps.forEach((b,i)=>b.onclick=()=>{manualStage=i;previousY=scrollY;selectStage(i);schedule()});
+const flow=all('#design .canvas img,#research article,#media .growth article,.examples a,.gallery button,.jobs>div,.sbbLead,.international,.event,#contact h2');
+function renderStory(){
+ pending=false;
+ document.body.classList.toggle('running',!stop);
+ const w=innerWidth,h=innerHeight;
+ line.style.transform='scaleX('+clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-h))+')';
+ const o=opening.getBoundingClientRect(),p=stop?0:clamp(-o.top/Math.max(1,o.height-cover.offsetHeight));
+ if(o.bottom>-100||stop){
+  cover.style.setProperty('--out',p);
+  const gap=arc[0].offsetWidth*1.04;
+  arc.forEach((a,i)=>{
+   let d=(i-5-p*6),x=d*gap,r=x/w,y=(r*r*0.52-r*.09-.035)*w;
+   const lift=clamp((p-.64)/.36),focus=i===11?lift:0;
+   a.style.transform='translate(-50%,-50%) translate('+x*(1-focus)+'px,'+(y*(1-focus)+lift*(i===11?0:170))+'px) rotate('+((r*.98-.09)*(1-focus))+'rad) scale('+(1+focus*3.2)+')';
+   a.style.zIndex=focus?4:'';a.tabIndex=Math.abs(x)>w*.49?-1:0;
+  });
+ }
+ scenes.forEach((s,i)=>{
+  const box=s.getBoundingClientRect(),sheet=s.firstElementChild,sh=sheet.offsetHeight;
+  const pin=Math.min(0,h-sh);
+  sheet.style.setProperty('--pin',pin+'px');
+  if(!stop&&(box.bottom<-10||box.top>h+10))return;
+  const distance=box.height-sh,progress=stop?0:clamp((pin-box.top)/Math.max(1,distance));
+  sheet.style.setProperty('--exit',stop?0:clamp((progress-.71)/.29));
+  sheet.style.setProperty('--in',stop?0:clamp(box.top/h));
+  if(i===0){const belt=s.querySelector('.products>div');belt.style.transform='translateX('+(-Math.max(0,belt.scrollWidth/2-w*.82)*clamp(progress*1.42))+'px)'}
+  if(s.id==='crm'){
+   if(Math.abs(scrollY-previousY)>35&&!stop)manualStage=-1;
+   selectStage(manualStage!==-1?manualStage:Math.min(3,Math.floor(progress*4.85)));
+  }
+  if(s.id==='performance')s.style.setProperty('--angle',216*(stop?1:clamp((h*.74-box.top)/(h*.74)))+'deg');
+  s.querySelectorAll('.shots img').forEach((img,j)=>{
+   const q=j?clamp((progress-.05-(j-1)*.34)*3.1):1;
+   img.style.clipPath='inset('+(100-100*q)+'% 0 0)';
+   img.style.transform='scale('+(1+.09*(1-q))+')'
+  });
+ });
+ all('.compare').forEach(el=>el.style.setProperty('--fill',stop?1:clamp((h-el.getBoundingClientRect().top)/(h*.44))));
+ flow.forEach((el,i)=>{
+  const rect=el.getBoundingClientRect(),t=stop?0:clamp((rect.top-h*.57)/(h*.46));
+  if(el.matches('.canvas img')){el.style.translate='0 '+(-clamp((h-rect.top)/h)*5)+'%';return}
+  el.style.translate=((i%2?1:-1)*t*3)+'vw '+(t*32)+'px';
+  el.style.scale=1-.09*t;
+  el.style.opacity=1-.65*t;
+ });
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(renderStory)}}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('load',schedule);
+pause.addEventListener('click',schedule);reduced.addEventListener('change',schedule);
+document.addEventListener('toggle',schedule,true);renderStory();
