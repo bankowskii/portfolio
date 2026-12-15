@@ -648,3 +648,10 @@ body:has(#reader[open]){overflow:hidden}
 .docStats b{font-size:clamp(18px,1.8vw,34px);display:block;margin:10px 0}
 .sortNote{font-size:13px;color:#595857}
 @media(max-width:700px){.expertPair{grid-template-columns:1fr}.sortNote{display:none}}
+
+.healthPair,.omCover{isolation:isolate;background:radial-gradient(ellipse at 60% 48%,#fff 10%,#f3faff 51%,#c2e0fa 100%)}
+.healthPair figure,.omCover img{mix-blend-mode:multiply}
+.art .omCover img:first-child{width:53%;transform:translate(3%,8%)}
+.art .omCover img:last-child{width:41%;height:84%}
+.omCover:before{content:"OMRON   ×   CS Medica";position:absolute;top:15%;left:6%;color:#184486;font:bold clamp(10px,1.05vw,19px) Arial;letter-spacing:-.03em}
+@media(max-width:720px){.omCover:before{font-size:clamp(7px,1.75vw,12px)}}
