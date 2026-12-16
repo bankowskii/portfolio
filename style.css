@@ -1493,3 +1493,54 @@ body .paper .opening{height:470svh}
 .paper .sequence .art>.tileSupportStack .tileSupport{width:100%;height:100%;object-fit:cover;border-left:2px solid #fff}
 .paper .sequence .art>.watch{position:absolute;z-index:4;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#15234a;font-size:12px}
 @media(max-width:680px){.paper .sequence .art>.tileSupportStack{width:26%}.paper .sequence .art>.watch{right:8px;bottom:8px;width:29px;height:29px}}
+
+
+/* About page header: restore the dark sticky navigation treatment and preserve
+   the centered three-way selector independently from the logo/contact widths. */
+.aboutPage .paper>header{
+ position:sticky!important;
+ top:0!important;
+ left:auto!important;
+ right:auto!important;
+ transform:none!important;
+ width:min(92%,1640px)!important;
+ height:68px!important;
+ min-height:68px!important;
+ margin:0 auto!important;
+ padding:0!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ flex-wrap:nowrap!important;
+ gap:18px!important;
+ background:rgba(9,11,18,.96)!important;
+ color:#fff!important;
+ border-bottom:1px solid rgba(255,255,255,.12)!important;
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+ z-index:1000!important;
+}
+.aboutPage .paper>header .brand{color:#fff!important;flex:0 0 42px!important}
+.aboutPage .paper>header #menu.modeSwitch{
+ position:absolute!important;
+ left:50%!important;
+ top:50%!important;
+ transform:translate(-50%,-50%)!important;
+ display:flex!important;
+ flex-wrap:nowrap!important;
+ width:clamp(230px,25vw,290px)!important;
+ min-width:0!important;
+ margin:0!important;
+}
+.aboutPage .paper>header .headerContact{margin-left:auto!important;display:flex!important}
+.aboutPage .paper>header .headerPhone{color:#fff!important}
+@media(max-width:740px){
+ .aboutPage .paper>header{
+  width:100%!important;height:64px!important;min-height:64px!important;
+  padding:0 12px!important;gap:0!important;
+ }
+ .aboutPage .paper>header #menu.modeSwitch{
+  width:clamp(148px,46vw,210px)!important;
+  min-width:0!important;max-width:210px!important;
+ }
+}
