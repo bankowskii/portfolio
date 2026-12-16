@@ -1674,3 +1674,96 @@ body .paper .opening{height:470svh}
   .paper>header #menu.modeSwitch a{font-size:9px!important;padding-inline:2px!important}
   .paper>header .headerCTA{padding-inline:9px!important;font-size:9px!important}
 }
+
+
+/* HEADER HOTFIX 2026-12-16: final override, intentionally last in file. */
+body.aboutPage .paper>header,
+body#top .paper>header{
+  width:min(92%,1640px)!important;
+  height:72px!important;
+  min-height:72px!important;
+  margin:0 auto!important;
+  padding:0 18px!important;
+  display:grid!important;
+  grid-template-columns:48px minmax(0,1fr) auto!important;
+  align-items:center!important;
+  column-gap:24px!important;
+  position:sticky!important;
+  top:0!important;
+  left:auto!important;
+  right:auto!important;
+  transform:none!important;
+  flex-wrap:nowrap!important;
+  box-sizing:border-box!important;
+  background:rgba(9,11,18,.97)!important;
+  border-bottom:1px solid rgba(255,255,255,.14)!important;
+  z-index:9999!important;
+}
+body.aboutPage .paper>header .brand,
+body#top .paper>header .brand{
+  grid-column:1!important;grid-row:1!important;
+  display:flex!important;position:static!important;
+  width:42px!important;height:42px!important;
+  min-width:42px!important;margin:0!important;
+  color:#fff!important;justify-self:start!important;
+}
+body.aboutPage .paper>header .brand svg,
+body#top .paper>header .brand svg{display:block!important;width:42px!important;height:42px!important}
+body.aboutPage .paper>header #menu.modeSwitch,
+body#top .paper>header #menu.modeSwitch{
+  grid-column:2!important;grid-row:1!important;
+  position:relative!important;inset:auto!important;
+  transform:none!important;justify-self:center!important;
+  display:flex!important;flex-wrap:nowrap!important;
+  width:290px!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;z-index:2!important;
+}
+body.aboutPage .paper>header #menu.modeSwitch a,
+body#top .paper>header #menu.modeSwitch a{
+  flex:1 1 33.333%!important;min-width:0!important;
+  justify-content:center!important;white-space:nowrap!important;
+}
+body.aboutPage .paper>header .headerContact,
+body#top .paper>header .headerContact{
+  grid-column:3!important;grid-row:1!important;
+  position:static!important;transform:none!important;
+  display:flex!important;align-items:center!important;
+  justify-self:end!important;margin:0!important;z-index:3!important;
+}
+body.aboutPage .paper>header .headerPhone,
+body#top .paper>header .headerPhone{color:#fff!important}
+@media(max-width:740px){
+ body.aboutPage .paper>header,
+ body#top .paper>header{
+  width:100%!important;height:64px!important;min-height:64px!important;
+  padding:0 10px!important;column-gap:6px!important;
+  grid-template-columns:32px minmax(0,1fr) auto!important;
+ }
+ body.aboutPage .paper>header .brand,
+ body#top .paper>header .brand{width:32px!important;height:32px!important;min-width:32px!important}
+ body.aboutPage .paper>header .brand svg,
+ body#top .paper>header .brand svg{width:32px!important;height:32px!important}
+ body.aboutPage .paper>header #menu.modeSwitch,
+ body#top .paper>header #menu.modeSwitch{
+  width:min(100%,210px)!important;max-width:210px!important;
+  justify-self:center!important;padding:3px!important;
+ }
+ body.aboutPage .paper>header #menu.modeSwitch a,
+ body#top .paper>header #menu.modeSwitch a{padding:9px 2px!important;font-size:clamp(9px,2.7vw,11px)!important}
+ body.aboutPage .paper>header #menu.modeSwitch .switchHome svg,
+ body#top .paper>header #menu.modeSwitch .switchHome svg{display:block!important;width:16px!important;height:16px!important}
+ body.aboutPage .paper>header .headerPhone,
+ body#top .paper>header .headerPhone{display:none!important}
+ body.aboutPage .paper>header .headerCTA,
+ body#top .paper>header .headerCTA{min-height:34px!important;padding:0 9px!important;font-size:10px!important;white-space:nowrap!important}
+}
+@media(max-width:360px){
+ body.aboutPage .paper>header,
+ body#top .paper>header{padding-inline:7px!important;column-gap:4px!important}
+ body.aboutPage .paper>header #menu.modeSwitch,
+ body#top .paper>header #menu.modeSwitch{width:min(100%,178px)!important}
+ body.aboutPage .paper>header #menu.modeSwitch a,
+ body#top .paper>header #menu.modeSwitch a{font-size:9px!important}
+ body.aboutPage .paper>header .headerCTA,
+ body#top .paper>header .headerCTA{padding-inline:7px!important;font-size:9px!important}
+}
