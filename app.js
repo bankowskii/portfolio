@@ -1087,7 +1087,7 @@ function portfolioMotion(){
  horizon.style.opacity=gate.style.opacity=row*(1-dark);
  gate.inert=row*(1-dark)<.6;
  document.body.classList.toggle('night',p>.735);
- title.style.opacity=1-ramp(.06,.22);if(job)job.style.opacity=title.style.opacity;
+ title.style.opacity=job.style.opacity=1-ramp(.06,.22);
  title.style.filter='blur('+(Math.sin(Math.PI*ramp(.06,.22))*10)+'px)';
  cover.style.setProperty('--out',ramp(.06,.22));
  cue.style.opacity=1-ramp(0,.08);
