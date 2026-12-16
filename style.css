@@ -1282,3 +1282,38 @@ body .paper .opening{height:470svh}
  .paper header #menu.modeSwitch a{font-size:10px!important;padding-inline:3px!important}
  .paper header .headerCTA{padding-inline:9px!important;font-size:10px!important}
 }
+
+
+/* Tighten the two-line name on the opening screen. */
+.paper .coverAB h1 em{
+ margin-top:clamp(2px,1.15vw,18px)!important;
+}
+
+/* Keep the AB mark legible in the sticky About header while scrolling. */
+.aboutPage .paper header{
+ background:rgba(9,11,18,.96)!important;
+ border-bottom:1px solid rgba(255,255,255,.12)!important;
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+}
+.aboutPage .paper header .brand{
+ color:#fff!important;
+ opacity:1!important;
+ visibility:visible!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ flex:0 0 42px!important;
+ width:42px!important;
+ height:42px!important;
+ position:relative!important;
+ z-index:210!important;
+}
+.aboutPage .paper header .brand svg{
+ display:block!important;
+ width:38px!important;
+ height:38px!important;
+ color:#fff!important;
+ opacity:1!important;
+ visibility:visible!important;
+}
