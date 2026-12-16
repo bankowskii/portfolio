@@ -1085,7 +1085,14 @@ function portfolioMotion(){
    a.href=arc[i].hash;
    a.tabIndex=-1;
    const artwork=cards[i].a.querySelector('.art');
-   if(artwork)a.append(artwork.cloneNode(true));
+   if(artwork){
+    const clone=artwork.cloneNode(true),sourceMedia=artwork.querySelectorAll('img,video,svg'),cloneMedia=clone.querySelectorAll('img,video,svg');
+    sourceMedia.forEach((media,n)=>{
+     const frame=getComputedStyle(media),target=cloneMedia[n];
+     if(target){target.style.objectPosition=frame.objectPosition;target.style.objectFit=frame.objectFit}
+    });
+    a.append(clone)
+   }
    a.setAttribute('aria-label',headlines[i]||names[i]);
    track.append(a);
    return a
