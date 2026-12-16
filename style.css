@@ -1317,3 +1317,30 @@ body .paper .opening{height:470svh}
  opacity:1!important;
  visibility:visible!important;
 }
+
+
+/* Mobile hero portrait: make the small navy-suit photo a clear visual element. */
+@media(max-width:760px){
+ .paper .coverAB h1 span{
+  gap:0;
+  white-space:nowrap;
+ }
+ .paper .coverAB h1 img{
+  display:inline-block!important;
+  width:1.28em!important;
+  height:1.12em!important;
+  min-width:1.28em!important;
+  margin-left:.16em!important;
+  border-radius:50%!important;
+  object-fit:cover!important;
+  object-position:50% 30%!important;
+  vertical-align:middle;
+ }
+}
+@media(max-width:380px){
+ .paper .coverAB h1 img{
+  width:1.2em!important;
+  height:1.08em!important;
+  min-width:1.2em!important;
+ }
+}
