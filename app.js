@@ -960,6 +960,7 @@ const cards=arc.map((a,i)=>{
  }else if(media&&[12,23].includes(i)){
   media.dataset.anim='motion'+({12:1,23:3})[i]+'.png';media.dataset.still=media.src;moving.push(media);view.observe(media);
  }
+ if(i===33){artBox.innerHTML='<img class="tileMosaicMain" loading="lazy" alt="Врач выступает на профессиональной конференции" src="conf.webp">'}
  a.style.order=order.indexOf(i);
  a.draggable=false;return {a,art}
 });
@@ -1153,8 +1154,8 @@ function portfolioMotion(){
     S=mix(S,w*(small?.394:.21)/base,focus);R*=1-focus;Z*=1-focus;
    }else{X+=side*focus*w*.08;Y-=side*focus*h*.07}
    const blend=(v,b,c,f)=>mix(mix(mix(v,b,diag),c,row),f,tunnel);
-   const k=n/spread,theta=i*Math.PI*2/strip.length+t*.25+4*p+(i>=strip.length/2?.4:0);
-   const radius=Math.min(w,h)*((i>=strip.length/2?.48:.272)+.065*Math.cos(t*.56+i*.05)+.24*(1-tunnel));
+   const k=n/spread,theta=i*Math.PI*2/strip.length+t*.25+4*p;
+   const radius=Math.min(w,h)*(.37+.035*Math.cos(t*.56+i*.05)+.12*(1-tunnel));
    x=blend(x,X,side*w*(.023*k+.54*Math.pow(k,1.66)),Math.cos(theta)*radius+w*.04);
    y=blend(y,Y,h*.026*Math.sin(k*3+t*.6),Math.sin(theta)*radius);
    s=blend(s,S,w/base*(.018+.12*k),radius*.64/base);
