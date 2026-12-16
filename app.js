@@ -1,10 +1,4 @@
-const $=s=>document.querySelector(s),menu=$('#menu'),burger=$('.burger'),dialog=$('dialog[aria-labelledby=caption]');
-function toggle(open){
- menu.classList.toggle('show',open);
- burger.setAttribute('aria-expanded',String(open));
- burger.textContent=open?'Закрыть':'Меню';
-}
-document.addEventListener('click',e=>toggle(burger.contains(e.target)&&!menu.classList.contains('show')));
+const $=s=>document.querySelector(s),dialog=$('dialog[aria-labelledby=caption]');
 let project,frame;
 function show(i){
  frame=(i+3)%3;
