@@ -1062,7 +1062,7 @@ body .paper .opening{height:470svh}
 .headerCTA:hover{background:#5478ff;transform:translateY(-1px)}
 .paper .coverAB .profession{color:#2645ad;letter-spacing:.02em}
 #catalog .tile.topCase{position:relative;padding:9px;border:1px solid #d5defe;border-radius:17px;background:linear-gradient(145deg,#ffffff1c,#09133344);box-shadow:0 12px 35px #06102c35}
-#catalog .tile.topCase:before{content:'ТОП-КЕЙС  /  0' attr(data-feature);position:absolute;z-index:5;top:17px;left:17px;padding:7px 10px;border-radius:20px;background:#f7f8ff;color:#17254a;font:700 9px/1 Montserrat,Arial,sans-serif;letter-spacing:.1em}
+#catalog .tile.topCase:before{content:'ТОП-КЕЙС  /  ' attr(data-feature);position:absolute;z-index:5;top:17px;left:17px;padding:7px 10px;border-radius:20px;background:#f7f8ff;color:#17254a;font:700 9px/1 Montserrat,Arial,sans-serif;letter-spacing:.1em}
 #catalog .tile.topCase .art{border-radius:10px;aspect-ratio:1.55}
 #catalog .tile.topCase .tileName{font-size:clamp(14px,1.1vw,18px)!important;font-weight:600!important;padding:12px 3px 0}
 #catalog .tile.topCase .info{padding:0 3px 4px}
