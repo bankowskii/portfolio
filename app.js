@@ -1079,7 +1079,7 @@ if(location.hash==='#catalog')catalog.scrollIntoView();
 function portfolioMotion(){
  const track=$('.sequence'),intro=$('.workIntro'),title=cover.querySelector('h1'),job=$('.profession'),cue=$('.scrollCue'),horizon=$('.horizon');
  // The animated ribbon uses the same fully composed artwork as the sorted case cards.
- const projects=order.slice();
+ const projects=order.slice(0,16);
  const strip=projects.map(i=>{
    const a=document.createElement('a');
    a.href=arc[i].hash;
