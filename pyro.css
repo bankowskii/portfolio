@@ -163,3 +163,11 @@ body.aboutPage #work .num span{width:.74em;aspect-ratio:322/382;background:var(-
  .labArrow,.catalogGate span:before{transition:translate .24s ease}
  a:is(:hover,:focus-visible) .labArrow,.catalogGate a:is(:hover,:focus-visible) span:before{translate:3px -3px}
 }
+
+.paper .sequence .sceneSpark{
+ position:absolute;left:50%;top:50%;z-index:110;pointer-events:none;
+ width:min(24vw,24svh);aspect-ratio:249/302;opacity:0;
+ background:var(--pyro-flare) center/contain no-repeat;
+ transform:translate(-50%,-50%) scale(0)
+}
+@media(prefers-reduced-motion:reduce){.sceneSpark{display:none}}

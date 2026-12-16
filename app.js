@@ -1105,7 +1105,7 @@ function portfolioMotion(){
    track.append(a);
    return a
  });
- const gate=$('.catalogGate');
+ const gate=$('.catalogGate'),spark=track.querySelector('.sceneSpark');
  const path=[[-.42,.68,.18,-72,-47],[-.37,.43,.22,-62,-40],[-.30,.27,.25,-53,-31],[-.21,.14,.29,-41,-21],[-.10,.067,.34,-26,-11],[.04,.02,.43,-10,-4],[.2,0,.54,16,2],[.4,.007,.68,36,6],[.6,.035,.78,56,5],[.87,.05,.92,77,5],[.66,.044,1,55,2],[.35,.043,.94,25,0],[.025,.04,1,0,0],[-.31,.04,.96,-25,0],[-.6,.04,.83,-50,0],[-.85,.04,.7,-70,0]];
  function ribbon(f){
   const u=Math.min(14.999,Math.max(0,f)),i=Math.floor(u),a=u-i;
@@ -1131,6 +1131,15 @@ function portfolioMotion(){
   if(stop||Math.abs(target-progress)<.0005||scrollY>=opening.offsetHeight-h)progress=target;
   const p=progress,ramp=(a,b)=>ease((p-a)/(b-a)),diag=ramp(.12,.32),focus=ramp(.32,.44),row=ramp(.46,.61),dark=ramp(.65,.82),tunnel=ramp(.67,.95);
   const t=stop?0:clock,caption=diag*(1-row);
+  // The spark shares the focal point of the four covers and both rings.
+  const unit=Math.min(w,h), gridWidth=Math.min(w*(small?.365:.21),h*.46);
+  const sparkWidth=unit*(small?.126:.088);
+  const gridSpark=ramp(.385,.434)*(1-ramp(.469,.516)), ringSpark=ramp(.86,.943);
+  if(spark){
+   const size=(sparkWidth*gridSpark+unit*.204*ringSpark)/(unit*.24||1);
+   spark.style.opacity=gridSpark+ringSpark;
+   spark.style.transform='translate(-50%,-50%) scale('+size+')';
+  }
   intro.style.opacity=caption;
   horizon.style.opacity=gate.style.opacity=row*(1-dark);
   gate.inert=row*(1-dark)<.6;
@@ -1141,7 +1150,7 @@ function portfolioMotion(){
   cue.style.opacity=1-ramp(0,.08);
 
   cover.style.backgroundColor=small?'':'rgb('+[246-237*dark,243-232*dark,235-217*dark].join(',')+')';
-  track.style.background=small?'':'radial-gradient(circle at 54% 50%,rgba(255,80,11,'+dark*.87+'),transparent 45%)';
+  track.style.background=small?'':'radial-gradient(circle at 50% 50%,rgba(255,80,11,'+dark*.20+'),transparent 45%)';
   strip.forEach((a,i)=>{
    const d=i-7.5,n=Math.abs(d),side=Math.sign(d);
    const phase=clock*4.85-i,rest=ease((clock-restStart)/1.3);
@@ -1157,14 +1166,14 @@ function portfolioMotion(){
    let X=side*gap*w,Y=-side*gap*h*(small?.66:1);
    let S=small?.46:.55,R=-side*56,Z=side*10;
    if(center){
-    X=mix(X,(i%2?1:-1)*w*(small?.21:.109),focus);
-    Y=mix(Y,(i<8?-1:1)*w*(small?.135:.071),focus);
-    S=mix(S,w*(small?.394:.21)/base,focus);R*=1-focus;Z*=1-focus;
+    X=mix(X,(i%2?1:-1)*(gridWidth*.5+sparkWidth*.59),focus);
+    Y=mix(Y,(i<8?-1:1)*(gridWidth/3.1+sparkWidth*.56),focus);
+    S=mix(S,gridWidth/base,focus);R*=1-focus;Z*=1-focus;
    }else{X+=side*focus*w*.08;Y-=side*focus*h*.07}
    const blend=(v,b,c,f)=>mix(mix(mix(v,b,diag),c,row),f,tunnel);
    const k=n/7.5,theta=i*Math.PI/4+t*.25+4*p+(i>=8?.4:0);
    const radius=Math.min(w,h)*((i>=8?.48:.272)+.065*Math.cos(t*.56+i*.05)+.24*(1-tunnel));
-   x=blend(x,X,side*w*(.023*k+.54*Math.pow(k,1.66)),Math.cos(theta)*radius+w*.04);
+   x=blend(x,X,side*w*(.023*k+.54*Math.pow(k,1.66)),Math.cos(theta)*radius);
    y=blend(y,Y,h*.026*Math.sin(k*3+t*.6),Math.sin(theta)*radius);
    s=blend(s,S,w/base*(.018+.12*k),radius*.64/base);
    ry=blend(ry,R,side*18,0);
