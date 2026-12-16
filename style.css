@@ -2152,3 +2152,16 @@ body.aboutPage .paper{padding-top:68px!important}
 @media(prefers-reduced-motion:reduce){
   body>header#portfolioHeader>#menu.modeSwitch:before{transition:none!important}
 }
+
+#contacts{scroll-margin-top:80px}
+#catalog .invite{padding:clamp(64px,12svh,148px) 0 clamp(16px,4svh,60px)}
+.contactLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(100%,960px);margin:clamp(28px,5svh,56px) auto 0;text-align:left;letter-spacing:normal}
+#contacts .contactLinks a{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:20px;border:1px solid #ffffff47;border-radius:18px;background:#ffffff0d;font:500 clamp(14px,1.3vw,17px)/1.4 Montserrat,Arial,sans-serif;transition:background .2s,border-color .2s}
+#contacts .contactLinks a:is(:hover,:focus-visible){background:#ffffff21;border-color:#ffffffad}
+.contactLinks svg{width:24px;height:24px;flex:none}
+.contactLinks span span{display:block;color:#dce6ff;font-size:12px;margin-bottom:3px}
+@media(max-width:940px){
+ .contactLinks{grid-template-columns:1fr;max-width:420px;gap:9px}
+ #contacts .contactLinks a{padding:13px 16px;font-size:clamp(14px,3.8vw,16px)}
+ #catalog .endBar{margin-top:22px;padding:24px 0}
+}
