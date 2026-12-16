@@ -1472,3 +1472,24 @@ body .paper .opening{height:470svh}
 #catalog .tile[href="#press"] .art>img{
  object-position:50% 18%!important;
 }
+
+
+/* The opening ribbon reuses the exact composed cover artwork from the case cards. */
+.paper .sequence a{isolation:isolate}
+.paper .sequence .art{
+ position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;
+ border-radius:0;overflow:hidden;background:#10182a;box-shadow:none;
+}
+.paper .sequence .art>:is(img,svg,video),
+.paper .sequence .art>.tilePreviewVideo{
+ display:block;position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;pointer-events:none;
+}
+.paper .sequence .art .tileMosaic{position:absolute;inset:0;display:grid;grid-template-columns:1.55fr 1fr;gap:3px;background:#0e1422}
+.paper .sequence .art .tileMosaicMain{width:100%;height:100%;object-fit:cover}
+.paper .sequence .art .tileMosaicSide{display:grid;grid-template-rows:1fr 1fr;gap:3px;min-width:0;min-height:0}
+.paper .sequence .art .tileMosaicSide img{width:100%;height:100%;object-fit:cover}
+.paper .sequence .art>.tileSupportStack{position:absolute;right:0;top:0;bottom:0;width:29%;display:grid;grid-template-rows:1fr 1fr;gap:3px;z-index:2;pointer-events:none}
+.paper .sequence .art>.tileSupportStack .tileSupport{width:100%;height:100%;object-fit:cover;border-left:2px solid #fff}
+.paper .sequence .art>.watch{position:absolute;z-index:4;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#15234a;font-size:12px}
+@media(max-width:680px){.paper .sequence .art>.tileSupportStack{width:26%}.paper .sequence .art>.watch{right:8px;bottom:8px;width:29px;height:29px}}
