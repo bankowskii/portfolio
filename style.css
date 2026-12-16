@@ -1865,3 +1865,14 @@ body.aboutPage .paper>header .headerContact{
  body#top .paper>header .headerCTA,
  body.aboutPage .paper>header .headerCTA{padding-inline:7px!important;font-size:9px!important}
 }
+
+
+/* Restore the homepage header's original light treatment; About remains dark. */
+body#top .paper>header{
+  background:rgba(250,250,249,.94)!important;
+  color:#171717!important;
+  border-bottom:1px solid var(--line)!important;
+  box-shadow:none!important;
+}
+body#top .paper>header .brand{color:#171717!important}
+body#top .paper>header .headerPhone{color:#202536!important}
