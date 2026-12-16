@@ -2144,3 +2144,7 @@ body.night>header#portfolioHeader>#menu.modeSwitch>a{color:#d7d9e0!important}
   body>header#portfolioHeader>#menu.modeSwitch>a{font-size:9px!important;padding-inline:2px!important}
   body>header#portfolioHeader .headerCTA{padding-inline:7px!important;font-size:9px!important}
 }
+
+/* About page keeps its original 68px header offset after the header moved to body root. */
+body.aboutPage .paper{padding-top:68px!important}
+@media(max-width:740px){body.aboutPage .paper{padding-top:64px!important}}
