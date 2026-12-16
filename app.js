@@ -979,7 +979,7 @@ function step(dir){
  if(reader.open){
  const pool=list.includes(current)?list:order;
  openCase(pool[wrap(pool.includes(current)?pool.indexOf(current)+dir:dir>0?0:-1,pool.length)],$('.mini'),true)
- }else{index=wrap(index+dir,list.length);syncCaseScrubber();paint()}
+ }else{index=wrap(index+dir,list.length);paint()}
 }
 for(const bar of all('.mini,.flip')){
  bar.firstElementChild.onclick=()=>step(-1);bar.lastElementChild.onclick=()=>step(1)
