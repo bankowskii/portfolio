@@ -1788,3 +1788,80 @@ body#top .paper>header{
   padding-right:10px!important;
  }
 }
+
+
+/* HEADER WIDTH + RESPONSIVE GRID. Preserve the existing page-specific colors. */
+body#top .paper>header,
+body.aboutPage .paper>header{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding-left:max(4%,calc((100% - 1640px)/2))!important;
+  padding-right:max(4%,calc((100% - 1640px)/2))!important;
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:48px minmax(0,1fr) auto!important;
+  align-items:center!important;
+  column-gap:24px!important;
+}
+body#top .paper>header .brand,
+body.aboutPage .paper>header .brand{
+  grid-column:1!important;grid-row:1!important;
+  position:static!important;justify-self:start!important;
+  margin:0!important;min-width:42px!important;
+}
+body#top .paper>header #menu.modeSwitch,
+body.aboutPage .paper>header #menu.modeSwitch{
+  grid-column:2!important;grid-row:1!important;
+  position:relative!important;inset:auto!important;
+  transform:none!important;justify-self:center!important;
+  width:290px!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;
+}
+body#top .paper>header .headerContact,
+body.aboutPage .paper>header .headerContact{
+  grid-column:3!important;grid-row:1!important;
+  position:static!important;transform:none!important;
+  justify-self:end!important;margin:0!important;
+}
+@media(max-width:740px){
+ body#top .paper>header,
+ body.aboutPage .paper>header{
+  width:100%!important;max-width:none!important;
+  height:64px!important;min-height:64px!important;
+  padding:0 10px!important;
+  grid-template-columns:34px minmax(0,1fr) auto!important;
+  column-gap:6px!important;
+ }
+ body#top .paper>header .brand,
+ body.aboutPage .paper>header .brand{
+  width:34px!important;height:34px!important;min-width:34px!important;
+ }
+ body#top .paper>header .brand svg,
+ body.aboutPage .paper>header .brand svg{width:34px!important;height:34px!important}
+ body#top .paper>header #menu.modeSwitch,
+ body.aboutPage .paper>header #menu.modeSwitch{
+  width:min(100%,210px)!important;max-width:210px!important;
+  justify-self:center!important;padding:3px!important;
+ }
+ body#top .paper>header #menu.modeSwitch a,
+ body.aboutPage .paper>header #menu.modeSwitch a{
+  min-width:0!important;padding:9px 3px!important;
+  font-size:clamp(9px,2.7vw,11px)!important;
+ }
+ body#top .paper>header .headerPhone,
+ body.aboutPage .paper>header .headerPhone{display:none!important}
+ body#top .paper>header .headerCTA,
+ body.aboutPage .paper>header .headerCTA{
+  min-height:34px!important;padding:0 9px!important;
+  font-size:10px!important;white-space:nowrap!important;
+ }
+}
+@media(max-width:360px){
+ body#top .paper>header,
+ body.aboutPage .paper>header{padding-inline:7px!important;column-gap:4px!important}
+ body#top .paper>header #menu.modeSwitch,
+ body.aboutPage .paper>header #menu.modeSwitch{width:min(100%,178px)!important}
+ body#top .paper>header .headerCTA,
+ body.aboutPage .paper>header .headerCTA{padding-inline:7px!important;font-size:9px!important}
+}
