@@ -1466,3 +1466,9 @@ body .paper .opening{height:470svh}
   height:min(72vw,52svh)!important;
  }
 }
+
+
+/* Catalog cover for MARTINEX editorial work: show the woman speaking. */
+#catalog .tile[href="#press"] .art>img{
+ object-position:50% 18%!important;
+}
