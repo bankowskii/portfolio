@@ -1544,3 +1544,133 @@ body .paper .opening{height:470svh}
   min-width:0!important;max-width:210px!important;
  }
 }
+
+
+/* FINAL HEADER LAYOUT — one shared system for the portfolio and About page.
+   Keep the selector centered in the header's own coordinate system. */
+.paper>header{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  position:relative;
+  isolation:isolate;
+}
+.paper>header .brand{flex:0 0 42px!important;min-width:42px!important}
+.paper>header #menu.modeSwitch{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  width:clamp(230px,25vw,290px)!important;
+  min-width:0!important;
+  max-width:calc(100% - 360px)!important;
+  margin:0!important;
+  z-index:5!important;
+}
+.paper>header #menu.modeSwitch a{
+  flex:1 1 33.333%!important;
+  min-width:0!important;
+  justify-content:center!important;
+  white-space:nowrap!important;
+}
+.paper>header .headerContact{
+  display:flex!important;
+  align-items:center!important;
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  position:relative!important;
+  z-index:6!important;
+}
+@media(max-width:740px){
+  .paper>header,
+  .aboutPage .paper>header{
+    position:sticky!important;
+    inset:0 0 auto!important;
+    display:grid!important;
+    grid-template-columns:36px minmax(0,1fr) auto!important;
+    align-items:center!important;
+    justify-content:initial!important;
+    flex-wrap:nowrap!important;
+    width:100%!important;
+    height:64px!important;
+    min-height:64px!important;
+    margin:0!important;
+    padding:0 12px!important;
+    gap:8px!important;
+    box-sizing:border-box!important;
+    z-index:2000!important;
+  }
+  .paper>header .brand{
+    grid-column:1!important;
+    position:static!important;
+    width:36px!important;
+    height:36px!important;
+    min-width:36px!important;
+    margin:0!important;
+    justify-self:start!important;
+  }
+  .paper>header .brand svg{
+    display:block!important;
+    width:34px!important;
+    height:34px!important;
+  }
+  .paper>header #menu.modeSwitch{
+    grid-column:2!important;
+    grid-row:1!important;
+    position:relative!important;
+    inset:auto!important;
+    left:auto!important;
+    top:auto!important;
+    bottom:auto!important;
+    transform:none!important;
+    justify-self:center!important;
+    width:min(210px,100%)!important;
+    min-width:0!important;
+    max-width:210px!important;
+    margin:0!important;
+    padding:3px!important;
+    z-index:5!important;
+  }
+  .paper>header #menu.modeSwitch a{
+    flex:1 1 33.333%!important;
+    min-width:0!important;
+    padding:9px 3px!important;
+    font-size:clamp(9px,2.7vw,11px)!important;
+  }
+  .paper>header #menu.modeSwitch .switchHome svg{
+    display:block!important;
+    width:16px!important;
+    height:16px!important;
+  }
+  .paper>header .headerContact{
+    grid-column:3!important;
+    grid-row:1!important;
+    position:static!important;
+    transform:none!important;
+    justify-self:end!important;
+    width:auto!important;
+    margin:0!important;
+    gap:0!important;
+    z-index:6!important;
+  }
+  .paper>header .headerPhone{display:none!important}
+  .paper>header .headerCTA{
+    display:inline-flex!important;
+    min-height:36px!important;
+    padding:0 11px!important;
+    font-size:10px!important;
+    white-space:nowrap!important;
+  }
+}
+@media(max-width:360px){
+  .paper>header,
+  .aboutPage .paper>header{padding-inline:8px!important;gap:5px!important}
+  .paper>header #menu.modeSwitch{width:min(178px,100%)!important}
+  .paper>header #menu.modeSwitch a{font-size:9px!important;padding-inline:2px!important}
+  .paper>header .headerCTA{padding-inline:9px!important;font-size:9px!important}
+}
