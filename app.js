@@ -150,7 +150,7 @@ player.onclose=()=>$('.guestFilm').replaceChildren();
 const reader=$('#reader'),grid=$('.tiles'),catalog=$('#catalog'),spread=$('.spread'),pages=$('.pages');
 const meta=["MARTINEX · Digital-дирекция","Фильм MARTINEX","SHOP.MARTINEX · Онлайн-продажи","MARTINEX · Воронки в CRM","MARTINEX · Привлечение клиентов","«Реформа» · Продвижение клиник","ENTERESTET · Премия","ENTERESTET · Видео конгресса","MARTINEX Shenzhen Company","MARTINEX Georgia","OMRON × CS Medica","MARTINEX · Рост сообществ","Врачи и лидеры мнений","MARTINEX · Короткие видео","Stop Beauty Bullying","Каналы и сообщества","Опыт работы","Контакты","SHOP.MARTINEX · Чек и заказы","MARTINEX · Битрикс24","MESALTERA · Aqua Expert","GERnétic · Работа с блогерами","MARTINEX · Новогодняя кампания","HYALREPAIR · Интервью","Наталья Михайлова · Рост каналов","GLORIA · Поисковый трафик","GLORIA · ВКонтакте и рассылки","GLORIA · Выставки","iGenica Lab · RecomboColl","SHOP.MARTINEX · Лояльность","SHOP.MARTINEX · Карусель призов","ENTERESTET · Конгресс","«Реформа» · Дни красоты","MARTINEX · Публикации","SHOP.MARTINEX · Интеграции"];
 meta.push(...["Вальтен · Упаковка и продвижение","MARTINEX · Репутация в поиске","MARTINEX · Контекстная реклама","«Реформа» · Конкурентный анализ","ENTERESTET · Исследование рынка","Клиника доктора Михайловой · Стратегия"]);
-const order=[2,10,14,28,35,29,0,31,11,12,24,8,7,22,13,33,21,20,9,30,6,36,5,3,25,26,19,32,23,37,38,39,40];
+const order=[2,24,14,10,8,28,35,29,0,31,11,12,7,22,13,33,21,20,9,30,6,36,5,3,25,26,19,32,23,37,38,39,40];
 const videos=[7,24,13,14,5,32,31,20,21,23];
 $('#projectCount').textContent='Все проекты · '+order.length;
 const parentOf=i=>i===1?0:i===15?11:i===18?2:i;
@@ -902,7 +902,7 @@ for(const [idx,i] of order.entries()){
 }
 let list=order,fan=false,index=0,current=-1,from=null;
 const wrap=(k,n)=>(k%n+n)%n;
-const featuredCases=new Map([[2,'01'],[10,'02'],[14,'03']]);
+const featuredCases=new Map([[2,'01'],[24,'02'],[14,'03'],[10,'04'],[8,'05']]);
 const previewVideos={0:'martinex.mp4',7:'event.mp4',12:'media/clip-07.mp4',14:'beauty.mp4',20:'media/clip-01.mp4',21:'media/clip-03.mp4',23:'media/clip-06.mp4',31:'media/clip-02.mp4'};
 function previewImages(i,fallback){
  const scene=scenes[i]||scenes[parentOf(i)];
