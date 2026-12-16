@@ -1129,7 +1129,7 @@ body .paper .opening{height:470svh}
 .night .paper header #menu.modeSwitch:before{background:#315bff}
 
 /* Monogram seal integrated into the opening composition */
-.coverAB .logoSeal{position:absolute;z-index:0;left:50%;top:49%;width:min(54vw,64svh);height:min(54vw,64svh);transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none;color:#203b9e;opacity:.075}
+.coverAB .logoSeal{position:absolute;z-index:0;left:50%;top:calc(49% - 8svh);width:min(54vw,64svh);height:min(54vw,64svh);transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none;color:#203b9e;opacity:.075}
 .coverAB .logoSeal:before{content:"";position:absolute;inset:0;border:1px solid currentColor;border-radius:50%;opacity:.48}
 .coverAB .logoSeal:after{content:"";position:absolute;inset:7%;border:1px solid currentColor;border-radius:50%;opacity:.36}
 .coverAB .logoSeal svg{width:70%;height:70%;overflow:visible}
@@ -1138,7 +1138,7 @@ body .paper .opening{height:470svh}
 .coverAB .workIntro,.coverAB .horizon,.coverAB .catalogGate,.coverAB .scrollCue{z-index:3}
 @media(max-width:760px){
  .paper header #menu.modeSwitch{top:auto;bottom:-48px;left:50%;width:min(220px,64vw);transform:translateX(-50%);z-index:10}
- .coverAB .logoSeal{width:min(72vw,52svh);height:min(72vw,52svh);top:48%}
+ .coverAB .logoSeal{width:min(72vw,52svh);height:min(72vw,52svh);top:calc(49% - 8svh)}
 }
 
 /* Keep the legacy hero animation anchor without rendering duplicate copy */
