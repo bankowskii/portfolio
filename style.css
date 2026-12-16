@@ -1597,3 +1597,40 @@ body#top .paper>header .headerContact,body.aboutPage .paper>header .headerContac
  body#top .paper>header #menu.modeSwitch a,body.aboutPage .paper>header #menu.modeSwitch a{font-size:9px!important;padding-inline:2px!important}
  body#top .paper>header .headerCTA,body.aboutPage .paper>header .headerCTA{padding-inline:7px!important;font-size:9px!important}
 }
+
+
+/* GH-PAGES LIVE HOTFIX 96: no underline; switch centered to viewport midpoint. */
+html body#top .paper>header,
+html body.aboutPage .paper>header{
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+html body#top .paper>header #menu.modeSwitch,
+html body.aboutPage .paper>header #menu.modeSwitch{
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  top:50%!important;
+  bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  margin:0!important;
+}
+@media(max-width:740px){
+ html body#top .paper>header #menu.modeSwitch,
+ html body.aboutPage .paper>header #menu.modeSwitch{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(210px,44vw)!important;
+  max-width:210px!important;
+ }
+}
+@media(max-width:370px){
+ html body#top .paper>header #menu.modeSwitch,
+ html body.aboutPage .paper>header #menu.modeSwitch{
+  width:min(178px,44vw)!important;
+ }
+}
