@@ -2145,7 +2145,7 @@ body.aboutPage .paper{padding-top:68px!important}
   body>header#portfolioHeader .headerCTA{width:80px!important;min-height:38px!important;padding:0 4px!important;font-size:11px!important}
   body.aboutPage .paper{padding-top:64px!important}
 }
-@media(max-width:355px){
+@media(max-width:385px){
   body>header#portfolioHeader{grid-template-columns:36px minmax(0,1fr) 76px!important}
   body>header#portfolioHeader .headerCTA{width:76px!important}
 }
