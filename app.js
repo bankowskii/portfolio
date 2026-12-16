@@ -947,7 +947,7 @@ function previewImages(i,fallback){
 const cards=arc.map((a,i)=>{
  const art=a.innerHTML;
  a.className='tile'+(featuredCases.has(i)?' topCase topCase-'+featuredCases.get(i):'');if(featuredCases.has(i))a.dataset.feature=featuredCases.get(i);a.title=headlines[i]||names[i];a.setAttribute('aria-label',a.title);
- a.innerHTML='<div class="art">'+art+(videos.includes(i)?'<span class="watch">▶</span>':'')+'</div><div class="tileName">'+(headlines[i]||names[i])+' <svg class="labArrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div><div class="info">'+(dates[i]||'')+'</div>';
+ a.innerHTML='<div class="art">'+art+(videos.includes(i)?'<span class="watch">▶</span>':'')+'</div><div class="tileName">'+(headlines[i]||names[i])+' <svg class="labArrow" viewBox="909 246 249 302" aria-hidden="true"><path fill="currentColor" d="M913 522 1086 338 1054 327C1084 302 1136 289 1139 249 1159 281 1126 298 1108 314 1128 310 1143 305 1153 292L1131 388 1110 359 933 544Q922 535 913 522Z"/></svg></div><div class="info">'+(dates[i]||'')+'</div>';
  const artBox=a.querySelector('.art'),media=artBox.querySelector('img'),poster=media?.currentSrc||media?.src||'';
  const images=previewImages(i,poster);
  const videoSrc=previewVideos[i];

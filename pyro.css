@@ -127,3 +127,39 @@ body.lightPage.night .coverAB{background-color:#090b12}
 #catalog .contactLinks a:hover{border-color:white;background:#ffffff21}
 #reader .briefMetric strong{color:#ffb48e}
 .paper .catalogGate p{color:#55565b}
+
+/* PYRØ.lab — spark and slashed zero */
+:root{--pyro-flare:url("media/flare.svg");--pyro-outline:url("media/zero-outline.svg")}
+body#top .labArrow{width:.92em;height:1.12em;vertical-align:-.1em}
+.labLead .labArrow,.labFounder .labArrow,footer .labArrow{color:var(--fire)}
+.labHero:before,#contacts:after,.labStory:after{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ background:var(--pyro-outline) center/contain no-repeat;aspect-ratio:322/382
+}
+.labHero:before{width:min(43vw,68svh);left:-23vw;top:50%;transform:translateY(-56%);opacity:calc(.16 * (1 - var(--out,0)))}
+.paper .scrollCue i,.paper .catalogGate span:before,.aboutPage h2:before,
+#catalog>.labLabel:before,#reader .caseStory h3:before{
+ content:"";display:inline-block;background:var(--pyro-flare) center/contain no-repeat;
+ width:.9em;height:1.1em;vertical-align:-.1em;flex:none
+}
+.paper .scrollCue i{width:15px;height:18px;transform:rotate(137deg)}
+.paper .catalogGate span{display:grid;place-items:center;height:40px}
+.paper .catalogGate span:before{width:18px;height:23px}
+.labStory:after{width:17%;left:0;bottom:10%;opacity:.85}
+#catalog>.labLabel:before,.aboutPage h2:before{width:1em;height:1.2em;vertical-align:-.18em}
+#reader .caseStory h3:before{margin-right:.3em;width:.7em;height:.85em}
+#contacts{isolation:isolate;position:relative;overflow:clip}
+#contacts:after{width:min(43vw,650px);right:-15%;top:-2%;opacity:.14}
+#catalog #contacts:after{filter:brightness(0) invert(1);opacity:.09}
+body.aboutPage #work .num{display:flex;align-items:flex-end;transform:none;letter-spacing:-.08em;line-height:.75}
+body.aboutPage #work .num:after{content:none}
+body.aboutPage #work .num span{width:.74em;aspect-ratio:322/382;background:var(--pyro-outline) center/contain no-repeat;flex:none;margin:0 -.035em -.025em 0}
+@media(max-width:760px){
+ .labHero:before{width:65vw;left:-32vw;top:12%;opacity:calc(.105 * (1 - var(--out,0)))}
+ .labStory:after{display:none}
+ #contacts:after{width:62vw;right:-24%;top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .labArrow,.catalogGate span:before{transition:translate .24s ease}
+ a:is(:hover,:focus-visible) .labArrow,.catalogGate a:is(:hover,:focus-visible) span:before{translate:3px -3px}
+}
