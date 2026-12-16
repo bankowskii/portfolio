@@ -1046,3 +1046,41 @@ body .paper .opening{height:470svh}
 .aboutBack{color:#dce4ff;border:1px solid #ffffff44;border-radius:30px;padding:9px 16px;font-size:13px}
 @media(max-width:1100px){#catalog:not(.stack) .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){#catalog:not(.stack) .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;width:90%}.aboutPage section#about{padding:30px 6%}.aboutPage .bioLayout{display:flex;flex-direction:column;align-items:stretch}.aboutPage .bioPortrait{width:100%;max-height:55vh}.aboutBack{font-size:11px;padding:8px 11px}}
+
+
+/* Header identity and compact contact controls */
+.paper header:after{content:none!important}
+.paper header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.paper header #menu{background:#ffffffc9;border:1px solid #ffffff8a;border-radius:999px;padding:4px;backdrop-filter:blur(16px);display:flex;gap:3px}
+.paper header #menu a{border-radius:999px;padding:9px 18px;font-size:13px;white-space:nowrap;transition:background .22s,color .22s}
+.paper header #menu a[aria-current="page"]{background:#17191f;color:#fff}
+.paper header #menu a:not([aria-current="page"]){color:#242938}
+.paper header #menu a:not([aria-current="page"]):hover{background:#e8ebf3}
+.headerContact{display:flex;align-items:center;gap:10px;margin-left:auto}
+.headerPhone{font:500 13px/1 Montserrat,Arial,sans-serif;color:#fff;white-space:nowrap;letter-spacing:.01em}
+.headerCTA{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:11px 17px;background:#315bff;color:#fff;font:600 12px/1 Montserrat,Arial,sans-serif;white-space:nowrap;transition:background .2s,transform .2s}
+.headerCTA:hover{background:#5478ff;transform:translateY(-1px)}
+.paper .coverAB .profession{color:#2645ad;letter-spacing:.02em}
+#catalog .tile.topCase{position:relative;padding:9px;border:1px solid #d5defe;border-radius:17px;background:linear-gradient(145deg,#ffffff1c,#09133344);box-shadow:0 12px 35px #06102c35}
+#catalog .tile.topCase:before{content:'ТОП-КЕЙС  /  0' attr(data-feature);position:absolute;z-index:5;top:17px;left:17px;padding:7px 10px;border-radius:20px;background:#f7f8ff;color:#17254a;font:700 9px/1 Montserrat,Arial,sans-serif;letter-spacing:.1em}
+#catalog .tile.topCase .art{border-radius:10px;aspect-ratio:1.55}
+#catalog .tile.topCase .tileName{font-size:clamp(14px,1.1vw,18px)!important;font-weight:600!important;padding:12px 3px 0}
+#catalog .tile.topCase .info{padding:0 3px 4px}
+#catalog .tile.topCase .topicLabels{padding:0 3px 3px}
+@media(max-width:900px){
+ .headerContact{gap:7px}
+ .headerPhone{font-size:11px}
+ .headerCTA{padding:10px 12px;font-size:11px}
+ .paper header #menu a{padding:8px 12px}
+}
+@media(max-width:680px){
+ .paper header{height:auto;min-height:62px;padding:8px 4%;gap:8px;flex-wrap:wrap}
+ .paper header #menu{order:3;position:static;transform:none;left:auto;width:100%;justify-content:center}
+ .paper header #menu a{flex:1;text-align:center}
+ .headerContact{margin-left:auto}
+ .headerPhone{font-size:10px}
+ .headerCTA{padding:9px 11px;font-size:10px}
+ .paper .coverAB .profession{top:39%;font-size:11px}
+ #catalog .tile.topCase{padding:6px;border-radius:12px}
+ #catalog .tile.topCase:before{top:11px;left:11px;font-size:8px}
+}
