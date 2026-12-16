@@ -1398,3 +1398,9 @@ body .paper .opening{height:470svh}
   width:54px!important;height:54px!important;min-width:54px!important;
  }
 }
+
+
+/* Editorial case cover: frame the physician speaking at the podium. */
+#reader #press .pressList img.pressSpeaker{
+ object-position:50% 53%!important;
+}
