@@ -1143,3 +1143,31 @@ body .paper .opening{height:470svh}
 
 /* Keep the legacy hero animation anchor without rendering duplicate copy */
 .coverAB>.profession{display:block!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
+
+
+/* Case-cover framing: protect faces and heads from aggressive center cropping.
+   Keep the subject high in frame for portrait/video previews and mosaics. */
+#catalog .tile .art>img,
+#catalog .tile .art>video,
+#catalog .tile .art .tilePreviewVideo,
+#catalog .tile .art .tileSupportStack .tileSupport,
+#catalog .tile .art .tileMosaicMain,
+#catalog .tile .art .tileMosaicSide img{
+ object-position:50% 18%!important;
+}
+#catalog .tile .art .tilePreviewVideo{
+ object-fit:cover;
+}
+#catalog .tile .art .tileSupportStack .tileSupport{
+ object-position:50% 15%!important;
+}
+@media(max-width:760px){
+ #catalog .tile .art>img,
+ #catalog .tile .art>video,
+ #catalog .tile .art .tilePreviewVideo,
+ #catalog .tile .art .tileSupportStack .tileSupport,
+ #catalog .tile .art .tileMosaicMain,
+ #catalog .tile .art .tileMosaicSide img{
+  object-position:50% 14%!important;
+ }
+}
