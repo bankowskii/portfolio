@@ -928,3 +928,58 @@ body .paper .opening{height:470svh}
 #reader::backdrop{background:rgba(5,9,20,.75)}
 #reader #caseTitle{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #reader .readerBar button{flex-shrink:0}
+
+/* Continuous paper, depth and gallery scenes */
+.paper header{position:sticky;top:0;height:68px;margin-bottom:-68px;pointer-events:none}
+.paper header>*{pointer-events:auto}
+@media(min-width:761px){
+ .paper header #menu{position:absolute;left:50%;transform:translateX(-50%);background:#ffffffb8;border-radius:32px;backdrop-filter:blur(16px);padding:4px;gap:0;display:flex}
+ #menu a{padding:9px 18px;font-size:13px;border-radius:24px;transition:background .3s,color .3s}
+ .paper #menu a:hover,.night .paper #menu a:first-child{color:white;background:#15161a}
+ .paper header:after{content:"Digital Director";font-size:12px;border-radius:24px;padding:10px 18px;color:white;background:#2344b9}
+ .night .paper header .brand{color:white}
+}
+.coverAB:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#30324216 .7px,transparent 1px) center/14px 14px;z-index:-1}
+.paper .coverAB h1 span{transform:translateX(calc(var(--out,0)*-55vw))}
+.paper .coverAB h1 em{transform:translateX(calc(var(--out,0)*55vw))}
+.paper .profession{color:#2645ad}
+.workIndex a{opacity:.52;transition:opacity .25s,transform .28s}
+.workIndex a:is(.hot,:hover,:focus-visible){opacity:1;color:#2146d3;transform:translateX(-10px)}
+.paper .horizon{top:15%}
+.catalogGate{position:absolute;opacity:0;bottom:12%;text-align:center;width:min(460px,85vw);font-size:clamp(13px,1.05vw,17px);line-height:1.55;z-index:4}
+.catalogGate p{margin:0 auto 18px;max-width:38ch;text-wrap:balance}
+.paper .catalogGate a{display:flex;align-items:center;justify-content:space-between;background:#18191c;color:#fff;padding:7px 7px 7px 22px;border-radius:16px;box-shadow:0 12px 30px #12142626}
+.paper .catalogGate a:hover{background:#2344b9;color:white}
+.catalogGate span{background:white;color:#101221;font:24px/40px Arial;width:40px;border-radius:11px}
+.paper #about{padding-block:85px 56px}
+#about .aboutPanelBody p span{transition:opacity .13s}
+#catalog{position:relative;isolation:isolate;color:white;padding-top:5vw}
+#catalog:before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);z-index:-1;background:linear-gradient(#090b12,transparent 75vh) top/100% 80vh no-repeat,radial-gradient(ellipse at 50% 50%,#5476d6,#1d388a 70%,#10205b) center/100% 150vh repeat-y}
+#catalog:not(.stack) .tiles:before{display:none}
+#catalog:not(.stack) .tiles{padding-block:1.6vw;gap:34px 1.65vw}
+#catalog .toolsBar{background:transparent;position:relative;border:0;color:white;margin-bottom:12px}
+#catalog .sortNote{display:none}
+#projectCount{font:400 clamp(30px,3.8vw,64px)/1.1 Georgia,serif;letter-spacing:-.05em}
+#catalog .topics button,#mode,#catalog .flip button{background:#09113445;border:1px solid #ffffff52;color:white}
+#catalog .topics button:is([aria-pressed=true],:hover),#catalog #mode:hover,#catalog .flip button:hover{background:white;color:#14265e}
+#catalog .caseScrubber{background:#07112d66;color:white;border:1px solid #ffffff27;padding:10px 18px}
+#caseRange{accent-color:#aec4ff}
+#catalog #openSelectedCase{background:white;color:#17254a}
+#catalog .watch{left:auto;right:4%;background:#000a;color:white}
+#catalog:not(.stack) .tile .tileName{font:500 clamp(15px,1.16vw,22px)/1.32 Montserrat,Arial,sans-serif!important;letter-spacing:-.023em;padding-top:12px}
+#catalog .tile .info{font-size:12px;margin-top:6px}
+#catalog .tile .topicLabels{display:none}
+#catalog .endBar a,.invite a{color:white}
+.invite{text-align:center;padding:20svh 0 12svh;font:400 clamp(46px,8vw,150px)/1 Georgia,serif;letter-spacing:-.065em;text-wrap:balance}
+.invite a{display:block;width:fit-content;margin:36px auto 0;font:500 16px/1.5 Montserrat,sans-serif;letter-spacing:normal;border-bottom:1px solid #fff9}
+@media(max-width:760px){
+ .paper header{position:absolute;margin-bottom:0}
+ .aboutStats{grid-template-columns:repeat(3,1fr)}
+ .aboutStats div{font-size:11px}
+ .aboutStats b{font-size:21px}
+ .paper #about{padding-block:42px}
+ .paper .horizon{top:20%}
+ #catalog:not(.stack) .tiles{gap:26px 12px}
+}
+@media(max-height:550px){.catalogGate p{display:none}.catalogGate{bottom:6%}.workIndex{bottom:4%;font-size:11px;gap:2px}}
+@media(prefers-reduced-motion:reduce){.paper .catalogGate,.paper .workIndex,.paper .workIntro,.paper .horizon{display:none}.paper header{position:absolute}}
