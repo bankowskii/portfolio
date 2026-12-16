@@ -171,3 +171,10 @@ body.aboutPage #work .num span{width:.74em;aspect-ratio:322/382;background:var(-
  transform:translate(-50%,-50%) scale(0)
 }
 @media(prefers-reduced-motion:reduce){.sceneSpark{display:none}}
+
+@media(min-width:761px){
+ body#top.lightPage .paper .workIntro{font-size:min(3vw,6svh)}
+}
+@media(max-width:760px) and (min-aspect-ratio:3/4){
+ body#top.lightPage .paper .workIntro{top:calc(50% - 1.15em);font-size:min(4vw,6svh);left:3%}
+}
