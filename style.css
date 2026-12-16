@@ -1765,3 +1765,33 @@ html body#top.running .paper>header{
  html body#top .paper>header #menu.modeSwitch,
  html body.aboutPage .paper>header #menu.modeSwitch{width:min(178px,44vw)!important}
 }
+
+
+/* FIX 100: navigation is moved to body and centered in viewport coordinates. */
+body>#menu.modeSwitch{
+ position:fixed!important;
+ left:50vw!important;
+ top:34px!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ flex-wrap:nowrap!important;
+ width:clamp(220px,24vw,290px)!important;
+ max-width:calc(100vw - 32px)!important;
+ min-width:0!important;
+ margin:0!important;
+ z-index:10000!important;
+}
+body>#menu.modeSwitch a{flex:1 1 0!important;min-width:0!important;justify-content:center!important}
+@media(max-width:740px){
+ body>#menu.modeSwitch{
+  left:50vw!important;top:32px!important;
+  width:min(210px,44vw)!important;max-width:210px!important;
+ }
+}
+@media(max-width:370px){
+ body>#menu.modeSwitch{width:min(178px,44vw)!important}
+}
