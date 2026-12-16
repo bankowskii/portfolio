@@ -1404,3 +1404,41 @@ body .paper .opening{height:470svh}
 #reader #press .pressList img.pressSpeaker{
  object-position:50% 53%!important;
 }
+
+
+/* Persistent navigation: the three-way selector stays available over the
+   animated case ribbon and at the top of the About page. */
+.paper>header{
+ position:sticky!important;
+ top:0!important;
+ z-index:1000!important;
+ background:rgba(250,250,249,.94)!important;
+ backdrop-filter:blur(16px);
+ -webkit-backdrop-filter:blur(16px);
+}
+.running .paper>header{
+ position:fixed!important;
+ top:0!important;
+ left:50%!important;
+ right:auto!important;
+ transform:translateX(-50%)!important;
+ width:min(88%,1480px)!important;
+ z-index:1000!important;
+}
+.night .paper>header,
+.running .paper>header{
+ background:rgba(12,14,20,.88)!important;
+ border-bottom:1px solid #ffffff24!important;
+}
+.running .paper>header .brand,
+.running .paper>header .headerPhone{color:#fff!important}
+.running .paper>header #menu.modeSwitch{z-index:1002!important}
+.running .paper>header .headerContact{z-index:1003!important}
+@media(max-width:740px){
+ .running .paper>header{
+  position:fixed!important;
+  top:0!important;left:0!important;right:0!important;
+  width:100%!important;max-width:none!important;
+  transform:none!important;
+ }
+}
