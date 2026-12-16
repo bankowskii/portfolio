@@ -919,37 +919,13 @@ const cards=arc.map((a,i)=>{
 cards.forEach(({a},i)=>{a.hidden=!order.includes(i)});order.forEach(i=>grid.append(cards[i].a));
 $('.arc').remove();
 
-const caseRange=$('#caseRange'),caseRangeLabel=$('#caseRangeLabel'),openSelected=$('#openSelectedCase');
-function syncCaseScrubber(){
- const max=Math.max(0,list.length-1);
- caseRange.max=String(max);
- index=Math.min(index,max);
- caseRange.value=String(index);
- caseRangeLabel.textContent=list.length?(index+1)+' / '+list.length:'0 / 0';
- cards.forEach(({a})=>a.classList.remove('scrubSelected'));
- if(list.length)cards[list[index]]?.a.classList.add('scrubSelected');
- const name=headlines[list[index]]||names[list[index]]||'';
- $('#caseChoice').textContent=name;
- caseRange.setAttribute('aria-valuetext',(index+1)+' из '+list.length+' — '+name);
- caseRange.disabled=list.length<2;
- openSelected.disabled=!list.length;
-}
-caseRange.addEventListener('input',()=>{
- index=Number(caseRange.value);syncCaseScrubber();paint();
-});
-openSelected.addEventListener('click',()=>{
- const selected=list[index];
- if(selected!==undefined)openCase(selected,openSelected);
-});
-syncCaseScrubber();
-
 function mini(){const pool=list.includes(current)?list:order,pos=pool.indexOf(current);spread.textContent=pos<0?'Проекты':(pos+1)+' / '+pool.length}
 function openCase(i,source,route=true){
 
  pauseClips();const first=!reader.open;
  if(first)from=source;
  if(route)history[first?'pushState':'replaceState']({project:first||!!history.state?.project},'',arc[i].hash);
- current=parentOf(i);if(list.includes(current)){index=list.indexOf(current);syncCaseScrubber()}
+ current=parentOf(i);if(list.includes(current)){index=list.indexOf(current)}
  scenes.forEach((s,k)=>s.hidden=parentOf(k)!==current);
  $('#caseTitle').textContent=names[current];mini();
  if(first)reader.showModal();
@@ -1026,8 +1002,7 @@ $('#mode').onclick=()=>{fan=!fan;refresh()};
 function refresh(){
  catalog.classList.toggle('stack',fan);$('.flip').hidden=!fan;$('#mode').textContent=fan?'Сетка':'Веер';
  cards.forEach(({a},i)=>{a.hidden=!list.includes(i);a.style.order=list.indexOf(i)});
- catalog.scrollIntoView({behavior:'instant'});paint();
- syncCaseScrubber()
+ catalog.scrollIntoView({behavior:'instant'});paint()
 }
 function paint(){
  line.style.transform='scaleX('+clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
