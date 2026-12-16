@@ -1,14 +1,13 @@
-:root{--ink:#0c0b0a;--cream:#fff5e6;--fire:#ff500b;--muted:#c5bdb3;--accent:var(--fire);--paper:var(--cream);--rule:#39332f}
-body#top,body#top .paper,body#top .paper .coverAB{background:var(--ink)!important;color:var(--cream)}
+:root{--ink:#0c0b0a;--cream:#fff5e6;--fire:#ff500b;--muted:#c5bdb3;--accent:var(--fire);--paper:#f4f2eb;--blue:var(--fire);--rule:#39332f}
 ::selection{background:var(--fire);color:var(--ink)}
 body#top a:focus-visible,body#top button:focus-visible{outline-color:var(--fire)!important}
-body#top>header#portfolioHeader{background:#0c0b0af7!important;color:var(--cream)!important}
+body#top.aboutPage>header#portfolioHeader{background:#0c0b0af7!important;color:var(--cream)!important}
 body#top>header#portfolioHeader .brand{border:0!important}
 body#top>header#portfolioHeader .brand:after{display:none}
 #portfolioHeader .brand img{display:block;width:100%;height:100%;object-fit:contain}
-body#top>header#portfolioHeader .headerPhone{color:var(--cream)!important}
-body#top>header#portfolioHeader>#menu.modeSwitch{background:#1c1917!important;border-color:#403a35!important}
-body#top>header#portfolioHeader>#menu.modeSwitch>a{color:var(--cream)!important}
+body#top.aboutPage>header#portfolioHeader .headerPhone{color:var(--cream)!important}
+body#top.aboutPage>header#portfolioHeader>#menu.modeSwitch{background:#1c1917!important;border-color:#403a35!important}
+body#top.aboutPage>header#portfolioHeader>#menu.modeSwitch>a{color:var(--cream)!important}
 body#top>header#portfolioHeader>#menu.modeSwitch:before,body#top>header#portfolioHeader .headerCTA{background:var(--fire)!important}
 body#top>header#portfolioHeader>#menu.modeSwitch>a[aria-current],body#top>header#portfolioHeader .headerCTA{color:var(--ink)!important;font-weight:700!important}
 #portfolioHeader .headerCTA:hover{filter:brightness(1.15)}
@@ -16,17 +15,13 @@ body#top>header#portfolioHeader>#menu.modeSwitch>a[aria-current],body#top>header
 .labHero{position:absolute;top:39%;left:50%;transform:translate(-50%,-50%);width:94%;text-align:center;z-index:3;pointer-events:none}
 body .paper .coverAB h1.wordmark{transform:translateY(calc(-8svh * var(--out,0)))!important;margin:0 auto;width:min(66vw,96svh,1170px);padding:0;line-height:0}
 body .paper .coverAB h1.wordmark img{display:block;width:100%!important;height:auto!important;min-width:0!important;aspect-ratio:1392/375!important;object-fit:contain!important;border-radius:0!important;margin:0!important}
-.labLead p{margin:3svh auto 1.5svh;font-size:clamp(18px,2.1vw,38px);letter-spacing:-.045em;line-height:1.12;font-weight:500;color:var(--cream)}
+.labLead p{margin:3svh auto 1.5svh;font-size:clamp(18px,2.1vw,38px);letter-spacing:-.045em;line-height:1.12;font-weight:500;color:var(--ink)}
 .labLead b{color:var(--fire);font-weight:600}
-.labLead a{color:var(--muted);font-size:clamp(13px,1vw,18px);padding:10px 0;display:inline-block;pointer-events:auto}
+.labLead a{color:#525359;font-size:clamp(13px,1vw,18px);padding:10px 0;display:inline-block;pointer-events:auto}
 .labLead[inert] a{pointer-events:none}
 .labLead a:hover,.labFounder:hover,.endBar a:hover{color:var(--fire)!important}
-body .paper .workIntro,body .paper .horizon{color:var(--cream);font-family:Montserrat,Arial,sans-serif!important;font-weight:600;letter-spacing:-.07em}
-body .paper .coverAB :is(.workIntro,.horizon) em,.scrollCue i,#catalog .invite em{color:var(--fire);font-style:normal}
-.paper .scrollCue{color:var(--cream);background:#0c0b0adb;padding:7px 13px;border-radius:30px}
-.paper .catalogGate{color:var(--cream)}
-.paper .catalogGate a,.paper .catalogGate a:hover{background:var(--fire);color:var(--ink)}
-.catalogGate span{background:var(--ink);color:var(--cream)}
+body .paper .workIntro,body .paper .horizon{color:var(--ink);font-family:Montserrat,Arial,sans-serif!important;font-weight:600;letter-spacing:-.07em}
+body .paper .coverAB :is(.workIntro,.horizon) em,.scrollCue i{color:var(--fire);font-style:normal}
 .labStory{margin:auto;width:min(92%,1480px);padding:clamp(48px,7vw,114px) 0;border-block:1px solid var(--rule)}
 .labLabel{display:flex;align-items:center;gap:12px;font-size:clamp(13px,1.08vw,18px);color:var(--fire);font-weight:600}
 .labLabel span{margin-left:auto;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-size:.8em}
@@ -39,22 +34,13 @@ body#top .labStory h2{color:var(--cream);font:600 clamp(38px,6.6vw,112px)/1.01 M
 .labFounder small{display:block;color:var(--muted);font-size:.76em;margin-top:4px;font-weight:400}
 .labFounder b{color:var(--fire)}
 #catalog{scroll-margin-top:68px;padding-top:clamp(32px,5vw,86px);color:var(--cream)}
-#catalog:before{background:var(--ink)}
 #catalog .labLabel{margin-bottom:18px}
 #catalog #projectCount{font-family:Montserrat,Arial,sans-serif!important;font-weight:600;letter-spacing:-.065em}
-#catalog :is(.topics button,#mode,.flip button){background:#211e1b;color:var(--cream);border-color:#48413b}
-#catalog .topics button:is([aria-pressed=true],:hover),#catalog #mode:hover,#catalog .flip button:hover,#catalog .tile.topCase:before{background:var(--fire)!important;color:var(--ink)!important;border-color:var(--fire)!important}
-#catalog .tile.topCase{background:#211e1b;border-color:#504039;box-shadow:none}
-#catalog .tile .tileName{color:var(--cream)!important}
-#catalog .tile:hover .tileName{color:var(--fire)!important}
-#catalog .tile .info,#catalog .contactLinks span span{color:var(--muted)!important}
 .labSign{display:block;width:clamp(138px,17vw,310px);margin:0 auto 3vw}
 #catalog .invite{font-weight:600;font-size:clamp(40px,7vw,124px)}
 #contacts .contactLinks a:hover{border-color:var(--fire);background:#ff500b12}
 .contactLinks svg,.labLabel:before{color:var(--fire)}
-#reader,#reader .readerBar,#reader .mini,#reader .projectBrief{background:#161412;color:var(--cream)}
 #reader .projectBrief h4,#reader .deptRoles dt,#reader .projectBrief .teamRoles summary,#reader .briefMetric b,#reader .mini button{color:#ff804c}
-#reader .process{background:var(--cream)}
 #reader .process li span{color:#a93500}
 body.aboutPage .cover{background:#ebe5da}
 body.aboutPage .cover img{filter:grayscale(1) contrast(1.09) sepia(.1)}
@@ -99,49 +85,13 @@ body#top .labStory .labFounder small{letter-spacing:0}
 
 body#top .labArrow{display:inline-block;width:.78em;height:.78em;vertical-align:baseline;position:static;transform:none}
 #catalog #mode:before{content:'';display:inline-block;width:1em;height:1em;vertical-align:-.14em;background:currentColor;background:linear-gradient(currentColor 0 0) 0 0/43% 43% no-repeat,linear-gradient(currentColor 0 0) 100% 0/43% 43% no-repeat,linear-gradient(currentColor 0 0) 0 100%/43% 43% no-repeat,linear-gradient(currentColor 0 0) 100% 100%/43% 43% no-repeat}
-#reader .briefMetric strong{color:var(--cream)}
 #reader .briefFacts .briefMetric{border-color:var(--fire)}
 #reader .readerBar button:hover,#reader .mini button:hover{color:var(--fire)}
 body#top .labLead a{font-size:clamp(14px,1.08vw,19px)}
 
-/* Page palette. Agency keeps its dark theme. */
-body#top.lightPage{--surface:#fff;--ink:#151412;--paper:#fff;--muted:#56524f;--rule:#dedbd8;--rust:#bb3900;--blue:var(--rust);color-scheme:light}
-body#top.lightPage,body#top.lightPage .paper,body#top.lightPage .coverAB,
-body#top.lightPage>header#portfolioHeader,body#top.lightPage #catalog,
-body#top.lightPage #catalog:before{background:white!important;color:var(--ink)!important}
-body#top.lightPage>header#portfolioHeader{border-bottom:1px solid #eeeae7!important}
-body#top.lightPage>header#portfolioHeader>#menu.modeSwitch{background:#f6f5f3!important;border-color:#dedbd8!important}
-body#top.lightPage>header#portfolioHeader>#menu.modeSwitch>a,
-body#top.lightPage>header#portfolioHeader .headerPhone{color:var(--ink)!important}
-body#top.lightPage .paper .coverAB:before{display:none}
-body#top.lightPage .paper :is(.labLead p,.workIntro,.horizon,.scrollCue,.catalogGate),
-body#top.lightPage :is(.labStory h2,.labFounder,#projectCount,.toolsBar,.endBar a,.contactLinks a,.invite){color:var(--ink)}
-body#top.lightPage .paper .scrollCue{background:#fffffff2}
-body#top.lightPage .paper .catalogGate p{color:var(--muted)}
 body#top.lightPage .paper .workIntro{line-height:1.08;letter-spacing:-.045em;word-spacing:.04em;width:max-content;top:max(86px,16svh)}
 body#top.lightPage .paper .workIntro em{display:block;margin:0;white-space:nowrap}
 body#top.lightPage .paper .horizon{top:max(86px,16svh);line-height:1.09;letter-spacing:-.045em}
-body#top.lightPage .labLabel{color:var(--rust)}
-body#top.lightPage #catalog .tile .tileName{color:var(--ink)!important}
-body#top.lightPage #catalog .tile:hover .tileName{color:var(--rust)!important}
-body#top.lightPage #catalog .tile.topCase{background:#f8f7f5;border-color:#e3dfdb}
-body#top.lightPage #catalog :is(.topics button,#mode,.flip button){background:#fff;color:var(--ink);border-color:#d6d3ce}
-body#top.lightPage #contacts .contactLinks a{border-color:var(--rule);background:#faf9f7;color:var(--ink)}
-body#top.lightPage #contacts .contactLinks a:hover{background:#fff1e9;border-color:var(--fire)}
-body#top.lightPage #catalog .endBar{border-color:var(--rule)}
-body.lightPage #reader,body.lightPage #reader :is(.pages,.chapter,.projectBrief,.readerBar,.mini,.storyMedia,.sheet,.caseStory,.process,.storyMedia header){
- background:#fff!important;color:var(--ink)!important;border-color:var(--rule)!important
-}
-body.lightPage #reader .process{background:#faf9f7!important}
-body.lightPage #reader :is(.readerBar,.mini,.projectBrief,.storyMedia,.caseStory) :is(h2,h3,.projectHeadline,p,dd,figcaption,.briefDate,.briefDate span,.briefMetric span,.briefMetric strong,.spread,button),
-body.lightPage #reader .sheet>:is(h2,h3,p,small,.lead,.kicker),body.lightPage #reader .sheet .entryText :is(p,h2,small,a),
-body.lightPage #reader .launch>div:first-child :is(h2,p,small),body.lightPage #reader .sheet .pressList a,
-body.lightPage #reader .sheet .pressList a small{color:var(--ink)!important}
-body.lightPage #reader .projectBrief :is(dt,h4,.teamRoles summary),body.lightPage #reader .mini button:hover{color:var(--rust)!important}
-body.lightPage #reader .projectBrief :is(.teamRoles,.briefFacts>div,.deptRoles div){border-color:var(--rule)}
-body.lightPage #reader .topicLabels span{background:#f2efeb;color:var(--ink)}
-body.lightPage #reader .readerBar button,body.lightPage #reader .mini button{background:#f4f2ee;color:var(--ink)!important}
-body.lightPage #reader .readerBar button:hover,body.lightPage #reader .mini button:hover{background:var(--fire)}
 @media(max-width:760px){
  body#top.lightPage .paper .workIntro{top:max(84px,12svh);font-size:min(7.7vw,6svh)}
 }
@@ -158,3 +108,22 @@ body.lightPage #reader .readerBar button:hover,body.lightPage #reader .mini butt
  body#top>header#portfolioHeader>#menu.modeSwitch>a{padding-inline:3px!important;letter-spacing:-.035em}
 }
 @media(prefers-reduced-motion:reduce){body#top>header#portfolioHeader>#menu.modeSwitch:before{transition:none!important}}
+
+body#top.aboutPage,body#top.aboutPage .paper{background:var(--ink)!important;color:var(--cream)}
+body.lightPage{color-scheme:light;--ink:#121212}
+body.lightPage.night #portfolioHeader .brand img{content:url('media/spark.svg')}
+body.lightPage .coverAB{background-color:#f6f3eb}
+body.lightPage.night .coverAB{background-color:#090b12}
+.paper .catalogGate a:hover{background:var(--fire);color:var(--ink)}
+.labStory{position:relative;isolation:isolate;border:0}
+.labStory:before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);z-index:-1;background:linear-gradient(#090b12,#101725 48%,#090b12)}
+#catalog:before{background:linear-gradient(#090b12,transparent 75vh) top/100% 80vh no-repeat,radial-gradient(ellipse at 50% 50%,#cb440c,#902e08 70%,#571b06) center/100% 150vh repeat-y}
+#catalog :is(.topics button,#mode,.flip button){background:#34110945}
+#catalog .topics button:is([aria-pressed=true],:hover),#catalog #mode:hover,#catalog .flip button:hover,#catalog .tile.topCase:before{background:white;color:#361b11!important}
+#catalog .tile.topCase{border-color:#ffe3d5;background:linear-gradient(145deg,#ffffff1c,#33130944)}
+#catalog .invite em,#catalog .contactLinks svg,#catalog .contactLinks span span,#catalog .labLabel span{color:#ffe3cf}
+#catalog .invite em{font-style:normal}
+#catalog .endBar a:hover{color:white!important;text-decoration:underline}
+#catalog .contactLinks a:hover{border-color:white;background:#ffffff21}
+#reader .briefMetric strong{color:#ffb48e}
+.paper .catalogGate p{color:#55565b}

@@ -1140,7 +1140,8 @@ function portfolioMotion(){
   cover.style.setProperty('--out',ramp(.06,.22));
   cue.style.opacity=1-ramp(0,.08);
 
-  track.style.background=small?'':'radial-gradient(circle at 54% 50%,rgba(255,76,8,'+dark*.29+'),transparent 45%)';
+  cover.style.backgroundColor=small?'':'rgb('+[246-237*dark,243-232*dark,235-217*dark].join(',')+')';
+  track.style.background=small?'':'radial-gradient(circle at 54% 50%,rgba(255,80,11,'+dark*.87+'),transparent 45%)';
   strip.forEach((a,i)=>{
    const d=i-7.5,n=Math.abs(d),side=Math.sign(d);
    const phase=clock*4.85-i,rest=ease((clock-restStart)/1.3);
