@@ -1072,9 +1072,13 @@ function portfolioMotion(){
  const start=performance.now(),mix=(a,b,t)=>a+(b-a)*t;
  let raf=0,progress=0,clock=0,before=start,hover=false;
  track.onpointerover=()=>hover=true;track.onpointerout=()=>hover=false;
+ let lastMobileFrame=0;
  function frame(now){
  raf=0;
  const h=cover.offsetHeight,w=cover.clientWidth,small=w<=760,base=strip[0].offsetWidth||1;
+ // Phones get a stable 30fps budget; desktop keeps the original full-rate animation.
+ if(small&&now-lastMobileFrame<33){wake();return}
+ if(small)lastMobileFrame=now;
  const target=clamp(scrollY/Math.max(1,opening.offsetHeight-h));
  const dt=Math.min(60,now-before);before=now;
  if(!hover||target>.65||clock<6)clock+=dt*.001;
@@ -1088,11 +1092,11 @@ function portfolioMotion(){
  gate.inert=row*(1-dark)<.6;
  document.body.classList.toggle('night',p>.735);
  title.style.opacity=job.style.opacity=1-ramp(.06,.22);
- title.style.filter='blur('+(Math.sin(Math.PI*ramp(.06,.22))*10)+'px)';
+ title.style.filter=small?'none':'blur('+(Math.sin(Math.PI*ramp(.06,.22))*10)+'px)';
  cover.style.setProperty('--out',ramp(.06,.22));
  cue.style.opacity=1-ramp(0,.08);
- cover.style.backgroundColor='rgb('+[246-237*dark,243-232*dark,235-217*dark].join(',')+')';
- track.style.background='radial-gradient(circle at 54% 50%,rgba(75,121,255,'+dark*.87+'),transparent 45%)';
+ if(!small)cover.style.backgroundColor='rgb('+[246-237*dark,243-232*dark,235-217*dark].join(',')+')';
+ if(!small)track.style.background='radial-gradient(circle at 54% 50%,rgba(75,121,255,'+dark*.87+'),transparent 45%)';
  strip.forEach((a,i)=>{
    const d=i-7.5,n=Math.abs(d),side=Math.sign(d);
    const phase=clock*4.85-i,rest=ease((clock-4.9)/1.3);
@@ -1122,7 +1126,7 @@ function portfolioMotion(){
    a.style.zIndex=Math.round(z);
    a.style.opacity=enter*(1-tunnel*.36);
    a.style.pointerEvents=dark>.12||enter<.8||clock<5.9&&p<.12?'none':'auto';
-   a.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) perspective(850px) rotateZ('+rz+'deg) rotateY('+ry+'deg) scale('+s+')';
+   a.style.transform=small?'translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) rotate('+rz+'deg) scale('+s+')':'translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) perspective(850px) rotateZ('+rz+'deg) rotateY('+ry+'deg) scale('+s+')';
  });
  if(!stop&&!document.hidden&&!reader.open&&scrollY<opening.offsetHeight)wake()
  }
