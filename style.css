@@ -903,3 +903,28 @@ body .paper .opening{height:470svh}
 .paper .workIndex{bottom:5%;background:#f6f3ebde;padding:5px;border-radius:4px}
 }
 @media(prefers-reduced-motion:reduce){.paper #about{background:#10152c}}
+
+#reader .directorPhoto{float:right;width:min(28vw,360px);height:auto;margin:0 0 30px 5vw;border-radius:20px}
+#reader .studyData{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:5vw;color:#fdfaff;background:#1833ac;text-align:left}
+#reader .studyData h3{grid-column:1/-1;font-size:clamp(22px,3vw,44px);line-height:1.13;margin:0}
+#reader .studyData div{border-top:1px solid #fff7;padding-top:1em;font-size:clamp(15px,1.3vw,21px)}
+#reader .studyData b{font:400 clamp(24px,4vw,70px)/1.15 Georgia,serif;letter-spacing:-.04em;display:block;margin-bottom:12px}
+#reader #congress-study .studyData b{font-size:clamp(23px,3vw,47px)}
+#reader #congress-study .studyData{background:#401632}
+#reader #clinic-position .studyData{background:#634134}
+#reader #reputation .studyData{background:#152527;color:#dcffbe}
+#reader #paid-strategy .studyData{background:#ff653f;color:#15161e}
+#reader .waltenSheet{padding:4vw;margin:0;background:#e4eee8;color:#073937;text-align:center}
+#reader .waltenSheet img{display:block;width:min(100%,1080px);height:auto;margin:auto}
+#reader .waltenSheet figcaption{margin-top:16px;font-size:15px}
+@media(max-width:760px){#reader .studyData{grid-template-columns:1fr;padding-block:36px}#reader .directorPhoto{float:none;display:block;width:60%;margin:16px auto}#reader .waltenSheet{padding:18px 0}#reader .waltenSheet figcaption{padding:0 15px}}
+
+/* One centered dialog with a single scrolling region */
+#reader[open]{inset:0;margin:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;transform-origin:center}
+#reader .pages{min-height:0;min-width:0;height:auto;scroll-behavior:auto;overflow:auto}
+#reader .mini{min-height:var(--mini)}
+#reader .readerBar{color:#fff;min-width:0}
+#reader .readerBar button{color:inherit}
+#reader::backdrop{background:rgba(5,9,20,.75)}
+#reader #caseTitle{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#reader .readerBar button{flex-shrink:0}
