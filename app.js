@@ -1119,7 +1119,7 @@ function portfolioMotion(){
   const h=cover.offsetHeight,w=cover.clientWidth,small=w<=760,base=strip[0]?.offsetWidth||1;
   const target=clamp(scrollY/Math.max(1,opening.offsetHeight-h));
   const dt=Math.min(60,now-before);before=now;
-  if(!hover||target>.65||clock<sequenceFinish)clock+=dt*.001;
+  if(!hover||target>.65||clock<6)clock+=dt*.001;
   progress+=(target-progress)*(1-Math.exp(-dt/68));
   if(Math.abs(target-progress)<.0005||scrollY>=opening.offsetHeight-h)progress=target;
   const p=progress,ramp=(a,b)=>ease((p-a)/(b-a)),diag=ramp(.12,.32),focus=ramp(.32,.44),row=ramp(.46,.61),dark=ramp(.65,.82),tunnel=ramp(.67,.95);
@@ -1135,32 +1135,32 @@ function portfolioMotion(){
   if(!small)cover.style.backgroundColor='rgb('+[246-237*dark,243-232*dark,235-217*dark].join(',')+')';
   if(!small)track.style.background='radial-gradient(circle at 54% 50%,rgba(75,121,255,'+dark*.87+'),transparent 45%)';
   strip.forEach((a,i)=>{
-   const d=i-centerIndex,n=Math.abs(d),side=Math.sign(d);
+   const d=i-7.5,n=Math.abs(d),side=Math.sign(d);
    const phase=clock*4.85-i,rest=ease((clock-restStart)/1.3);
    const [px,py,ps,pr,pt]=ribbon(phase);
-   const phi=d*Math.PI/Math.max(1,strip.length/2)+t*.28+p*12,depth=(1+Math.cos(phi))*.5;
+   const phi=d*Math.PI/8+t*.28+p*12,depth=(1+Math.cos(phi))*.5;
    const enter=mix(mix(ease(phase*1.6)*(1-ease(phase-14)),1,rest),1,diag);
    const lift=ramp(0,.115);
    let x=w*mix(px,Math.sin(phi)*(small?.65:.55),rest);
    let y=h*mix(py,(small?.24:.308)-.082*(1-depth)+.012*Math.sin(2*phi)-lift*.28,rest);
    let s=mix(ps,(.2+.22*depth)*(1+lift),rest),ry=mix(pr,-Math.sin(phi)*54,rest),rz=mix(pt,-7*(1-depth),rest),z=mix(phase*4,depth*80,rest);
-   const center=n<=.51;
-   const gap=.067+(.47*n/spread);
+   const center=n<2;
+   const gap=.067+(n-.5)*.063;
    let X=side*gap*w,Y=-side*gap*h*(small?.66:1);
    let S=small?.46:.55,R=-side*56,Z=side*10;
    if(center){
     X=mix(X,(i%2?1:-1)*w*(small?.21:.109),focus);
-    Y=mix(Y,(i<centerIndex?-1:1)*w*(small?.135:.071),focus);
+    Y=mix(Y,(i<8?-1:1)*w*(small?.135:.071),focus);
     S=mix(S,w*(small?.394:.21)/base,focus);R*=1-focus;Z*=1-focus;
    }else{X+=side*focus*w*.08;Y-=side*focus*h*.07}
    const blend=(v,b,c,f)=>mix(mix(mix(v,b,diag),c,row),f,tunnel);
-   const k=n/spread,theta=i*Math.PI*2/strip.length+t*.25+4*p;
-   const radius=Math.min(w,h)*(.37+.035*Math.cos(t*.56+i*.05)+.12*(1-tunnel));
+   const k=n/7.5,theta=i*Math.PI/4+t*.25+4*p+(i>=8?.4:0);
+   const radius=Math.min(w,h)*((i>=8?.48:.272)+.065*Math.cos(t*.56+i*.05)+.24*(1-tunnel));
    x=blend(x,X,side*w*(.023*k+.54*Math.pow(k,1.66)),Math.cos(theta)*radius+w*.04);
    y=blend(y,Y,h*.026*Math.sin(k*3+t*.6),Math.sin(theta)*radius);
    s=blend(s,S,w/base*(.018+.12*k),radius*.64/base);
    ry=blend(ry,R,side*18,0);
-   rz=blend(rz,Z,0,(i*360/strip.length+90)%360+(theta-i*Math.PI*2/strip.length)*180/Math.PI);
+   rz=blend(rz,Z,0,((i*Math.PI/4+3.8+(i>=8?.4:0))*180/Math.PI+90)%360+(theta-i*Math.PI/4-3.8-(i>=8?.4:0))*180/Math.PI);
    z=mix(z,center?100:30-n,diag);
    a.style.zIndex=Math.round(z);
    a.style.opacity=enter*(1-tunnel*.36);
