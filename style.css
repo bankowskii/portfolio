@@ -1442,3 +1442,27 @@ body .paper .opening{height:470svh}
   transform:none!important;
  }
 }
+
+
+/* Anchor the AB seal to the actual heading box, not to the viewport.
+   This keeps its center aligned with the two-line name on desktop and mobile,
+   including the heading's vertical animation offset. */
+.paper .coverAB h1{position:relative!important}
+.paper .coverAB h1>.logoSeal{
+ position:absolute!important;
+ left:50%!important;
+ top:50%!important;
+ transform:translate(-50%,-50%)!important;
+ z-index:0!important;
+ width:min(54vw,64svh)!important;
+ height:min(54vw,64svh)!important;
+ pointer-events:none!important;
+}
+.paper .coverAB h1>span,
+.paper .coverAB h1>em{position:relative!important;z-index:1!important}
+@media(max-width:760px){
+ .paper .coverAB h1>.logoSeal{
+  width:min(72vw,52svh)!important;
+  height:min(72vw,52svh)!important;
+ }
+}
