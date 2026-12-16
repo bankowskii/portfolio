@@ -1066,13 +1066,10 @@ function portfolioMotion(){
  const start=performance.now(),mix=(a,b,t)=>a+(b-a)*t;
  let raf=0,progress=0,clock=0,before=start,hover=false;
  track.onpointerover=()=>hover=true;track.onpointerout=()=>hover=false;
- let lastMobileFrame=0;
  function frame(now){
  raf=0;
  const h=cover.offsetHeight,w=cover.clientWidth,small=w<=760,base=strip[0].offsetWidth||1;
- // Phones get a stable 30fps budget; desktop keeps the original full-rate animation.
- if(small&&now-lastMobileFrame<33){wake();return}
- if(small)lastMobileFrame=now;
+
  const target=clamp(scrollY/Math.max(1,opening.offsetHeight-h));
  const dt=Math.min(60,now-before);before=now;
  if(!hover||target>.65||clock<6)clock+=dt*.001;
