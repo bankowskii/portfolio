@@ -1171,3 +1171,24 @@ body .paper .opening{height:470svh}
   object-position:50% 14%!important;
  }
 }
+
+
+/* Mobile flying-card animation: keep compositing cheap on mid-range phones. */
+@media(max-width:760px){
+ .coverAB{background-color:#f6f3eb;transition:background-color .35s ease}
+ .night .coverAB{background-color:#090b12}
+ .sequence{background:none!important}
+ .sequence a{
+  box-shadow:0 3px 8px #080f2810;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  contain:paint;
+  transform-style:flat;
+ }
+ .sequence img{
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  transition:none;
+ }
+ .sequence a:hover img{scale:1}
+}
