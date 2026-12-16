@@ -1795,3 +1795,167 @@ body>#menu.modeSwitch a{flex:1 1 0!important;min-width:0!important;justify-conte
 @media(max-width:370px){
  body>#menu.modeSwitch{width:min(178px,44vw)!important}
 }
+
+
+/* HEADER REBUILD 101
+   The header itself is moved out of .paper. That ancestor participates in
+   transformed/animated stacking contexts, so centering children there was
+   unreliable. Header is now a direct body child and owns the nav coordinate space. */
+body>header#portfolioHeader{
+  position:fixed!important;
+  inset:0 0 auto 0!important;
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  height:68px!important;
+  min-height:68px!important;
+  margin:0!important;
+  padding:0 clamp(16px,4vw,48px)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:16px!important;
+  transform:none!important;
+  z-index:50000!important;
+  pointer-events:none!important;
+  background:rgba(250,250,249,.94)!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+body>header#portfolioHeader>*{pointer-events:auto!important}
+body>header#portfolioHeader .brand{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 42px!important;
+  width:42px!important;
+  height:42px!important;
+  margin:0!important;
+  color:#171717!important;
+}
+body>header#portfolioHeader #menu.modeSwitch{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:nowrap!important;
+  gap:0!important;
+  width:clamp(220px,24vw,290px)!important;
+  max-width:calc(100vw - 32px)!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:4px!important;
+  border:1px solid #dfe3ed!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.82)!important;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  isolation:isolate!important;
+  overflow:hidden!important;
+  z-index:2!important;
+}
+body>header#portfolioHeader #menu.modeSwitch a{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  flex:1 1 0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  padding:9px 10px!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#313746!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  font-size:13px!important;
+}
+body>header#portfolioHeader #menu.modeSwitch:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  left:4px!important;
+  top:4px!important;
+  bottom:4px!important;
+  width:calc(33.333% - 3px)!important;
+  border-radius:999px!important;
+  background:#17191f!important;
+  transform:translateX(100%)!important;
+  transition:transform .35s ease!important;
+}
+body>header#portfolioHeader #menu.modeSwitch.modeAbout:before{transform:translateX(0)!important}
+body>header#portfolioHeader #menu.modeSwitch.modeHome:before{transform:translateX(100%)!important}
+body>header#portfolioHeader #menu.modeSwitch.modeCases:before{transform:translateX(200%)!important}
+body>header#portfolioHeader #menu.modeSwitch.modeAbout a:first-child,
+body>header#portfolioHeader #menu.modeSwitch.modeHome a:nth-child(2),
+body>header#portfolioHeader #menu.modeSwitch.modeCases a:nth-child(3){color:#fff!important;font-weight:700!important}
+body>header#portfolioHeader .headerContact{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex:0 0 auto!important;
+  gap:10px!important;
+  margin:0 0 0 auto!important;
+  z-index:3!important;
+}
+body>header#portfolioHeader .headerPhone{color:#202536!important;white-space:nowrap!important}
+body>header#portfolioHeader .headerCTA{white-space:nowrap!important}
+body.night>header#portfolioHeader{
+  background:rgba(12,14,20,.9)!important;
+  color:#fff!important;
+}
+body.night>header#portfolioHeader .brand,
+body.night>header#portfolioHeader .headerPhone{color:#fff!important}
+body.night>header#portfolioHeader #menu.modeSwitch{
+  background:rgba(20,22,29,.9)!important;
+  border-color:#ffffff30!important;
+}
+body.night>header#portfolioHeader #menu.modeSwitch a{color:#d7d9e0!important}
+body.night>header#portfolioHeader #menu.modeSwitch.modeAbout a:first-child,
+body.night>header#portfolioHeader #menu.modeSwitch.modeHome a:nth-child(2),
+body.night>header#portfolioHeader #menu.modeSwitch.modeCases a:nth-child(3){color:#fff!important}
+body.aboutPage>header#portfolioHeader{
+  background:rgba(9,11,18,.96)!important;
+  color:#fff!important;
+}
+body.aboutPage>header#portfolioHeader .brand,
+body.aboutPage>header#portfolioHeader .headerPhone{color:#fff!important}
+body.aboutPage>header#portfolioHeader #menu.modeSwitch{
+  background:rgba(20,22,29,.9)!important;
+  border-color:#ffffff30!important;
+}
+body.aboutPage>header#portfolioHeader #menu.modeSwitch a{color:#d7d9e0!important}
+body.aboutPage>header#portfolioHeader #menu.modeSwitch.modeAbout a:first-child{color:#fff!important}
+@media(max-width:740px){
+ body>header#portfolioHeader{
+  height:64px!important;min-height:64px!important;
+  padding:0 10px!important;gap:5px!important;
+ }
+ body>header#portfolioHeader .brand{flex-basis:34px!important;width:34px!important;height:34px!important}
+ body>header#portfolioHeader .brand svg{width:34px!important;height:34px!important}
+ body>header#portfolioHeader #menu.modeSwitch{
+  width:min(210px,44vw)!important;max-width:210px!important;
+  padding:3px!important;
+ }
+ body>header#portfolioHeader #menu.modeSwitch a{
+  padding:8px 3px!important;font-size:clamp(9px,2.7vw,11px)!important;
+ }
+ body>header#portfolioHeader .headerPhone{display:none!important}
+ body>header#portfolioHeader .headerContact{gap:0!important}
+ body>header#portfolioHeader .headerCTA{min-height:34px!important;padding:0 9px!important;font-size:10px!important}
+}
+@media(max-width:370px){
+ body>header#portfolioHeader{padding:0 7px!important;gap:3px!important}
+ body>header#portfolioHeader #menu.modeSwitch{width:min(178px,44vw)!important}
+ body>header#portfolioHeader #menu.modeSwitch a{font-size:9px!important;padding-inline:2px!important}
+ body>header#portfolioHeader .headerCTA{padding-inline:7px!important;font-size:9px!important}
+}
