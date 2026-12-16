@@ -1767,3 +1767,24 @@ body#top .paper>header .headerPhone{color:#fff!important}
  body.aboutPage .paper>header .headerCTA,
  body#top .paper>header .headerCTA{padding-inline:7px!important;font-size:9px!important}
 }
+
+
+/* FULL-BLEED HEADER: background spans the viewport, content stays aligned to the page grid. */
+body.aboutPage .paper>header,
+body#top .paper>header{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding-left:max(4%,calc((100% - 1640px)/2))!important;
+  padding-right:max(4%,calc((100% - 1640px)/2))!important;
+  background:rgba(9,11,18,.98)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.12)!important;
+}
+@media(max-width:740px){
+ body.aboutPage .paper>header,
+ body#top .paper>header{
+  width:100%!important;
+  padding-left:10px!important;
+  padding-right:10px!important;
+ }
+}
