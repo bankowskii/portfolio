@@ -1327,20 +1327,22 @@ body .paper .opening{height:470svh}
  }
  .paper .coverAB h1 img{
   display:inline-block!important;
-  width:1.28em!important;
-  height:1.12em!important;
-  min-width:1.28em!important;
-  margin-left:.16em!important;
-  border-radius:50%!important;
+  width:clamp(76px,22vw,108px)!important;
+  height:clamp(88px,25vw,124px)!important;
+  min-width:clamp(76px,22vw,108px)!important;
+  max-width:none!important;
+  margin-left:12px!important;
+  border-radius:16px!important;
   object-fit:cover!important;
-  object-position:50% 30%!important;
+  object-position:50% 27%!important;
   vertical-align:middle;
+  flex:0 0 auto!important;
  }
 }
 @media(max-width:380px){
  .paper .coverAB h1 img{
-  width:1.2em!important;
-  height:1.08em!important;
-  min-width:1.2em!important;
+  width:74px!important;
+  height:86px!important;
+  min-width:74px!important;
  }
 }
