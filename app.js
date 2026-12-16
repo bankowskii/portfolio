@@ -1,4 +1,33 @@
 const $=s=>document.querySelector(s),dialog=$('dialog[aria-labelledby=caption]');
+
+// Keep the three-position header selector in sync with the visible section.
+(()=>{
+ const nav=document.querySelector('#menu.modeSwitch');
+ const catalog=document.querySelector('#catalog');
+ if(!nav||!catalog)return;
+ const links={
+  about:nav.querySelector('.switchAbout'),
+  home:nav.querySelector('.switchHome'),
+  cases:nav.querySelector('.switchCases')
+ };
+ const setActive=key=>{
+  nav.classList.remove('modeAbout','modeHome','modeCases');
+  nav.classList.add('mode'+key[0].toUpperCase()+key.slice(1));
+  Object.entries(links).forEach(([name,link])=>{
+   if(!link)return;
+   if(name===key)link.setAttribute('aria-current','page');
+   else link.removeAttribute('aria-current');
+  });
+ };
+ const update=()=>{
+  const threshold=Math.min(window.innerHeight*.55, catalog.getBoundingClientRect().height*.2);
+  setActive(catalog.getBoundingClientRect().top<=threshold?'cases':'home');
+ };
+ window.addEventListener('scroll',update,{passive:true});
+ window.addEventListener('resize',update);
+ update();
+})();
+
 let project,frame;
 function show(i){
  frame=(i+3)%3;
