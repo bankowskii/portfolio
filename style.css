@@ -1140,3 +1140,6 @@ body .paper .opening{height:470svh}
  .paper header #menu.modeSwitch{top:auto;bottom:-48px;left:50%;width:min(220px,64vw);transform:translateX(-50%);z-index:10}
  .coverAB .logoSeal{width:min(72vw,52svh);height:min(72vw,52svh);top:48%}
 }
+
+/* Keep the legacy hero animation anchor without rendering duplicate copy */
+.coverAB>.profession{display:block!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
