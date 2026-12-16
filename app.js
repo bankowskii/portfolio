@@ -653,7 +653,7 @@ function refresh(){
 }
 function paint(){
  line.style.transform='scaleX('+clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
- const top=catalog.offsetTop,p=clamp(scrollY/Math.max(1,top)),w=document.documentElement.clientWidth;
+ const top=$('#about').offsetTop,p=clamp(scrollY/Math.max(1,top)),w=document.documentElement.clientWidth;
  const q=top-scrollY<2?1:stop?(p>.45?1:0):ease((p-.12)/.77),mobile=w<=760;
  cover.querySelector('h1').style.opacity=stop?1:1-ease(p*1.9);
  cover.style.setProperty('--out',stop?0:p);
