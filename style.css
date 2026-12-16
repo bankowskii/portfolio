@@ -1346,3 +1346,55 @@ body .paper .opening{height:470svh}
   min-width:74px!important;
  }
 }
+
+
+/* Three-position section switch: About | Home | Cases */
+.paper header #menu.modeSwitch{
+ width:clamp(230px,25vw,290px)!important;
+}
+.paper header #menu.modeSwitch:before{
+ width:calc(33.333% - 3px)!important;
+ transform:translateX(200%)!important;
+}
+.paper header #menu.modeSwitch.modeAbout:before{transform:translateX(0)!important}
+.paper header #menu.modeSwitch.modeHome:before{transform:translateX(100%)!important}
+.paper header #menu.modeSwitch.modeCases:before{transform:translateX(200%)!important}
+.paper header #menu.modeSwitch a{flex:1 1 33.333%!important;padding-inline:7px!important}
+.paper header #menu.modeSwitch .switchHome svg{display:block;width:17px;height:17px}
+.paper header #menu.modeSwitch.modeAbout .switchAbout,
+.paper header #menu.modeSwitch.modeHome .switchHome,
+.paper header #menu.modeSwitch.modeCases .switchCases{color:#fff!important}
+.paper header #menu.modeSwitch:has(.switchAbout:hover):before{transform:translateX(0)!important}
+.paper header #menu.modeSwitch:has(.switchHome:hover):before{transform:translateX(100%)!important}
+.paper header #menu.modeSwitch:has(.switchCases:hover):before{transform:translateX(200%)!important}
+
+/* Keep the portrait circular and correctly proportioned on every screen. */
+.paper .coverAB h1 img{
+ width:.88em!important;height:.88em!important;min-width:0!important;
+ aspect-ratio:1/1!important;border-radius:50%!important;
+ object-fit:cover!important;object-position:50% 34%!important;
+ flex:0 0 auto!important;max-width:none!important;
+}
+@media(max-width:740px){
+ .paper header #menu.modeSwitch{
+  width:196px!important;min-width:196px!important;max-width:196px!important;
+ }
+ .paper header #menu.modeSwitch a{padding:8px 4px!important;font-size:11px!important}
+ .paper header #menu.modeSwitch .switchHome svg{width:18px;height:18px}
+ .paper .coverAB h1 span{white-space:normal!important;gap:0!important}
+ .paper .coverAB h1 img{
+  width:clamp(54px,16vw,68px)!important;
+  height:clamp(54px,16vw,68px)!important;
+  min-width:clamp(54px,16vw,68px)!important;
+  margin-left:8px!important;border-radius:50%!important;
+  object-position:50% 34%!important;
+ }
+}
+@media(max-width:380px){
+ .paper header #menu.modeSwitch{width:178px!important;min-width:178px!important;max-width:178px!important}
+ .paper header #menu.modeSwitch a{font-size:10px!important;padding-inline:2px!important}
+ .paper header #menu.modeSwitch .switchHome svg{width:16px;height:16px}
+ .paper .coverAB h1 img{
+  width:54px!important;height:54px!important;min-width:54px!important;
+ }
+}
