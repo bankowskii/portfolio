@@ -103,3 +103,58 @@ body#top .labArrow{display:inline-block;width:.78em;height:.78em;vertical-align:
 #reader .briefFacts .briefMetric{border-color:var(--fire)}
 #reader .readerBar button:hover,#reader .mini button:hover{color:var(--fire)}
 body#top .labLead a{font-size:clamp(14px,1.08vw,19px)}
+
+/* Page palette. Agency keeps its dark theme. */
+body#top.lightPage{--surface:#fff;--ink:#151412;--paper:#fff;--muted:#56524f;--rule:#dedbd8;--rust:#bb3900;--blue:var(--rust);color-scheme:light}
+body#top.lightPage,body#top.lightPage .paper,body#top.lightPage .coverAB,
+body#top.lightPage>header#portfolioHeader,body#top.lightPage #catalog,
+body#top.lightPage #catalog:before{background:white!important;color:var(--ink)!important}
+body#top.lightPage>header#portfolioHeader{border-bottom:1px solid #eeeae7!important}
+body#top.lightPage>header#portfolioHeader>#menu.modeSwitch{background:#f6f5f3!important;border-color:#dedbd8!important}
+body#top.lightPage>header#portfolioHeader>#menu.modeSwitch>a,
+body#top.lightPage>header#portfolioHeader .headerPhone{color:var(--ink)!important}
+body#top.lightPage .paper .coverAB:before{display:none}
+body#top.lightPage .paper :is(.labLead p,.workIntro,.horizon,.scrollCue,.catalogGate),
+body#top.lightPage :is(.labStory h2,.labFounder,#projectCount,.toolsBar,.endBar a,.contactLinks a,.invite){color:var(--ink)}
+body#top.lightPage .paper .scrollCue{background:#fffffff2}
+body#top.lightPage .paper .catalogGate p{color:var(--muted)}
+body#top.lightPage .paper .workIntro{line-height:1.08;letter-spacing:-.045em;word-spacing:.04em;width:max-content;top:max(86px,16svh)}
+body#top.lightPage .paper .workIntro em{display:block;margin:0;white-space:nowrap}
+body#top.lightPage .paper .horizon{top:max(86px,16svh);line-height:1.09;letter-spacing:-.045em}
+body#top.lightPage .labLabel{color:var(--rust)}
+body#top.lightPage #catalog .tile .tileName{color:var(--ink)!important}
+body#top.lightPage #catalog .tile:hover .tileName{color:var(--rust)!important}
+body#top.lightPage #catalog .tile.topCase{background:#f8f7f5;border-color:#e3dfdb}
+body#top.lightPage #catalog :is(.topics button,#mode,.flip button){background:#fff;color:var(--ink);border-color:#d6d3ce}
+body#top.lightPage #contacts .contactLinks a{border-color:var(--rule);background:#faf9f7;color:var(--ink)}
+body#top.lightPage #contacts .contactLinks a:hover{background:#fff1e9;border-color:var(--fire)}
+body#top.lightPage #catalog .endBar{border-color:var(--rule)}
+body.lightPage #reader,body.lightPage #reader :is(.pages,.chapter,.projectBrief,.readerBar,.mini,.storyMedia,.sheet,.caseStory,.process,.storyMedia header){
+ background:#fff!important;color:var(--ink)!important;border-color:var(--rule)!important
+}
+body.lightPage #reader .process{background:#faf9f7!important}
+body.lightPage #reader :is(.readerBar,.mini,.projectBrief,.storyMedia,.caseStory) :is(h2,h3,.projectHeadline,p,dd,figcaption,.briefDate,.briefDate span,.briefMetric span,.briefMetric strong,.spread,button),
+body.lightPage #reader .sheet>:is(h2,h3,p,small,.lead,.kicker),body.lightPage #reader .sheet .entryText :is(p,h2,small,a),
+body.lightPage #reader .launch>div:first-child :is(h2,p,small),body.lightPage #reader .sheet .pressList a,
+body.lightPage #reader .sheet .pressList a small{color:var(--ink)!important}
+body.lightPage #reader .projectBrief :is(dt,h4,.teamRoles summary),body.lightPage #reader .mini button:hover{color:var(--rust)!important}
+body.lightPage #reader .projectBrief :is(.teamRoles,.briefFacts>div,.deptRoles div){border-color:var(--rule)}
+body.lightPage #reader .topicLabels span{background:#f2efeb;color:var(--ink)}
+body.lightPage #reader .readerBar button,body.lightPage #reader .mini button{background:#f4f2ee;color:var(--ink)!important}
+body.lightPage #reader .readerBar button:hover,body.lightPage #reader .mini button:hover{background:var(--fire)}
+@media(max-width:760px){
+ body#top.lightPage .paper .workIntro{top:max(84px,12svh);font-size:min(7.7vw,6svh)}
+}
+@media(max-width:740px){
+ body#top>header#portfolioHeader>#menu.modeSwitch{display:grid!important;grid-template-columns:42% 23% 35%!important}
+ body#top>header#portfolioHeader>#menu.modeSwitch>a{font-size:clamp(10px,2.85vw,12px)!important;letter-spacing:-.035em!important;padding:0!important}
+ body#top>header#portfolioHeader>#menu.modeSwitch:before{transform:none!important;transition:left .28s,width .28s!important}
+ body#top>header#portfolioHeader>#menu.modeSwitch.modeAbout:before{width:calc((100% - 6px)*.42)!important;left:3px!important}
+ body#top>header#portfolioHeader>#menu.modeSwitch.modeHome:before{width:calc((100% - 6px)*.23)!important;left:calc(3px + (100% - 6px)*.42)!important}
+ body#top>header#portfolioHeader>#menu.modeSwitch.modeCases:before{width:calc((100% - 6px)*.35)!important;left:calc(3px + (100% - 6px)*.65)!important}
+}
+@media(min-width:741px){
+ body#top>header#portfolioHeader>#menu.modeSwitch{width:clamp(264px,24vw,290px)!important}
+ body#top>header#portfolioHeader>#menu.modeSwitch>a{padding-inline:3px!important;letter-spacing:-.035em}
+}
+@media(prefers-reduced-motion:reduce){body#top>header#portfolioHeader>#menu.modeSwitch:before{transition:none!important}}
