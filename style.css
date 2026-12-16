@@ -1104,3 +1104,39 @@ body .paper .opening{height:470svh}
  #catalog .tile .art>.tileSupportStack{width:26%}
  #catalog .tile .art>.watch{right:8px;bottom:8px;width:29px;height:29px}
 }
+
+
+/* Animated two-state section selector */
+.paper header #menu.modeSwitch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:0;width:clamp(190px,22vw,260px);padding:4px;border:1px solid #dfe3ed;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);isolation:isolate;overflow:hidden}
+.paper header #menu.modeSwitch:before{content:"";position:absolute;z-index:-1;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;background:#17191f;transform:translateX(100%);transition:transform .48s cubic-bezier(.2,.8,.2,1),background .25s;box-shadow:0 3px 12px #1112}
+.paper header #menu.modeSwitch.modeAbout:before{transform:translateX(0)}
+.paper header #menu.modeSwitch:has(a:first-child:hover):before{transform:translateX(0)}
+.paper header #menu.modeSwitch:has(a:nth-child(2):hover):before{transform:translateX(100%)}
+.paper header #menu.modeSwitch a{position:relative;z-index:1;display:flex;flex:1;align-items:center;justify-content:center;min-width:0;padding:10px 12px;border-radius:999px;background:transparent!important;color:#313746;text-align:center;transition:color .3s ease;white-space:nowrap}
+.paper header #menu.modeSwitch.modeCases a:nth-child(2),
+.paper header #menu.modeSwitch.modeAbout a:first-child{color:#fff}
+.paper header #menu.modeSwitch:has(a:first-child:hover) a:first-child,
+.paper header #menu.modeSwitch:has(a:nth-child(2):hover) a:nth-child(2){color:#fff}
+.paper header #menu.modeSwitch a[aria-current=page]{font-weight:700}
+.paper header:after{content:none!important}
+.headerPhone{color:#202536}
+.night .headerPhone{color:#fff}
+.night .paper header #menu.modeSwitch{background:rgba(20,22,29,.82);border-color:#ffffff30}
+.night .paper header #menu.modeSwitch a{color:#d7d9e0}
+.night .paper header #menu.modeSwitch.modeCases a:nth-child(2),
+.night .paper header #menu.modeSwitch.modeAbout a:first-child,
+.night .paper header #menu.modeSwitch:has(a:hover) a:hover{color:#fff}
+.night .paper header #menu.modeSwitch:before{background:#315bff}
+
+/* Monogram seal integrated into the opening composition */
+.coverAB .logoSeal{position:absolute;z-index:0;left:50%;top:49%;width:min(54vw,64svh);height:min(54vw,64svh);transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none;color:#203b9e;opacity:.075}
+.coverAB .logoSeal:before{content:"";position:absolute;inset:0;border:1px solid currentColor;border-radius:50%;opacity:.48}
+.coverAB .logoSeal:after{content:"";position:absolute;inset:7%;border:1px solid currentColor;border-radius:50%;opacity:.36}
+.coverAB .logoSeal svg{width:70%;height:70%;overflow:visible}
+.coverAB h1{position:relative;z-index:1}
+.coverAB .sequence{z-index:2}
+.coverAB .workIntro,.coverAB .horizon,.coverAB .catalogGate,.coverAB .scrollCue{z-index:3}
+@media(max-width:760px){
+ .paper header #menu.modeSwitch{top:auto;bottom:-48px;left:50%;width:min(220px,64vw);transform:translateX(-50%);z-index:10}
+ .coverAB .logoSeal{width:min(72vw,52svh);height:min(72vw,52svh);top:48%}
+}
