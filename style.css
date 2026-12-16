@@ -889,3 +889,17 @@ body .paper .opening{height:470svh}
  .paper #about{background:#06091499}
 }
 @media(prefers-reduced-motion:reduce){body .paper .opening{height:100svh}.paper #about{margin:0;background:#10152c}.sequence,.scrollCue{display:none}}
+
+.paper .coverAB h1{transform:translateY(-8svh);font-family:Georgia,"Times New Roman",serif!important}
+.paper .coverAB h1 :is(span,em),.paper .workIntro,.paper .horizon{font-family:Georgia,"Times New Roman",serif!important}
+.paper .coverAB .profession{top:42%}
+.paper .scrollCue{bottom:2%;display:flex;align-items:center;gap:8px}
+.scrollCue i{margin:0}
+.paper #about{background:transparent}
+.paper #about:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090b12f5,#090b1299 44%,#090b122b 61%,#090b12de);mask-image:linear-gradient(transparent,#000 15%,#000)}
+@media(max-width:760px){
+.paper #about:before{background:#070b18c9;mask-image:linear-gradient(transparent,#000 8%,#000)}
+.paper .workIntro{font-size:min(8vw,6svh);top:9%}
+.paper .workIndex{bottom:5%;background:#f6f3ebde;padding:5px;border-radius:4px}
+}
+@media(prefers-reduced-motion:reduce){.paper #about{background:#10152c}}

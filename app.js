@@ -705,7 +705,12 @@ function portfolioMotion(){
  title.style.opacity=job.style.opacity=1-ramp(.06,.22);
  title.style.filter='blur('+(Math.sin(Math.PI*ramp(.06,.22))*10)+'px)';
  cover.style.setProperty('--out',ramp(.06,.22));
- cue.style.opacity=1-ramp(0,.1);
+ cue.style.opacity=1-ramp(0,.08);
+ const reveal=stop?1:ramp(.75,.99);
+ const bio=$('.aboutPanelBody');
+ bio.style.opacity=.15+.85*reveal;
+ bio.style.transform='translateY('+((1-reveal)*52)+'px)';
+ $('.aboutStats').style.transform='translateY('+((1-reveal)*55)+'px)';
  cover.style.backgroundColor='rgb('+[246-237*dark,243-232*dark,235-217*dark].join(',')+')';
  track.style.background='radial-gradient(circle at 54% 50%,rgba(75,121,255,'+dark*.87+'),transparent 45%)';
  strip.forEach((a,i)=>{
@@ -713,12 +718,12 @@ function portfolioMotion(){
    const phi=d*.392699+t*.49+p*10,depth=(1+Math.cos(phi))*.5;
    const enter=clamp(lead*1.65-i*.042),arcAngle=enter*2.7-1.6;
    let x=mix(-w*.39+w*.36*Math.cos(arcAngle),Math.sin(phi)*w*(small?.74:.59),enter);
-   let y=mix(h*(.55-.47*Math.sin(arcAngle)),h*((1-depth)*-.24+.035*Math.sin(phi*2)+.32*(1-ramp(0,.085))),enter);
-   let s=mix(.25,(.33+.63*depth)*(.49+.51*ramp(0,.085)),enter),ry=-Math.sin(phi)*59*enter,rz=mix(-52,-8*(1-depth),enter),z=depth*80;
+   let y=mix(h*(.55-.47*Math.sin(arcAngle)),h*((1-depth)*-(.091+.149*ramp(0,.085))+.024*Math.sin(phi*2)+.294*(1-ramp(0,.085))),enter);
+   let s=mix(.25,(.33+.63*depth)*(.43+.57*ramp(0,.085)),enter),ry=-Math.sin(phi)*59*enter,rz=mix(-52,-8*(1-depth),enter),z=depth*80;
    const center=n<2;
    let gap=.067+(n-.5)*.056;
-   let X=side*gap*w,Y=-side*gap*h;
-   let S=small?.46:.55,R=-side*51,Z=side*10;
+   let X=side*gap*w,Y=-side*gap*h*(small?.66:1);
+   let S=small?.46:.55,R=-side*56,Z=side*10;
    if(center){
     X=mix(X,(i%2?1:-1)*w*(small?.21:.109),focus);
     Y=mix(Y,(i<8?-1:1)*w*(small?.135:.071),focus);
@@ -743,6 +748,14 @@ function portfolioMotion(){
  wake()
 }
 portfolioMotion();
+const riseObserver=new IntersectionObserver(entries=>{
+ entries.forEach(({target,isIntersecting})=>{
+ if(!isIntersecting||fan||stop)return;
+ riseObserver.unobserve(target);
+ target.firstElementChild.animate([{transform:'translateY(38px) scale(.93)',opacity:.1},{transform:'none',opacity:1}],{duration:570,delay:(list.indexOf(arc.indexOf(target))% (innerWidth>=1200?4:2))*55,fill:'backwards',easing:'cubic-bezier(.18,.76,.32,1)'})
+ })
+},{threshold:.03});
+arc.forEach(a=>riseObserver.observe(a));
 const artView=$('#artView'),artFrame=$('#artView .artFrame');
 let works=[],artIndex=0;
 function selectWork(n){
