@@ -1020,3 +1020,29 @@ body .paper .opening{height:470svh}
 @media(max-width:960px){.bioLayout{grid-template-columns:30fr 66fr;gap:4%;align-items:start}.bioPortrait{position:sticky;top:82px}.bioContent dl{gap:14px}}
 @media(max-width:760px){.bioLayout{display:flex;flex-direction:column;gap:24px}.bioPortrait{width:100%;max-height:62svh;object-position:50% 25%;position:static}.paper section#about{padding:34px 6%}.bioContent dl{grid-template-columns:1fr}.bioActions a{flex:auto;text-align:center}}
 @media(max-width:719px){#catalog:not(.stack) .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Portfolio refinement: cases are the primary experience */
+#catalog .caseScrubber{display:none!important}
+#catalog .caseControls{margin:0 0 clamp(22px,3vw,38px)}
+#catalog .topics{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#catalog .topics button{font-size:12px;line-height:1.2;padding:10px 15px;border-radius:30px}
+#catalog .topics button[aria-pressed="true"]{background:#fff!important;color:#14265e!important;border-color:#fff!important}
+#catalog:not(.stack) .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px clamp(12px,1.35vw,22px);width:min(94%,1560px);margin-inline:auto}
+#catalog:not(.stack) .tile{min-width:0;max-width:100%;transform-origin:center top}
+#catalog:not(.stack) .tile .art{aspect-ratio:1.55;border-radius:10px;overflow:hidden}
+#catalog:not(.stack) .tile .tileName{font-size:clamp(13px,.98vw,16px)!important;line-height:1.3;padding-top:9px}
+#catalog:not(.stack) .tile .info{font-size:11px}
+#catalog .toolsBar{display:flex;align-items:center;justify-content:space-between}
+#catalog #projectCount{font-size:clamp(25px,3vw,44px)}
+.paper header #menu a[href="about.html"]{opacity:.68}
+.paper header #menu a[href="#catalog"],.paper header #menu a[href="index.html#catalog"]{background:#15161a;color:white}
+.aboutPage{min-height:100vh;background:#090b12;color:white}
+.aboutPage .paper{min-height:100vh}
+.aboutPage .paper header{position:sticky;top:0;height:68px;margin-bottom:0}
+.aboutPage section#about{min-height:calc(100vh - 68px);padding:clamp(42px,6vw,90px) 5%;display:flex;align-items:center}
+.aboutPage .bioLayout{width:min(100%,1320px);grid-template-columns:minmax(0,34fr) minmax(0,62fr);gap:5%;align-items:center}
+.aboutPage .bioPortrait{max-height:78vh;object-fit:cover}
+.aboutBack{color:#dce4ff;border:1px solid #ffffff44;border-radius:30px;padding:9px 16px;font-size:13px}
+@media(max-width:1100px){#catalog:not(.stack) .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){#catalog:not(.stack) .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;width:90%}.aboutPage section#about{padding:30px 6%}.aboutPage .bioLayout{display:flex;flex-direction:column;align-items:stretch}.aboutPage .bioPortrait{width:100%;max-height:55vh}.aboutBack{font-size:11px;padding:8px 11px}}
