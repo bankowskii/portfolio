@@ -1,4 +1,4 @@
-:root{--ink:#0c0b0a;--cream:#fff5e6;--fire:#ff500b;--muted:#c5bdb3;--accent:var(--fire);--paper:var(--ink);--rule:#39332f}
+:root{--ink:#0c0b0a;--cream:#fff5e6;--fire:#ff500b;--muted:#c5bdb3;--accent:var(--fire);--paper:var(--cream);--rule:#39332f}
 body#top,body#top .paper,body#top .paper .coverAB{background:var(--ink)!important;color:var(--cream)}
 ::selection{background:var(--fire);color:var(--ink)}
 body#top a:focus-visible,body#top button:focus-visible{outline-color:var(--fire)!important}
@@ -96,3 +96,10 @@ body#top .labLabel{line-height:1.3}
 body#top .coverAB .sequence{pointer-events:none}
 body#top .labStory .labText p{color:var(--muted)}
 body#top .labStory .labFounder small{letter-spacing:0}
+
+body#top .labArrow{display:inline-block;width:.78em;height:.78em;vertical-align:baseline;position:static;transform:none}
+#catalog #mode:before{content:'';display:inline-block;width:1em;height:1em;vertical-align:-.14em;background:currentColor;background:linear-gradient(currentColor 0 0) 0 0/43% 43% no-repeat,linear-gradient(currentColor 0 0) 100% 0/43% 43% no-repeat,linear-gradient(currentColor 0 0) 0 100%/43% 43% no-repeat,linear-gradient(currentColor 0 0) 100% 100%/43% 43% no-repeat}
+#reader .briefMetric strong{color:var(--cream)}
+#reader .briefFacts .briefMetric{border-color:var(--fire)}
+#reader .readerBar button:hover,#reader .mini button:hover{color:var(--fire)}
+body#top .labLead a{font-size:clamp(14px,1.08vw,19px)}

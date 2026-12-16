@@ -947,7 +947,7 @@ function previewImages(i,fallback){
 const cards=arc.map((a,i)=>{
  const art=a.innerHTML;
  a.className='tile'+(featuredCases.has(i)?' topCase topCase-'+featuredCases.get(i):'');if(featuredCases.has(i))a.dataset.feature=featuredCases.get(i);a.title=headlines[i]||names[i];a.setAttribute('aria-label',a.title);
- a.innerHTML='<div class="art">'+art+(videos.includes(i)?'<span class="watch">▶</span>':'')+'</div><div class="tileName">'+(headlines[i]||names[i])+' ↗</div><div class="info">'+(dates[i]||'')+'</div>';
+ a.innerHTML='<div class="art">'+art+(videos.includes(i)?'<span class="watch">▶</span>':'')+'</div><div class="tileName">'+(headlines[i]||names[i])+' <svg class="labArrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div><div class="info">'+(dates[i]||'')+'</div>';
  const artBox=a.querySelector('.art'),media=artBox.querySelector('img'),poster=media?.currentSrc||media?.src||'';
  const images=previewImages(i,poster);
  const videoSrc=previewVideos[i];
@@ -1073,7 +1073,7 @@ function paint(){
  a.style.zIndex=Math.round(z);a.style.opacity=alpha;a.inert=alpha<.05;
  });
  grid.style.setProperty('--label',fan?0:1);
- if(fan)$('.pick').textContent=names[list[index]]+' ↗';
+ if(fan)$('.pick').textContent=names[list[index]];
 }
 let queued=false;
 function requestPaint(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;paint()})}}
