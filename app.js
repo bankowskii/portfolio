@@ -10,7 +10,10 @@ const $=s=>document.querySelector(s),dialog=$('dialog[aria-labelledby=caption]')
   home:nav.querySelector('.switchHome'),
   cases:nav.querySelector('.switchCases')
  };
+ let active;
  const setActive=key=>{
+  if(active===key)return;
+  active=key;
   nav.classList.remove('modeAbout','modeHome','modeCases');
   nav.classList.add('mode'+key[0].toUpperCase()+key.slice(1));
   Object.entries(links).forEach(([name,link])=>{
@@ -20,7 +23,7 @@ const $=s=>document.querySelector(s),dialog=$('dialog[aria-labelledby=caption]')
   });
  };
  const update=()=>{
-  const threshold=Math.min(window.innerHeight*.55, catalog.getBoundingClientRect().height*.2);
+  const threshold=window.innerHeight*.55;
   setActive(catalog.getBoundingClientRect().top<=threshold?'cases':'home');
  };
  window.addEventListener('scroll',update,{passive:true});
@@ -76,7 +79,7 @@ async function start(v){
   }else v.src=v.dataset.video;
   delete v.dataset.busy;
  }
- if((!v.closest('.tiles')||!$('#reader').open)&&!stop&&v.dataset.on==='1'&&!document.hidden&&!v.dataset.manual)v.play().catch(()=>{});
+ if(!v.closest('[hidden]')&&(!v.closest('.tiles')||!$('#reader').open)&&!stop&&v.dataset.on==='1'&&!document.hidden&&!v.dataset.manual)v.play().catch(()=>{});
 }
 function sync(t){
  let active=(!t.closest('.tiles')||!$('#reader').open)&&!stop&&t.dataset.on==='1'&&!document.hidden;
@@ -103,7 +106,7 @@ async function loadBeauty(fallback=false){
    const r=await fetch('beauty'+i+'.bin');if(!r.ok)throw Error();return r.arrayBuffer();
   }));
   film.src=URL.createObjectURL(new Blob(bytes,{type:'video/mp4'}));
-  if(fallback&&!stop&&film.dataset.on==='1'&&!film.dataset.manual)film.play().catch(()=>{});
+  if(fallback&&reader.open&&!document.hidden&&!film.closest('[hidden]')&&!stop&&film.dataset.on==='1'&&!film.dataset.manual)film.play().catch(()=>{});
  }catch{sound.textContent='Повторить загрузку'}
 }
 sound.onclick=async()=>{
@@ -111,9 +114,10 @@ sound.onclick=async()=>{
  if(!film.getAttribute('src')){
   sound.textContent='Загрузка…';
   await (loadingFilm&&film.dataset.busy?loadingFilm:start(film));
-  if(!film.getAttribute('src'))return;
+  if(!film.getAttribute('src')||!reader.open||film.closest('.chapter')?.hidden)return;
  }
  film.muted=!film.muted&&!film.paused;
+ if(!film.muted)pauseClips(film);
  if(!film.muted&&film.currentTime>0&&!film.dataset.heard)film.currentTime=0;
  if(!film.muted)film.dataset.heard='1';
  film.play().catch(()=>{sound.textContent='▶ Продолжить со звуком'});
@@ -126,7 +130,7 @@ let view=new IntersectionObserver(items=>items.forEach(({target:t,isIntersecting
 }),{threshold:.1});
 moving.forEach(t=>{if(t.tagName==='VIDEO'){
  t.autoplay=false;t.muted=true;
- t.addEventListener('pause',()=>{if(!stop&&t.dataset.on==='1'&&!document.hidden&&t.controls)t.dataset.manual='1'});
+ t.addEventListener('pause',()=>{if(!stop&&t.dataset.on==='1'&&!t.closest('[hidden]')&&!document.hidden&&t.controls)t.dataset.manual='1'});
  t.addEventListener('play',()=>delete t.dataset.manual);
  if(t.controls&&reduced.matches&&t.dataset.video==='martinex.mp4')t.src=t.dataset.video;
  if(t.controls&&t!==film)t.addEventListener('pointerdown',()=>{if(!t.getAttribute('src'))start(t)});
@@ -979,10 +983,10 @@ function openCase(i,source,route=true){
  if(first)reader.showModal();
  reader.scrollTop=0;
  const target=location.hash==='#design'?$('#design'):scenes[i];
-  pages.scrollTop=0;
- const align=()=>{if(reader.open&&current===parentOf(i)&&!target.hidden)pages.scrollTop+=target.getBoundingClientRect().top-pages.getBoundingClientRect().top};
+  pages.scrollTo({top:0,behavior:'instant'});
+ const align=()=>{if(reader.open&&current===parentOf(i)&&!target.hidden)pages.scrollBy({top:target.getBoundingClientRect().top-pages.getBoundingClientRect().top,behavior:'instant'})};
  align();
- if(i===current&&location.hash!=='#design')pages.scrollTop=0;
+ if(i===current&&location.hash!=='#design')pages.scrollTo({top:0,behavior:'instant'});
  if(i!==current||location.hash==='#design')document.fonts.ready.then(align);
   moving.filter(t=>t.closest('.tiles')).forEach(sync);
  if(!stop&&first){
@@ -1016,7 +1020,7 @@ function route(){
 addEventListener('popstate',route);
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
- if(!a||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
  const i=lookup(a.hash);
  if(i>=0){e.preventDefault();if(a.hash==='#design'){history.replaceState(history.state,'','#design');openCase(i,a,false)}else openCase(i,a)}
  else if(['#catalog','#top'].includes(a.hash)){
@@ -1052,11 +1056,14 @@ function refresh(){
  cards.forEach(({a},i)=>{a.hidden=!list.includes(i);a.style.order=list.indexOf(i)});
  catalog.scrollIntoView({behavior:'instant'});paint()
 }
-function paint(){
+function updateProgress(){
  line.style.transform='scaleX('+clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
+}
+function paint(){
+ updateProgress();
  grid.classList.add('landed');
  list.forEach((i,j)=>{
- const a=arc[i],size=a.offsetWidth;
+ const a=arc[i],size=fan?a.offsetWidth:0;
  let dx=0,dy=0,s=1,angle=0,z=1,alpha=1;
  if(fan){
  const k=wrap(j-index+Math.floor(list.length/2),list.length)-Math.floor(list.length/2);if(Math.abs(k)>2){a.style.transform='scale(.1)';a.style.opacity='0';a.inert=true;return}
@@ -1070,12 +1077,12 @@ function paint(){
 }
 let queued=false;
 function requestPaint(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;paint()})}}
-addEventListener('scroll',requestPaint,{passive:true});addEventListener('resize',requestPaint);
+addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',requestPaint);
 reduced.addEventListener('change',requestPaint);
 new ResizeObserver(requestPaint).observe(grid);
 scenes.forEach(s=>s.hidden=true);
 paint();route();
-if(location.hash==='#catalog')catalog.scrollIntoView();
+
 
 function portfolioMotion(){
  const track=$('.sequence'),intro=$('.workIntro'),title=cover.querySelector('h1'),job=$('.profession'),cue=$('.scrollCue'),horizon=$('.horizon');
@@ -1119,9 +1126,9 @@ function portfolioMotion(){
   const h=cover.offsetHeight,w=cover.clientWidth,small=w<=760,base=strip[0]?.offsetWidth||1;
   const target=clamp(scrollY/Math.max(1,opening.offsetHeight-h));
   const dt=Math.min(60,now-before);before=now;
-  if(!hover||target>.65||clock<6)clock+=dt*.001;
+  if(!hover||target>.65||clock<sequenceFinish)clock+=dt*.001;
   progress+=(target-progress)*(1-Math.exp(-dt/68));
-  if(Math.abs(target-progress)<.0005||scrollY>=opening.offsetHeight-h)progress=target;
+  if(stop||Math.abs(target-progress)<.0005||scrollY>=opening.offsetHeight-h)progress=target;
   const p=progress,ramp=(a,b)=>ease((p-a)/(b-a)),diag=ramp(.12,.32),focus=ramp(.32,.44),row=ramp(.46,.61),dark=ramp(.65,.82),tunnel=ramp(.67,.95);
   const t=stop?0:clock,caption=diag*(1-row);
   intro.style.opacity=caption;
@@ -1132,8 +1139,8 @@ function portfolioMotion(){
   title.style.filter=small?'none':'blur('+(Math.sin(Math.PI*ramp(.06,.22))*10)+'px)';
   cover.style.setProperty('--out',ramp(.06,.22));
   cue.style.opacity=1-ramp(0,.08);
-  if(!small)cover.style.backgroundColor='rgb('+[246-237*dark,243-232*dark,235-217*dark].join(',')+')';
-  if(!small)track.style.background='radial-gradient(circle at 54% 50%,rgba(75,121,255,'+dark*.87+'),transparent 45%)';
+  cover.style.backgroundColor=small?'':'rgb('+[246-237*dark,243-232*dark,235-217*dark].join(',')+')';
+  track.style.background=small?'':'radial-gradient(circle at 54% 50%,rgba(75,121,255,'+dark*.87+'),transparent 45%)';
   strip.forEach((a,i)=>{
    const d=i-7.5,n=Math.abs(d),side=Math.sign(d);
    const phase=clock*4.85-i,rest=ease((clock-restStart)/1.3);
@@ -1220,7 +1227,9 @@ igView.onclick=e=>{if(e.target===igView)igView.close()};
 igView.onclose=()=>igBody.replaceChildren();
 window.addEventListener('popstate',()=>{if(igView.open)igView.close()});
 
-function pauseClips(except){for(const v of all('.userClip'))if(v!==except)v.pause()}
+function pauseClips(except){
+ for(const v of all('#reader video,.userClip'))if(v!==except&&!v.paused)v.pause()
+}
 document.addEventListener('play',e=>{if(e.target instanceof HTMLVideoElement&&!e.target.muted)pauseClips(e.target)},true);
 const talkBtn=$('#loadTalk');
 talkBtn.onclick=async()=>{
@@ -1363,3 +1372,4 @@ for(const i of order){
  }
 });
 paint();
+if(location.hash==='#catalog')catalog.scrollIntoView({behavior:'instant'});

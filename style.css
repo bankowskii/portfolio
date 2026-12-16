@@ -1353,7 +1353,7 @@ body .paper .opening{height:470svh}
  width:clamp(230px,25vw,290px)!important;
 }
 .paper header #menu.modeSwitch:before{
- width:calc(33.333% - 3px)!important;
+ width:calc((100% - 8px)/3)!important;
  transform:translateX(200%)!important;
 }
 .paper header #menu.modeSwitch.modeAbout:before{transform:translateX(0)!important}
@@ -2087,7 +2087,7 @@ body>header#portfolioHeader>#menu.modeSwitch>a{
 body>header#portfolioHeader>#menu.modeSwitch:before{
   content:""!important;position:absolute!important;z-index:0!important;
   left:4px!important;top:4px!important;bottom:4px!important;
-  width:calc(33.333% - 3px)!important;border-radius:999px!important;
+  width:calc((100% - 8px)/3)!important;border-radius:999px!important;
   background:#17191f!important;transform:translateX(100%)!important;
   transition:transform .35s ease!important;
 }
@@ -2120,31 +2120,35 @@ body.night>header#portfolioHeader .brand,
 body.night>header#portfolioHeader .headerPhone{color:#fff!important}
 body.night>header#portfolioHeader>#menu.modeSwitch{background:rgba(20,22,29,.94)!important;border-color:#ffffff30!important}
 body.night>header#portfolioHeader>#menu.modeSwitch>a{color:#d7d9e0!important}
+
+body>header#portfolioHeader>#menu.modeSwitch .switchHome svg{
+  display:block;width:18px;height:18px;flex:none
+}
+body>header#portfolioHeader>#menu.modeSwitch>a{height:36px!important;line-height:1.15!important}
+body>header#portfolioHeader a:focus-visible{outline:2px solid #7292ff;outline-offset:-2px}
+body:is(.aboutPage,.night)>header#portfolioHeader>#menu.modeSwitch:before{background:#315bff!important}
+body:is(.aboutPage,.night)>header#portfolioHeader>#menu.modeSwitch>a[aria-current]{color:white!important}
+body.aboutPage .paper{padding-top:68px!important}
+@media(max-width:900px){
+  body>header#portfolioHeader .headerPhone{display:none!important}
+}
 @media(max-width:740px){
   body>header#portfolioHeader{
-    height:64px!important;min-height:64px!important;padding:0 10px!important;column-gap:5px!important;
-    grid-template-columns:34px minmax(0,1fr) auto!important;
+    height:64px!important;min-height:64px!important;padding:0 8px!important;column-gap:4px!important;
+    grid-template-columns:minmax(0,1fr) min(230px,calc(100% - 168px)) minmax(0,1fr)!important;
   }
-  body>header#portfolioHeader>.brand{grid-column:1!important;width:34px!important;height:34px!important}
-  body>header#portfolioHeader>.brand svg{width:34px!important;height:34px!important}
-  body>header#portfolioHeader>#menu.modeSwitch{
-    position:absolute!important;left:50%!important;top:50%!important;
-    transform:translate(-50%,-50%)!important;
-    width:min(210px,44vw)!important;max-width:210px!important;
-  }
-  body>header#portfolioHeader>#menu.modeSwitch>a{padding:8px 3px!important;font-size:clamp(9px,2.7vw,11px)!important}
-  body>header#portfolioHeader>.headerContact{grid-column:3!important}
-  body>header#portfolioHeader .headerPhone{display:none!important}
-  body>header#portfolioHeader .headerCTA{min-height:34px!important;padding:0 9px!important;font-size:10px!important}
+  body>header#portfolioHeader>.brand{width:36px!important;height:36px!important}
+  body>header#portfolioHeader>.brand svg{width:32px!important;height:32px!important}
+  body>header#portfolioHeader>#menu.modeSwitch{width:100%!important;padding:3px!important}
+  body>header#portfolioHeader>#menu.modeSwitch>a{padding:0 2px!important;font-size:clamp(10px,2.85vw,12px)!important}
+  body>header#portfolioHeader>#menu.modeSwitch:before{inset:3px auto 3px 3px!important;width:calc((100% - 6px)/3)!important}
+  body>header#portfolioHeader .headerCTA{width:80px!important;min-height:38px!important;padding:0 4px!important;font-size:11px!important}
   body.aboutPage .paper{padding-top:64px!important}
 }
-@media(max-width:370px){
-  body>header#portfolioHeader{padding:0 7px!important;column-gap:3px!important}
-  body>header#portfolioHeader>#menu.modeSwitch{width:min(178px,44vw)!important}
-  body>header#portfolioHeader>#menu.modeSwitch>a{font-size:9px!important;padding-inline:2px!important}
-  body>header#portfolioHeader .headerCTA{padding-inline:7px!important;font-size:9px!important}
+@media(max-width:355px){
+  body>header#portfolioHeader{grid-template-columns:36px minmax(0,1fr) 76px!important}
+  body>header#portfolioHeader .headerCTA{width:76px!important}
 }
-
-/* About page keeps its original 68px header offset after the header moved to body root. */
-body.aboutPage .paper{padding-top:68px!important}
-@media(max-width:740px){body.aboutPage .paper{padding-top:64px!important}}
+@media(prefers-reduced-motion:reduce){
+  body>header#portfolioHeader>#menu.modeSwitch:before{transition:none!important}
+}
