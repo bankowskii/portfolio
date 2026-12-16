@@ -812,33 +812,32 @@ header nav{gap:clamp(24px,4vw,64px)}
 .hhAction{padding:15px 20px;border:1px solid #3a3c45;border-radius:60px;text-align:center;color:#c5c9d4}
 .hhAction:hover{border-color:#8199ff;color:white}
 
-/* Case filters and draggable range navigator */
-.caseControls{margin:18px 0 28px;padding:20px 0 24px;border-bottom:1px solid #292a32;display:grid;gap:22px}
-.caseFilters{display:flex;gap:8px;flex-wrap:wrap}
-.caseFilter{border:1px solid #373a44;border-radius:50px;padding:10px 17px;color:#b5b8c2;font-size:14px;transition:background .2s,border-color .2s,color .2s}
-.caseFilter:hover{border-color:#8199ff;color:white}
-.caseFilter.active{background:#e9edff;color:#101116;border-color:#e9edff}
-.caseScrubber{display:grid;grid-template-columns:auto minmax(100px,1fr) auto auto;gap:16px;align-items:center}
-.caseScrubber label{font-size:13px;color:#aeb3c1}
-.caseScrubber input{width:100%;accent-color:#6687ff;cursor:grab}
-.caseScrubber input:active{cursor:grabbing}
-.caseScrubber output{font:12px 'Courier New',monospace;color:#aebfff;min-width:45px;text-align:right}
-#openSelectedCase{border:1px solid #454956;border-radius:40px;padding:10px 15px;font-size:13px;white-space:nowrap}
-#openSelectedCase:hover{background:#fff;color:#111;border-color:#fff}
-#openSelectedCase:disabled{opacity:.35;cursor:not-allowed}
-.tile.scrubSelected .art{outline:2px solid #7895ff;outline-offset:3px}
-#catalog{scroll-margin-top:20px}
-@media(max-width:740px){
- .aboutPanel{width:90%;padding:70px 0}
- .aboutPanelBody{grid-template-columns:1fr;gap:30px}
- .aboutPanelBody h2{font-size:14vw}
+
+#about{position:relative;z-index:28;isolation:isolate;background:#151823;color:white;padding:clamp(34px,5vw,86px);border-radius:clamp(22px,3vw,48px);width:min(92%,1480px);margin:0 auto clamp(35px,5vw,88px)}
+#about .aboutPanelBody h2{font-size:clamp(42px,6.6vw,108px)}
+#about .aboutPanelBody h2 em{color:#99b1ff}
+#about .aboutPanelTop{color:#c3cae2;border-color:#ffffff38}
+#about .aboutPanelBody p{margin:0;color:#e3e5ee;max-width:62ch}
+#about .aboutAction{color:white}
+.caseControls{margin:0 0 28px;position:relative;z-index:16}
+.caseControls .topics{margin:0 0 18px}
+.caseScrubber{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px 18px;align-items:center;padding:16px 21px;background:#e8e7e2;border-radius:20px;color:#1a2030}
+.caseScrubber label,.caseScrubber output{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+#caseRange{width:100%;min-width:0;height:32px;accent-color:#244fc8;cursor:grab;margin:0}
+#caseRange:active{cursor:grabbing}
+#caseChoice{grid-column:1/4;line-height:1.26;font-size:clamp(15px,1.3vw,22px);min-height:2.52em;text-wrap:pretty}
+#openSelectedCase{grid-column:4;grid-row:1/3;background:#1f3eb4;color:#fff;border-radius:30px;padding:14px 20px;white-space:nowrap;font-size:15px}
+#openSelectedCase:hover{background:#102781}
+.landed .tile.scrubSelected .art{outline:2px solid #315bff;outline-offset:3px}
+@media(max-width:760px){
+ #about{padding:30px 6vw}
+ #about .aboutPanelBody{grid-template-columns:1fr;gap:24px;padding-top:24px}
+ #about .aboutPanelBody h2{font-size:11.5vw;margin-bottom:20px}
+ #about .aboutPanelBody p{font-size:16px}
  .aboutPanelLinks{max-width:100%}
- .caseControls{gap:17px}
- .caseFilters{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
- .caseFilter{flex:0 0 auto;padding:10px 14px;font-size:13px}
- .caseScrubber{grid-template-columns:1fr auto;gap:10px 14px}
- .caseScrubber label{grid-column:1}
- .caseScrubber input{grid-column:1 / -1;grid-row:2}
+ .caseScrubber{padding:12px 15px;grid-template-columns:1fr auto;gap:4px 8px}
  .caseScrubber output{grid-column:2;grid-row:1}
- #openSelectedCase{grid-column:1 / -1;width:100%;padding:13px}
+ #caseRange{grid-column:1/-1;grid-row:2}
+ #caseChoice{grid-column:1/-1;min-height:3.78em}
+ #openSelectedCase{grid-column:1/-1;grid-row:4;width:100%;padding:11px}
 }
